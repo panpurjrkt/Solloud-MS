@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Solloud ขายโต๊ะ">
 <meta property="og:description" content="ผังโต๊ะ ลูกค้า และการเงินของงาน Solloud ในที่เดียว">
-<meta property="og:image" content="https://example.github.io/solloud/assets/og.png">
+<meta property="og:image" content="https://panpurjrkt.github.io/Solloud-MS/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/icon-64.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -61,15 +61,17 @@ p,.small,.mt,.note,.pf-sub{text-wrap:pretty}
 /* boot */
 #boot{position:fixed;inset:0;background:#EFEAE2;display:grid;place-items:center;z-index:90;transition:opacity .35s}
 #boot .bw{display:flex;flex-direction:column;align-items:center;gap:22px}
-#boot .lg{width:120px;height:auto;animation:none;aspect-ratio:600/555;background:#3A2418;-webkit-mask:url(assets/logo.png) center/contain no-repeat;mask:url(assets/logo.png) center/contain no-repeat}
+#boot .lg{width:168px;height:auto;border-radius:0;animation:none;aspect-ratio:558/311;background:#3A2418;-webkit-mask:url(assets/logo.png) center/contain no-repeat;mask:url(assets/logo.png) center/contain no-repeat}
 #boot i{display:block;width:30px;height:7px;border-radius:99px;background:#3A2418;animation:pill 1s ease-in-out infinite}
 #boot.out{opacity:0;pointer-events:none}
+#boot .intro{display:block;width:min(92vw,74vh,480px);height:auto;aspect-ratio:1;object-fit:contain;mix-blend-mode:darken}
+#boot .intro+i{margin-top:-60px}
 #boot .bm{font-size:14px;color:#3A2418;text-align:center;max-width:260px;line-height:1.5}
 .syncp{flex:none;font-size:11px;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--owe-soft);color:var(--ink);white-space:nowrap}
 .syncp.bad{background:var(--bad-soft);color:var(--bad)}
 .late{outline:2px dashed var(--bad);outline-offset:-3px}
 @keyframes pill{0%,100%{transform:scaleX(1)}50%{transform:scaleX(2.2)}}
-@media (prefers-color-scheme:dark){#boot{background:#16110D}#boot i,#boot .lg{background:#F1E9DD}}
+@media (prefers-color-scheme:dark){#boot[data-dead]{background:#16110D}#boot[data-dead] .lg{background:#F1E9DD}}
 /* header 56px */
 /* header stays on top while scrolling, so the event name is always in view */
 .hd{--hx:max(var(--pad),env(safe-area-inset-left,0px));display:flex;align-items:center;gap:8px;flex:none;position:sticky;top:0;z-index:7;height:calc(64px + env(safe-area-inset-top,0px));padding:calc(8px + env(safe-area-inset-top,0px)) var(--hx) 0;margin:0 calc(-1 * var(--hx));background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 transparent;transition:box-shadow .2s}
@@ -184,7 +186,7 @@ input[type=color]{flex:none;-webkit-appearance:none;appearance:none;padding:0;bo
 .pmap .ar:active .o,.pmap .ar:focus-visible .o{border-color:var(--ink);background:rgba(255,255,255,.14)}
 .pmap .pn{z-index:4}
 /* a narrow wing: its name and hit area grow outwards, where the floor is empty */
-.pmap .ar.pl::after,.pmap .pl .pn{left:auto;right:0;transform:translateY(-50%)}.pmap .ar.pr::after,.pmap .pr .pn{left:0;transform:translateY(-50%)}
+.pmap .ar.pl::after,.pmap .pl .pn{left:auto;right:0;transform:translateY(-50%)}.pmap .ar.pr::after{left:0;transform:translateY(-50%)}.pmap .pr .pn{left:auto;right:0;top:0;transform:translateY(-50%)}
 /* an area split around the bar: its name sits low in the bar, under the word BAR */
 .pmap .pb .pn{top:72%}
 .plg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin-top:10px;font-size:12px;color:var(--muted)}
@@ -261,9 +263,9 @@ input[type=color]{flex:none;-webkit-appearance:none;appearance:none;padding:0;bo
 .d1{--m:url(assets/dog1.png);aspect-ratio:240/192}.d2{--m:url(assets/dog2.png);aspect-ratio:240/207}.d3{--m:url(assets/dog3.png);aspect-ratio:240/176}
 .trio{display:flex;align-items:flex-end;justify-content:center;gap:10px}
 .trio .dog{height:52px;width:auto}
-.logo{display:inline-block;aspect-ratio:600/555;background:currentColor;-webkit-mask:url(assets/logo.png) center/contain no-repeat;mask:url(assets/logo.png) center/contain no-repeat}
-.foot{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0;color:var(--ink)}
-.foot .logo{width:84px}
+.logo{display:inline-block;aspect-ratio:558/311;background:currentColor;-webkit-mask:url(assets/logo.png) center/contain no-repeat;mask:url(assets/logo.png) center/contain no-repeat}
+.foot{display:flex;flex-direction:column;align-items:center;gap:22px;padding:10px 0;color:var(--ink)}
+.foot .logo{width:150px}
 .stamp{width:72px;height:72px;border-radius:50%;border:3px solid currentColor;display:grid;place-items:center;text-align:center;font-weight:700;font-size:13px;line-height:1.1;transform:rotate(-12deg);flex:none;color:var(--bad)}
 .banner{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
 .banner .stamp{color:var(--bg)}
@@ -322,7 +324,7 @@ dialog.tall{height:92dvh}
 .dogswap{animation:hop .5s ease-out}
 @keyframes hop{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-6px) rotate(-10deg)}70%{transform:translateY(0) rotate(6deg)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.toast .rec,.dogswap{animation:none}}
-.postimg{width:100%;border-radius:14px;display:block}
+.postimg{width:100%;height:auto;border-radius:14px;display:block}
 .prog{height:8px;border-radius:99px;background:var(--surface);overflow:hidden;display:flex}
 .prog i{display:block;height:100%;background:var(--paid)}
 .pill{display:inline-block;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:600;background:var(--sunk);white-space:nowrap}
@@ -426,7 +428,7 @@ html[data-nav=top] .add.inarea{right:max(var(--pad),env(safe-area-inset-right,0p
 @media (prefers-color-scheme:dark){html[data-nav=bottom] .nav nav{background:color-mix(in srgb,var(--sunk) 92%,transparent);border:1px solid var(--line)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<div id="boot" aria-label="กำลังโหลด"><div class="bw"><i class="lg"></i><i></i></div></div>
+<div id="boot" aria-label="กำลังโหลด"><div class="bw"><video class="intro" muted playsinline preload="auto" src="assets/intro.mp4" width="768" height="768" aria-hidden="true"></video></div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-rec" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6" opacity=".6"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></g></symbol>
@@ -503,9 +505,9 @@ function makeSync(){
     const rec=[],asFor=Store.asFor||null;Store._rec=rec;Y.depth++;let r;try{r=f.apply(Store,a)}finally{Y.depth--;Store._rec=null}
     outbox.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),action:k,args:JSON.parse(JSON.stringify(a)),ids:rec,event:D.activeEvent,forWho:asFor});saveBox();setTimeout(Y.flush,0);return r}}};
   async function post(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:token,...body})});return r.json()}
-  Y.flush=async()=>{if(busy||!outbox.length||!token||authErr)return;busy=true;Y.paint();const op=outbox[0];let res;
+  Y.flush=async()=>{if(busy||!outbox.length||!token||authErr)return;busy=true;Y.paint();const op=outbox[0],tk=token;let res;
     try{res=await post(op)}catch(x){busy=false;offline=true;Y.paint();clearTimeout(timer);timer=setTimeout(Y.flush,8000);return}
-    busy=false;offline=false;if(res.auth){fail(res.err);return}
+    busy=false;offline=false;if(res.auth){if(tk===token)fail(res.err);else Y.flush();return}
     if(!res.ok&&!res.D){   /* server error, not a rule refusal: keep the write and try again */
       op.tries=(op.tries||0)+1;
       if(op.tries<3){saveBox();offline=true;Y.paint();clearTimeout(timer);timer=setTimeout(Y.flush,8000);return}
@@ -521,7 +523,7 @@ function makeSync(){
     if(res.same){if(res.me&&res.me!==D.me){D.me=res.me;Store.save(D);dirty();renderAll();redrawSheets();rerenderPage()}Y.paint();return}
     const a=document.activeElement;if(!Y.waiting&&a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;   /* someone is typing: take the new data on the next round */
     adopt(res)};
-  Y.call=async(action,args)=>{if(!token)throw new Error('ยังไม่ได้เปิดจากลิงก์ของคุณ');const res=await post({id:Date.now().toString(36),action,args});if(res.auth){fail(res.err);throw new Error(res.err)}if(res.D)adopt(res);if(!res.ok)throw new Error(res.err);return res};
+  Y.call=async(action,args)=>{if(!token)throw new Error('ยังไม่ได้เปิดจากลิงก์ของคุณ');const tk=token;const res=await post({id:Date.now().toString(36),action,args});if(res.auth){if(tk===token)fail(res.err);throw new Error(res.err)}if(res.D)adopt(res);if(!res.ok)throw new Error(res.err);return res};
   const keepKey=()=>{const q=new URLSearchParams(location.search);if(q.get('k')===token)return;q.set('k',token);try{history.replaceState(history.state,'',location.pathname+'?'+q+location.hash)}catch{}};
   Y.setToken=t=>{token=t;ls.set(KK,t);keepKey()};
   window.addEventListener('popstate',()=>{if(token)keepKey()});   /* older history entries still show the previous key: a reload there would bring it back */
@@ -665,7 +667,7 @@ function ovHtml(c,W,o={}){
       h+=`<button type="button" class="ar" data-a="area:${q.a.id}" style="left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px" aria-label="${esc(q.a.name)} ${free?'ว่าง '+free:'เต็ม'}"><span class="o"></span>${o.labels?`<span class="pn">${esc(q.a.name)}<small>${free?'ว่าง '+free:'เต็ม'}</small></span>`:''}</button>`}}
   return h+'</div>'}
 /* ================= the venue plan, drawn in code: the same function paints the home map and the poster ================= */
-const PC={paid:'#3F7D58',owe:'#C0841F',pale:'#F6E6C6',half:'#E4BC6C',spon:'#4A6FA5',bad:'#B5462E',ink:'#2E211A',text:'#2B1A14',white:'#FFFFFF',off:'#9D9388',sold:'#3A2B22',cbase:'#CDBFA9'};
+const PC={paid:'#3F7D58',owe:'#C0841F',pale:'#F6E6C6',half:'#F3E0B4',spon:'#4A6FA5',bad:'#B5462E',ink:'#2E211A',text:'#2B1A14',white:'#FFFFFF',off:'#9D9388',sold:'#3A2B22',cbase:'#CDBFA9'};
 const rgb=h=>{h=h.slice(1);if(h.length===3)h=[...h].map(c=>c+c).join('');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
 const mix=(a,b,t)=>{const q=rgb(b);return'#'+rgb(a).map((v,i)=>pad(Math.round(v+(q[i]-v)*t).toString(16))).join('')};
 const lum=h=>{const[r,g,b]=rgb(h).map(v=>{v/=255;return v<=.04?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
@@ -687,7 +689,7 @@ function paintTile(g,k,x,y,w,h,t){
   else bg=t.kind==='free'?(white?PC.white:t.zc):t.kind==='paid'?c:t.kind==='spon'?PC.spon:t.kind==='sold'?PC.sold:t.kind==='blocked'?PC.off:pale;
   lift(g,k,5,1.6,.24);fill(bg);flat(g);
   if(t.kind==='free'){if(vip)edge('rgba(255,255,255,.8)',1.6);
-    if(t.n!==undefined){g.fillStyle=vip?inkOn(mix(t.zc,'#FFFFFF',.38)):white?PC.text:inkOn(t.zc);g.font=planFont(600,21);g.textAlign='center';g.textBaseline='alphabetic';g.fillText(t.n,x+w/2,y+h/2+7.4)}return}
+    if(t.n!==undefined){g.fillStyle=vip?inkOn(mix(t.zc,'#FFFFFF',.38)):white?PC.text:inkOn(t.zc);const fs=t.n<100?21:18.5;g.font=planFont(600,fs);g.textAlign='center';g.textBaseline='alphabetic';g.fillText(t.n,x+w/2,y+h/2+fs*.352)}return}
   if(t.kind==='deposit'){g.save();rrect(g,x,y,w,h,r);g.clip();g.fillStyle=t.own?mix(t.own,'#FBF8F3',.48):PC.half;g.fillRect(x,y,w,h);g.fillStyle=c;g.beginPath();g.moveTo(x,y);g.lineTo(x+w,y);g.lineTo(x,y+h);g.closePath();g.fill();g.restore();
     edge(c,1.6);cross(g,k,x,y,w,h,PC.white,t.own?mix(t.own,'#000000',.35)+'8C':'rgba(112,70,6,.5)');return}
   if(t.kind==='reserved'){edge(c,2.8);cross(g,k,x,y,w,h,c);return}
@@ -727,11 +729,12 @@ function areaRects(c,pl){const out=[];for(const a of c.A){const q=areaCells(a).f
     const rect=(v,px,py)=>{const x0=Math.min(...v.map(p=>p[0]-p[2]/2))-px,x1=Math.max(...v.map(p=>p[0]+p[2]/2))+px,y0=Math.min(...v.map(p=>p[1]-p[3]/2))-py,y1=Math.max(...v.map(p=>p[1]+p[3]/2))+py;return[x0,y0,x1-x0,y1-y0]};
     out.push({a,all:rect(q,4,3),parts:parts.map(v=>rect(v,4,3.5))})}
   return out}
-/* what to draw on each table. The poster goes to customers: taken is just "sold", with no payment, seller or customer detail */
+/* what to draw on each table. The poster goes to customers: poster='sold' shows every taken or blocked table as just "sold" (no payment, seller or
+   customer detail); poster='clean' shows every table as free */
 function planScene(c,pl,poster){const e=c.e;
   const tables=c.T.map(t=>{const z=zone(e,t.z),st=stateOf(e,t.n,c.B),x=e.bk[t.n],o=x&&x.buyer?c.B[x.buyer]:null,d={n:t.n,zid:z.id,zc:z.color};
     d.kind=st==='sponsor'||st==='guest'?'spon':st==='paid'||st==='deposit'||st==='reserved'||st==='blocked'?st:'free';
-    if(poster){if(d.kind!=='free'&&d.kind!=='blocked')d.kind='sold';return d}
+    if(poster){if(poster==='clean')d.kind='free';else if(d.kind!=='free')d.kind='sold';return d}
     d.sel=S.sel.includes(t.n);d.dim=!d.sel&&!!S.mapOwner&&!(o&&o.b.owner===S.mapOwner);d.late=!!o&&c.L.has(o.b.id);
     if(S.mode==='owner'&&o&&d.kind!=='free'&&d.kind!=='spon'&&d.kind!=='blocked'){const p=P(o.b.owner);d.own=p?p.color:'#999999'}
     return d});
@@ -1100,20 +1103,20 @@ sheet('events',{redraw:true,
     else if(k==='settings'){closeSheet('events');pushPage('settings')}
     else if(k==='new'){closeSheet('events');openSheet('newEvent')}}});
 sheet('newEvent',{
-  init(){const last=[...D.events].sort((a,b)=>b.date.localeCompare(a.date))[0];return{name:'',date:'',venue:'',mode:'copy',from:last?last.id:'',tpl:(D.templates[0]||{}).id||'',cpZones:true,cpShares:true,hk:D.holding.map((h,i)=>i)}},
+  init(){const last=[...D.events].sort((a,b)=>b.date.localeCompare(a.date))[0];return{name:'',date:'',venue:'',mode:'copy',from:last?last.id:'',tpl:allTpls()[0].id,cpZones:true,cpShares:true,hk:D.holding.map((h,i)=>i)}},
   render(st){const hd=D.holding;return`<div class="shh"><h2>สร้างงานใหม่</h2>${xbtn}</div>
     <label class="field">ชื่องาน<input data-f="name" autocomplete="off" value="${esc(st.name)}"></label>
     <div class="two"><label class="field">วันที่<input data-f="date" type="date" value="${esc(st.date)}"></label><label class="field">สถานที่<input data-f="venue" autocomplete="off" value="${esc(st.venue)}"></label></div>
     <div class="lab">ผังโต๊ะ</div>
     <div class="box"><button type="button" class="chip" data-a="m:copy" aria-pressed="${st.mode==='copy'}" style="justify-content:flex-start">คัดลอกจากงาน</button>${st.mode==='copy'?`<select data-f="from">${D.events.map(e=>`<option value="${e.id}"${st.from===e.id?' selected':''}>${esc(e.name)}</option>`).join('')}</select>`:''}
-     <button type="button" class="chip" data-a="m:tpl" aria-pressed="${st.mode==='tpl'}" style="justify-content:flex-start">ใช้แม่แบบสถานที่</button>${st.mode==='tpl'?(D.templates.length?`<select data-f="tpl">${D.templates.map(t=>`<option value="${t.id}"${st.tpl===t.id?' selected':''}>${esc(t.name)}</option>`).join('')}</select>`:'<span class="small muted">ยังไม่มีแม่แบบ</span>'):''}
+     <button type="button" class="chip" data-a="m:tpl" aria-pressed="${st.mode==='tpl'}" style="justify-content:flex-start">ใช้แม่แบบสถานที่</button>${st.mode==='tpl'?`<select data-f="tpl">${allTpls().map(t=>`<option value="${t.id}"${st.tpl===t.id?' selected':''}>${esc(t.name)}</option>`).join('')}</select>`:''}
      <button type="button" class="chip" data-a="m:blank" aria-pressed="${st.mode==='blank'}" style="justify-content:flex-start">เริ่มจากผังเปล่า</button></div>
     ${st.mode!=='blank'?`<label class="ck"><input type="checkbox" data-f="cpZones" ${st.cpZones?'checked':''}>คัดลอกโซนและราคา</label>`:''}${st.mode==='copy'?`<label class="ck"><input type="checkbox" data-f="cpShares" ${st.cpShares?'checked':''}>คัดลอกหุ้นส่วนและทุนที่ตกลง</label>`:''}
     ${hd.length?`<div class="lab">ของยกมาจากงานก่อน · เลือกที่รับเข้างานนี้</div><div class="box">${hd.map((h,i)=>{const it=D.items.find(x=>x.id===h.item)||{};return`<label class="ck"><input type="checkbox" data-hk="${i}" ${st.hk.includes(i)?'checked':''}>${esc(it.name||'?')} ${h.qty} ${esc(it.unit||'')} <span class="small muted">· มูลค่าเดิม ${baht(h.qty*h.unitCost)} · จาก ${esc(h.fromName||'งานก่อน')}</span></label>`}).join('')}<span class="small muted">ที่ไม่เลือก จะรอไว้ให้งานถัดไป</span></div>`:''}
     <button type="button" class="btn dark full" data-a="create" id="ne-go">สร้างงาน</button>`},
   click(a){const st=SH.newEvent.st;if(a.startsWith('m:')){st.mode=a.slice(2);drawSheet('newEvent');return}
     if(a==='create'){if(!st.name.trim()){toast('ใส่ชื่องานก่อน');return}if(!st.date){toast('เลือกวันที่งานก่อน');return}
-      const mode=st.mode==='tpl'&&!D.templates.length?'blank':st.mode;
+      const mode=st.mode;
       Store.eventCreate({name:st.name.trim(),date:st.date,venue:st.venue.trim(),mode,from:mode==='copy'?st.from:st.tpl,cpZones:st.cpZones,cpShares:st.cpShares,holding:st.hk.filter(i=>i<D.holding.length)});
       S.sel=[];S.adding=null;leaveArea();S.tab='home';closeSheet('newEvent');commit('สร้างงาน '+cur().name+' แล้ว',true);if(mode==='blank')pushPage('layoutEd')}},
   input(el,st,ch){if(el.dataset.hk!=null){const i=+el.dataset.hk;st.hk=el.checked?[...new Set([...st.hk,i])]:st.hk.filter(x=>x!==i);return}if(ch&&el.tagName==='SELECT'&&el.dataset.f==='from')drawSheet('newEvent')}});
@@ -1195,41 +1198,63 @@ const imgCache={};
 const planFonts=()=>document.fonts&&document.fonts.load?Promise.race([Promise.all([500,600].map(w=>document.fonts.load(planFont(w,20),'STAGE 0123 ผังโต๊ะ'))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}):Promise.resolve();
 function loadImg(src){return imgCache[src]||(imgCache[src]=new Promise(res=>{const fail=()=>{delete imgCache[src];res(null)},i=new Image();i.onload=()=>res(i);i.onerror=fail;i.src=src;setTimeout(()=>{if(!i.complete)fail()},4000)}))}
 function tint(img,w,h,color){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(img,0,0,w,h);g.globalCompositeOperation='source-in';g.fillStyle=color;g.fillRect(0,0,w,h);return c}
+/* per-device choice for the post image: cross out the sold tables, or show a clean plan */
+const soldOn=()=>{try{const v=localStorage.getItem('solloud-postsold');if(v!==null)return v==='1'}catch{}return S.postSold!==false};
 async function showPoster(){
-  const c=ctx(),e=c.e,pl=planOf(e,c.T),[oj,...imgs]=await Promise.all([pl?loadImg('assets/ojclub.png'):null,...['logo','dog1','dog2','dog3'].map(n=>loadImg('assets/'+n+'.png'))]);
+  const c=ctx(),e=c.e,pl=planOf(e,c.T),[oj,logo]=await Promise.all([pl?loadImg('assets/ojclub.png'):null,loadImg('assets/logo.png')]);
   if(pl)await planFonts();
-  const draw=useImg=>{const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  const draw=(useImg,sold)=>{const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
     const F=(w,s)=>`${w} ${s}px Anuphan, "IBM Plex Sans Thai", sans-serif`;
     const box=(x,y,w,h,r,fill)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);g.fillStyle=fill;g.fill()};
     g.fillStyle='#EFE6D8';g.fillRect(0,0,W,H);g.fillStyle='#2E211A';g.fillRect(0,0,W,200);
     g.textBaseline='alphabetic';g.textAlign='left';g.fillStyle='#F3E6CF';g.font=F(700,52);g.fillText(e.name,60,92);
     g.font=F(500,28);g.fillStyle='#D9C4A3';g.fillText(thDate(e.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+e.venue,60,148);
-    /* zone legend: colour, name, price and free count. Up to four zones side by side; five or more go five across on three lines */
-    const tight=e.zones.length>4,zc=Math.min(tight?5:4,e.zones.length||1),zrows=Math.ceil(e.zones.length/zc),zh=tight?106:90;
-    const zoneKey=ly=>{const zw=(W-120)/zc;g.textAlign='left';g.textBaseline='middle';
-      e.zones.forEach((z,i)=>{const x=60+(i%zc)*zw,y=ly+Math.floor(i/zc)*zh,tx=x+(tight?44:46);if(pl)paintTile(g,1,x,y-18,34,34,{kind:'free',zid:z.id,zc:z.color});else box(x,y-18,34,34,8,z.color);g.textAlign='left';g.textBaseline='middle';g.fillStyle='#2E211A';g.font=F(600,24);g.fillText(z.name,tx,y-4);g.font=F(500,22);g.fillStyle='#6E5B4A';
-        const f=c.T.filter(t=>t.z===z.id&&!e.bk[t.n]).length,free=f?'ว่าง '+f:'เต็ม';if(tight){g.fillText(baht(z.price),tx,y+27);g.fillText(free,tx,y+56)}else g.fillText(`${baht(z.price)} · ${free}`,tx,y+24)})};
-    const footer=(lh,gap,dh)=>{if(!(useImg&&imgs[0])){g.textAlign='center';g.fillStyle='#2E211A';g.font=F(700,40);g.fillText('S · O · L  LOVD',W/2,H-60);return}
-      const lw=lh*600/555,fy=H-lh-gap;g.drawImage(tint(imgs[0],Math.round(lw),lh,'#2E211A'),W/2-lw/2-170,fy,lw,lh);
-      [[1,0],[2,1],[3,2]].forEach(([n,i])=>{const im=imgs[n];if(!im)return;const dw=dh*im.width/im.height;g.drawImage(tint(im,Math.round(dw),dh,'#2E211A'),W/2+10+i*(dw+14)-20,fy+lh-dh,dw,dh)})};
+    /* zone legend: colour, name, price, and the free count when sold tables are shown. Up to four zones side by side; five or more go five across */
+    const zones=e.zones.filter(z=>c.T.some(t=>t.z===z.id)),tight=zones.length>4,zc=Math.min(tight?5:4,zones.length||1),zrows=Math.ceil(zones.length/zc),zh=tight?106:90;
+    /* keyH: how far the legend reaches below the line its swatches sit on (keyMax: with free counts; the plan is sized by it, so it
+       does not jump when the choice changes). LH: logo height. FOOT: least room kept under the legend */
+    const keyMax=(zrows-1)*zh+(tight?63:36),keyH=sold||!tight?keyMax:keyMax-27,LH=140,FOOT=200;
+    const zoneKey=ly=>{const inner=W-120,tx=tight?44:46,most=Math.floor((inner-(zc-1)*20)/zc)-tx;g.textAlign='left';g.textBaseline='middle';
+      const items=zones.map(z=>{const f=c.T.filter(t=>t.z===z.id&&!e.bk[t.n]).length,free=f?'ว่าง '+f:'เต็ม',price=baht(z.price),sub=(s,dy)=>[F(500,22),'#6E5B4A',s,dy];
+        const lines=[[F(600,24),'#2E211A',z.name,-4],...(tight?[sub(price,27),...(sold?[sub(free,56)]:[])]:[sub(sold?`${price} · ${free}`:price,24)])];
+        return{z,lines,w:tx+Math.ceil(Math.min(most,Math.max(...lines.map(l=>{g.font=l[0];return g.measureText(l[2]).width}))))}});
+      const cell=Math.max(0,...items.map(i=>i.w));
+      /* each row is centred as a group; a single row has equal gaps between items, several rows share one column width */
+      for(let r=0;r<zrows;r++){const row=items.slice(r*zc,(r+1)*zc),ws=row.map(i=>zrows>1?cell:i.w),used=sum(ws,v=>v),gap=row.length>1?Math.min(56,(inner-used)/(row.length-1)):0,y=ly+r*zh;
+        let x=Math.round((W-used-gap*(row.length-1))/2);
+        row.forEach(({z,lines},i)=>{if(pl)paintTile(g,1,x,y-18,34,34,{kind:'free',zid:z.id,zc:z.color});else box(x,y-18,34,34,8,z.color);g.textAlign='left';g.textBaseline='middle';
+          for(const[font,color,s,dy]of lines){g.font=font;g.fillStyle=color;g.fillText(s,x+tx,y+dy,most)}
+          x+=ws[i]+gap})}};
+    /* footer: the logo alone, centred between the legend (top) and the bottom edge */
+    const footer=top=>{const cy=(top+H)/2,ink='#2E211A';
+      if(!(useImg&&logo)){g.textAlign='center';g.textBaseline='middle';g.fillStyle=ink;g.font=F(700,40);g.fillText('S · O · L  LOVD',W/2,cy);return}
+      g.imageSmoothingQuality='high';
+      const lw=Math.round(LH*logo.width/logo.height);
+      g.drawImage(tint(logo,lw,LH,ink),Math.round((W-lw)/2),Math.round(cy-LH/2))};
     if(pl){
       /* the venue plan, drawn by the same code as the home map, as large as the legend and logo below it allow */
-      const oy=216,legendH=(zrows-1)*zh+(tight?68:36),[vx,vy,vw,vh]=pl.view,k=Math.min((W-60)/vw,(H-118-oy-36-legendH-8)/vh),pw=Math.round(vw*k),ph=Math.round(vh*k),px=Math.round((W-pw)/2);
-      g.save();rrect(g,px,oy,pw,ph,20);g.clip();g.translate(px,oy);g.scale(k,k);g.translate(-vx,-vy);drawPlan(g,pl,k,{...planScene(c,pl,true),logo:useImg?oj:null});g.restore();
-      zoneKey(oy+ph+36);footer(100,18,70)}
+      const oy=216,[vx,vy,vw,vh]=pl.view,k=Math.min((W-60)/vw,(H-oy-36-keyMax-FOOT)/vh),pw=Math.round(vw*k),ph=Math.round(vh*k),px=Math.round((W-pw)/2);
+      g.save();rrect(g,px,oy,pw,ph,20);g.clip();g.translate(px,oy);g.scale(k,k);g.translate(-vx,-vy);drawPlan(g,pl,k,{...planScene(c,pl,sold?'sold':'clean'),logo:useImg?oj:null});g.restore();
+      zoneKey(oy+ph+36);footer(oy+ph+36+keyH)}
     else{
-      const gm=geom(e,W-120,{maxCell:44,sg:16,rg:14,stH:34,maxH:780}),ox=60,oy=226;
+      const gm=geom(e,W-120,{maxCell:72,sg:16,rg:14,stH:34,maxH:H-226-60-keyMax-FOOT}),ox=60,oy=226+Math.max(0,Math.floor((H-226-gm.H-60-keyMax-FOOT)/2));
       g.textAlign='center';g.textBaseline='middle';
       box(ox+gm.stage.x,oy,gm.stage.w,gm.stage.h,10,'#2E211A');g.fillStyle='#F3E6CF';g.font=F(600,22);g.fillText('เวที',ox+gm.stage.x+gm.stage.w/2,oy+gm.stage.h/2);
       for(const f of gm.fx){box(ox+f.x,oy+f.y,f.w,f.h,10,'#FFFFFF');g.fillStyle='#6E5B4A';g.font=F(600,Math.max(14,Math.min(22,gm.cell*.5)));g.fillText(f.label,ox+f.x+f.w/2,oy+f.y+f.h/2)}
-      for(const t of gm.tabs){const x=ox+t.x,y=oy+t.y,sold=stateOf(e,t.n,c.B)!=='free',zc=zone(e,t.z).color;
-        box(x,y,gm.cell,gm.cell,Math.max(3,gm.cell/6),sold?'#FFFFFF':zc);g.fillStyle=sold?'#BBAE98':'#FFFFFF';g.font=F(700,Math.max(9,gm.cell*.38));g.fillText(t.n,x+gm.cell/2,y+gm.cell/2+1);
-        if(sold){g.strokeStyle='#3A2A1E';g.lineWidth=Math.max(2,gm.cell/12);g.lineCap='round';const m=gm.cell*.18;g.beginPath();g.moveTo(x+m,y+m);g.lineTo(x+gm.cell-m,y+gm.cell-m);g.moveTo(x+gm.cell-m,y+m);g.lineTo(x+m,y+gm.cell-m);g.stroke()}}
-      zoneKey(oy+gm.H+60);footer(120,24,80)}
+      for(const t of gm.tabs){const x=ox+t.x,y=oy+t.y,taken=sold&&stateOf(e,t.n,c.B)!=='free',zc=zone(e,t.z).color;
+        box(x,y,gm.cell,gm.cell,Math.max(3,gm.cell/6),taken?'#FFFFFF':zc);g.fillStyle=taken?'#BBAE98':'#FFFFFF';g.font=F(700,Math.max(9,gm.cell*.38));g.fillText(t.n,x+gm.cell/2,y+gm.cell/2+1);
+        if(taken){g.strokeStyle='#3A2A1E';g.lineWidth=Math.max(2,gm.cell/12);g.lineCap='round';const m=gm.cell*.18;g.beginPath();g.moveTo(x+m,y+m);g.lineTo(x+gm.cell-m,y+gm.cell-m);g.moveTo(x+gm.cell-m,y+m);g.lineTo(x+m,y+gm.cell-m);g.stroke()}}
+      zoneKey(oy+gm.H+60);footer(oy+gm.H+60+keyH)}
     return cv.toDataURL('image/png')};
-  let url;try{url=draw(true)}catch{try{url=draw(false)}catch{url=''}}
-  openSheet('poster',{url})}
-sheet('poster',{render(st,p){return`<div class="shh"><h2>รูปผังสำหรับโพสต์</h2>${xbtn}</div><img class="postimg" src="${p.url}" alt="ผังโต๊ะ โต๊ะที่ขายแล้วถูกกากบาท"><p class="small muted" style="margin:0">กดค้างที่รูปแล้วเลือกบันทึกรูป ไม่มีชื่อลูกค้า โต๊ะที่ขายแล้วถูกกากบาทให้อัตโนมัติ</p>`}});
+  const make=sold=>{try{return draw(true,sold)}catch{try{return draw(false,sold)}catch{return''}}},sold=soldOn();
+  openSheet('poster',{make,sold,url:make(sold)})}
+const posterAlt=sold=>sold?'ผังโต๊ะ โต๊ะที่ขายแล้วถูกกากบาท':'ผังโต๊ะ ไม่แสดงโต๊ะที่ขายแล้ว';
+const posterCap=sold=>'กดค้างที่รูปแล้วเลือกบันทึกรูป ไม่มีชื่อลูกค้า '+(sold?'โต๊ะที่ขายแล้วถูกกากบาทให้อัตโนมัติ':'รูปนี้ไม่บอกว่าโต๊ะไหนขายแล้ว');
+sheet('poster',{render(st,p){const chip=(on,t)=>chipBtn('a','sold:'+(on?1:0),t,p.sold===on,'style="background:var(--sunk)"');
+    return`<div class="shh"><h2>รูปผังสำหรับโพสต์</h2>${xbtn}</div><div class="chips">${chip(true,'แสดงโต๊ะที่ขายแล้ว')}${chip(false,'ซ่อน')}</div><img class="postimg" width="1080" height="1350" src="${p.url}" alt="${posterAlt(p.sold)}"><p class="small muted" style="margin:0">${posterCap(p.sold)}</p>`},
+  click(a){if(a.slice(0,5)!=='sold:')return;const p=SH.poster.p,sold=a==='sold:1',d=$('d-poster');if(sold===p.sold)return;
+    S.postSold=sold;try{localStorage.setItem('solloud-postsold',sold?'1':'0')}catch{}
+    p.sold=sold;p.url=p.make(sold);const img=d.querySelector('.postimg');img.src=p.url;img.alt=posterAlt(sold);d.querySelector('p').textContent=posterCap(sold);press(d.querySelector('.chips'),'data-a',a)}});
 
 /* ================= close event, prompt, done ================= */
 sheet('reqs',{redraw:true,render(){const e=cur(),can=isPartner()&&!RO();return`<div class="shh"><h2>คำขอรออนุมัติ</h2>${xbtn}</div><div class="list">${openReqs(e).map(r=>{const i=reqInfo(e,r),b=D.buyers.find(x=>x.id===i.buyer);return`<div class="it" style="background:var(--sunk)"><span class="nm" style="font-size:15px">${esc(i.txt)}</span><span class="am">${baht(i.amt)}</span><span class="mt">${whoChip(r.by)} ขอ · ${thTime(r.t)} · ลูกค้า ${esc(b?b.name:'?')}</span>${can?`<span class="mt"><button type="button" class="btn sm dark" data-a="ok:${r.id}">อนุมัติ</button><button type="button" class="btn sm" data-a="no:${r.id}">ไม่อนุมัติ</button></span>`:''}</div>`}).join('')||'<div class="empty">ไม่มีคำขอค้าง</div>'}</div>`},
@@ -1572,8 +1597,18 @@ planFonts().then(paintHome);if(document.fonts){document.fonts.ready.then(paintHo
 loadImg('assets/ojclub.png').then(i=>{ojImg=i;paintHome()});
 const done=()=>{const b=$('boot');if(!b||b.dataset.dead)return;b.classList.add('out');setTimeout(()=>b.remove(),400)};
 const ready=Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,2500))]);
-if(Sync.waiting){Sync.onReady=err=>{if(err){const b=$('boot');if(b)b.querySelector('.bw').insertAdjacentHTML('beforeend',`<p class="bm">${esc(err)}</p>`);return}ready.then(()=>{renderAll();done()})}}
-else ready.then(()=>{renderAll();done()});
+/* the opening animation: ends by itself, on a tap, or gives way to its last frame when the phone will not play it */
+const intro=new Promise(res=>{const b=$('boot'),v=b&&b.querySelector('video');if(!v)return res();
+  const still=ms=>{if(v.isConnected){const i=new Image();i.className='intro';i.alt='';i.src='assets/intro.png';v.replaceWith(i)}setTimeout(res,ms)};
+  b.addEventListener('click',res);setTimeout(res,4000);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return still(600);
+  v.addEventListener('ended',res);v.addEventListener('error',()=>still(900));
+  setTimeout(()=>{if(!v.currentTime)still(600)},1500);
+  v.muted=true;const p=v.play();if(p)p.catch(()=>still(900))});
+/* still loading once the animation is over: show the small moving pill under it */
+intro.then(()=>{const w=Sync.waiting&&document.querySelector('#boot:not([data-dead]) .bw');if(w&&!w.querySelector('i'))w.insertAdjacentHTML('beforeend','<i></i>')});
+if(Sync.waiting){Sync.onReady=err=>{if(err){const b=$('boot');if(b)b.querySelector('.bw').insertAdjacentHTML('beforeend',`<p class="bm">${esc(err)}</p>`);return}Promise.all([ready,intro]).then(()=>{renderAll();done()})}}
+else Promise.all([ready,intro]).then(()=>{renderAll();done()});
 Sync.start();
 }
 </script>

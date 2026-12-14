@@ -16,7 +16,7 @@ const thTime=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',
 const sum=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0);
 const nv=a=>(a||[]).filter(x=>!x.void);
 const SK=['left','center','right'],SKN={left:'ซ้าย',center:'กลาง',right:'ขวา'};
-const PAL=['#A8875A','#E07B39','#6B6F76','#CDBFA9','#4A8F7A','#B2557A','#5C7FB5'];
+const PAL=['#A8875A','#F57526','#6B6F76','#CDBFA9','#4A8F7A','#B2557A','#5C7FB5'];
 const ST={paid:'จ่ายครบ',deposit:'มัดจำแล้ว',reserved:'ยังไม่จ่าย',sponsor:'สปอนเซอร์',guest:'แขก',blocked:'ตัดออก',free:'ว่าง',refund:'ต้องคืนเงิน',none:'ไม่มีโต๊ะ'};
 const CATS=[['snack','ของกินเล่น'],['beer','เบียร์'],['liquor','เหล้า'],['mixer','มิกเซอร์/น้ำแข็ง'],['other','อื่นๆ']];
 const UNITS=['ขวด','กระป๋อง','ลัง','ถุง','ชิ้น'];
@@ -24,7 +24,7 @@ const BEN_Q=['โลโก้บนโปสเตอร์','ป้ายหน
 const EXP_CATS=['ค่าศิลปิน','ค่าสถานที่','เครื่องเสียง/ไฟ','ค่าโปรโมท','พิมพ์ป้าย/บัตร','ทีมงานหน้างาน','เครื่องดื่ม/ของกิน','อื่นๆ'];
 
 /* ================= sample data ================= */
-const SEED_VER=2;   /* bump when the sample data changes shape: stored demo data with another value is thrown away */
+const SEED_VER=3;   /* bump when the sample data changes shape: stored demo data with another value is thrown away */
 let SEQ=0;const sid=p=>p+(++SEQ).toString(36);
 const fxo=(label,w,h)=>({type:'fixture',label,w,h});
 /* META66 Surin, the venue's own floor plan (drawn in code by demo/index.html). Each grid lists its table numbers row by row as printed,
@@ -55,7 +55,7 @@ function blk(name,cols,rows,start,dir,zfn,holes){
   if(dir==='col')seq.sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
   let n=start;for(const[r,c]of seq){if(holes&&holes.some(h=>h[0]===r&&h[1]===c))continue;cells[r*cols+c]={n,z:zfn(n)};n++}
   return{type:'block',id:sid('k'),name,rows,cols,start,dir,cells}}
-const zonesDef=()=>[{id:'vip',name:'VIP',color:'#A8875A',price:6500,eb:6000},{id:'a',name:'Zone A',color:'#E07B39',price:4500,eb:4000},{id:'b',name:'Zone B',color:'#6E665A',price:3000,eb:2700},{id:'br',name:'B REAR',color:'#1F6F63',price:2500,eb:2300},{id:'c',name:'Zone C',color:'#CDBFA9',price:1500,eb:1300}];
+const zonesDef=()=>[{id:'vip',name:'VIP',color:'#A8875A',price:6500,eb:6000},{id:'a',name:'Zone A',color:'#F57526',price:4500,eb:4000},{id:'b',name:'Zone B',color:'#6E665A',price:3000,eb:2700},{id:'br',name:'B REAR',color:'#1F6F63',price:2500,eb:2300},{id:'c',name:'Zone C',color:'#CDBFA9',price:1500,eb:1300}];
 function mainLayout(){const VIP=n=>n<=10||n===13||n===14||n===18||n===19||(n>=23&&n<=29);
   const p=(name,k,dir,z,hand)=>planBlk(name,M66[k],dir,typeof z==='function'?z:()=>z,hand);
   return{plan:'meta66',rows:[
@@ -64,6 +64,9 @@ function mainLayout(){const VIP=n=>n<=10||n===13||n===14||n===18||n===19||(n>=23
    {slots:{left:p('หลังซ้าย','backL','col','br'),center:p('หลังกลาง','backC','col','br'),right:p('หลังขวา','backR','col','br')}},
    {slots:{left:p('ท้ายซ้าย','tailL','col','c',true),center:p('ข้างบาร์','side','col','c'),right:p('ท้ายขวา','tailR','col','c',true)}},
    {slots:{left:fxo('โซนอาหาร',4,2),center:fxo('ทางเข้า / จุดขายบัตร',6,2),right:fxo('โซนอาหาร',4,2)}}]}}
+/* venue templates that come with the app: offered on every sheet, never stored; a saved one with the same name takes its place in the list */
+const builtinTpls=()=>[{id:'meta66',name:'META66 สุรินทร์',layout:mainLayout(),zones:zonesDef()}];
+const allTpls=()=>[...D.templates,...builtinTpls().filter(b=>!D.templates.some(t=>t.name===b.name))];
 function pastLayout(){return{rows:[
    {slots:{left:null,center:blk('หน้าเวที',6,4,1,'row',n=>n<=6?'vip':'a'),right:null}},
    {slots:{left:blk('ซ้าย',4,3,25,'row',()=>'b'),center:fxo('ทางเข้า',4,2),right:blk('ขวา',4,3,37,'row',()=>'b')}}]}}
@@ -180,7 +183,7 @@ const Store={
   moneyVoid(k,id){const e=cur(),it=e[k].find(x=>x.id===id),v={void:true,voidBy:D.me,voidT:Date.now()};if(!isPartner())throw new Error('เฉพาะหุ้นส่วนยกเลิกรายการเงินได้');if(!it||it.void)throw new Error('รายการนี้ถูกยกเลิกไปแล้ว');if(moneyLock(e,k,it))throw new Error(LOCK_MSG);Object.assign(it,v);for(const m of e.moves)if(m.id===it.stockMove||m.id===it.stockMove2)Object.assign(m,v);Store.log(`ยกเลิกรายการ “${it.title||pname(it.who)}” ${it.amt==null?'':baht(it.amt)}`)},
   eventEdit(f,txt){needPartner();open_(cur());Object.assign(cur(),f);Store.log(txt)},
   eventCreate(o){needPartner();
-    const src=o.mode==='copy'?D.events.find(x=>x.id===o.from):o.mode==='tpl'?D.templates.find(x=>x.id===o.from):null;
+    const src=o.mode==='copy'?D.events.find(x=>x.id===o.from):o.mode==='tpl'?[...D.templates,...builtinTpls()].find(x=>x.id===o.from):null;
     const e=emptyEv({id:Store.uid('e'),name:o.name,date:o.date,venue:o.venue,ebUntil:o.date?shiftDate(o.date,-14):'',status:'draft',zones:src?JSON.parse(JSON.stringify(src.zones)):zonesDef().map(z=>({...z})),layout:src?relayout(src.layout):{rows:[]}});
     if(src&&!o.cpZones)for(const z of e.zones){z.price=0;z.eb=0}
     if(o.cpShares&&o.mode==='copy'&&src)e.shares=JSON.parse(JSON.stringify(src.shares||{}));
