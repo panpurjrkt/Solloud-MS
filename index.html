@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Solloud ขายโต๊ะ</title>
+<meta name="description" content="ผังโต๊ะ ลูกค้า และการเงินของงาน Solloud ในที่เดียว">
+<meta name="theme-color" content="#EFEAE2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16110D" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solloud ขายโต๊ะ">
+<meta property="og:description" content="ผังโต๊ะ ลูกค้า และการเงินของงาน Solloud ในที่เดียว">
+<meta property="og:image" content="https://example.github.io/solloud/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/icon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Solloud">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday work tool used one-handed on a phone by typers and partners; calm and tidy
+   IDEA the Solloud stamp on warm paper: brown ink, a vinyl record, three doodle dogs as equals
+   COLOUR paper #EFEAE2 ground, brown ink #2E211A for the one dark card and buttons, green paid, amber owed
+   TYPE Anuphan for everything; the real logo is a picture
+   LAYOUT one phone column (max 520px), four tabs, sheets rise from the bottom, full pages slide in */
+:root{color-scheme:light dark;
+  --bg:light-dark(#EFEAE2,#16110D);--surface:light-dark(#FBF8F3,#221B16);--sunk:light-dark(#E7E0D5,#2D241D);
+  --ink:light-dark(#2E211A,#F1E9DD);--muted:light-dark(#7A6A5C,#A89784);--line:light-dark(#DDD3C5,#3A2F26);
+  --paid:light-dark(#3F7D58,#5DB27F);--paid-soft:light-dark(#DCEBDF,#1C3325);
+  --owe:light-dark(#C0841F,#E2A848);--owe-soft:light-dark(#F6E6C6,#3A2C14);
+  --bad:light-dark(#B5462E,#F08268);--bad-soft:light-dark(#F5DED6,#3B1F18);
+  --spon:light-dark(#4A6FA5,#86A7DA);--spon-soft:light-dark(#DFE6F1,#1E2A3D);
+  --r:22px;--font:"Anuphan","IBM Plex Sans Thai",system-ui,-apple-system,sans-serif;
+  --maxw:520px;--pgw:520px;--pad:16px;--gap:14px;--navh:68px}
+/* no zoom, anywhere (spec 4.5) */
+*{touch-action:pan-x pan-y}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overscroll-behavior:none}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text;font-size:16px}
+select{font-size:16px}
+.postimg{-webkit-touch-callout:default}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--owe);outline-offset:2px}
+.app{max-width:var(--maxw);margin:0 auto;padding:0 max(var(--pad),env(safe-area-inset-right,0px)) calc(var(--navh) + 102px + env(safe-area-inset-bottom,0px)) max(var(--pad),env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:var(--gap)}
+.pane,.mbody{display:flex;flex-direction:column;gap:var(--gap)}
+#p-money{touch-action:pan-y}
+.col{display:contents}
+h1,h2,h3{margin:0;line-height:1.2;font-weight:600;text-wrap:balance}
+.muted{color:var(--muted)}.small{font-size:13px}.nw{white-space:nowrap}
+p,.small,.mt,.note,.pf-sub{text-wrap:pretty}
+.pos{color:var(--paid)}.owe{color:var(--owe)}.neg{color:var(--bad)}
+.pt{font-size:26px}
+/* boot */
+#boot{position:fixed;inset:0;background:#EFEAE2;display:grid;place-items:center;z-index:90;transition:opacity .35s}
+#boot .bw{display:flex;flex-direction:column;align-items:center;gap:22px}
+#boot .lg{width:120px;height:auto;animation:none;aspect-ratio:600/555;background:#3A2418;-webkit-mask:url(assets/logo.png) center/contain no-repeat;mask:url(assets/logo.png) center/contain no-repeat}
+#boot i{display:block;width:30px;height:7px;border-radius:99px;background:#3A2418;animation:pill 1s ease-in-out infinite}
+#boot.out{opacity:0;pointer-events:none}
+#boot .bm{font-size:14px;color:#3A2418;text-align:center;max-width:260px;line-height:1.5}
+.syncp{flex:none;font-size:11px;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--owe-soft);color:var(--ink);white-space:nowrap}
+.syncp.bad{background:var(--bad-soft);color:var(--bad)}
+.late{outline:2px dashed var(--bad);outline-offset:-3px}
+@keyframes pill{0%,100%{transform:scaleX(1)}50%{transform:scaleX(2.2)}}
+@media (prefers-color-scheme:dark){#boot{background:#16110D}#boot i,#boot .lg{background:#F1E9DD}}
+/* header 56px */
+/* header stays on top while scrolling, so the event name is always in view */
+.hd{--hx:max(var(--pad),env(safe-area-inset-left,0px));display:flex;align-items:center;gap:8px;flex:none;position:sticky;top:0;z-index:7;height:calc(64px + env(safe-area-inset-top,0px));padding:calc(8px + env(safe-area-inset-top,0px)) var(--hx) 0;margin:0 calc(-1 * var(--hx));background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 transparent;transition:box-shadow .2s}
+.hd.up{box-shadow:0 1px 0 var(--line),0 8px 18px -14px rgba(46,33,26,.35)}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+.rec{width:28px;height:28px;flex:none;color:var(--ink)}
+.evb{flex:1;border:0;background:none;text-align:left;display:flex;align-items:center;gap:6px;padding:0;min-height:44px}
+.evb .t{flex:1;line-height:1.25;overflow:hidden}
+.evb b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evb span{display:block;font-size:12px;color:var(--muted)}
+.evb .sub{display:flex;align-items:center;gap:6px;min-width:0}.evb .sub>span{display:inline-block;white-space:nowrap}.evb .sub>.syncp{font-size:10.5px;line-height:1.3;padding:1px 7px;color:var(--ink)}.evb .sub>.syncp.bad{color:var(--bad)}.evb .sub>.syncp[hidden]{display:none}
+.evb svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.ic{width:44px;height:44px;border-radius:50%;border:0;background:var(--surface);display:grid;place-items:center;flex:none;color:var(--ink)}
+.ic svg{width:22px;height:22px}
+.av{width:44px;height:44px;border-radius:50%;border:0;background:var(--c);color:#fff;font-weight:600;font-size:17px;flex:none}
+/* hero */
+.hero{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:6px;container-type:inline-size}
+.hero .sub{font-size:13px;opacity:.75}
+.big{font-size:clamp(28px,12cqi,44px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-top:4px;white-space:nowrap}
+.big small{font-size:16px;font-weight:500;opacity:.75;letter-spacing:0}
+.meter{display:flex;height:10px;border-radius:99px;background:color-mix(in srgb,var(--bg) 18%,transparent);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;container-type:inline-size}
+.st{background:var(--surface);border-radius:18px;padding:14px 16px;border:0;text-align:left;display:block;width:100%;color:var(--ink)}
+.st .l{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st .n{font-size:clamp(16px,6.2cqi,22px);font-weight:700;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.st .s{font-size:12px;color:var(--muted)}
+.st.sm{background:var(--sunk);padding:10px 12px}.st.sm .n{font-size:18px}
+/* cards, chips, buttons */
+.card{background:var(--surface);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px}
+.card>h3,.ch{font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;background:var(--surface);border-radius:99px;padding:0 16px;height:44px;font-size:14px;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.card .chip,.pane>.chips .chip.s{background:var(--sunk)}
+.chip:disabled{opacity:.45;cursor:default}
+.chip[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.btn{border:0;border-radius:99px;height:48px;padding:0 20px;font-weight:600;font-size:15px;background:var(--sunk);display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--ink)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.ok{background:var(--paid);color:#fff}
+.btn.danger{background:var(--bad-soft);color:var(--bad)}
+.btn.sm{height:44px;padding:0 14px;font-size:13px}
+.btn.full{width:100%}
+.btn:disabled{opacity:.45}
+.btn.danger:disabled{background:color-mix(in srgb,var(--bad) 10%,transparent);opacity:.6}
+.btn:active,.chip:active,.tab:active,.add:active,.it:active{transform:scale(.96)}
+.surf{background:var(--surface)}
+input,select,textarea{width:100%;border:0;background:var(--sunk);border-radius:14px;height:48px;padding:0 14px;font-size:16px;color:var(--ink)}
+textarea{height:auto;padding:12px 14px}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none}
+input[type=color]{flex:none;-webkit-appearance:none;appearance:none;padding:0;border:0;width:44px;height:44px;border-radius:14px;background:none;overflow:hidden}input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0;border-radius:14px}input[type=color]::-moz-color-swatch{border:0;border-radius:14px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g-map .two .btn{padding:0 10px;font-size:14px;white-space:nowrap}
+.g-todo .it[data-a="todo:buyers:late"]{background:var(--bad-soft)}.g-todo .it[data-a="todo:buyers:late"] .nm{color:var(--bad)}
+.row{display:flex;gap:10px;align-items:center}
+.ck{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px}
+/* add pill + selection bar + tabs */
+.add{position:fixed;right:max(var(--pad),env(safe-area-inset-right,0px),calc((100vw - var(--maxw))/2 + var(--pad)));bottom:calc(var(--navh) + 26px + env(safe-area-inset-bottom,0px));z-index:8;height:52px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);padding:0 22px;font-weight:600;font-size:16px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 20px rgba(46,33,26,.3)}
+.add svg{width:20px;height:20px}
+.add.pgm{bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;justify-content:center;padding:0 12px calc(10px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.nav nav{pointer-events:auto;width:100%;max-width:496px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;height:var(--navh);box-shadow:0 6px 24px rgba(46,33,26,.14)}
+.tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:500;color:var(--muted);height:100%;justify-content:center}
+.tab svg{width:24px;height:24px}
+.tab .dog{width:30px;height:26px}
+.hd .dog.rec{width:34px;height:30px}
+.tab[aria-current=page]{color:var(--ink);font-weight:600}
+.selbar{position:fixed;left:0;right:0;bottom:calc(var(--navh) + 22px + env(safe-area-inset-bottom,0px));z-index:8;display:flex;justify-content:center;padding:0 12px}
+.selbar>div{width:100%;max-width:496px;background:var(--ink);color:var(--bg);border-radius:22px;padding:8px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.selbar .t{flex:1;font-size:13px;line-height:1.3;overflow:hidden}
+.selbar .t b{display:block;font-size:16px}
+.selbar .t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.8}
+.selbar .btn{height:44px;flex:none}
+.selbar .x{background:color-mix(in srgb,var(--bg) 16%,transparent);color:var(--bg);width:44px;padding:0}
+.selbar .go{background:var(--bg);color:var(--ink)}
+/* overview map */
+.ovw{position:relative;margin:0 auto}
+.ovw .d{position:absolute;border-radius:3px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--zc)}
+.ovw .fx{position:absolute;border-radius:6px;background:var(--sunk);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);overflow:hidden;text-align:center;line-height:1.1}
+.ovw .fx.stage{background:var(--ink);color:var(--bg);font-weight:600;font-size:12px}
+.ovw .ar{position:absolute;border:0;background:none;padding:0;z-index:2}
+.ovw .ar .o{position:absolute;inset:0;border:1.5px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.ovw .ar:active .o{border-color:var(--ink)}
+.ovw .ar::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.ovw .pn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;background:var(--surface);border-radius:9px;padding:1px 7px;font-size:11px;font-weight:600;line-height:1.25;text-align:center;pointer-events:none;box-shadow:0 1px 4px rgba(46,33,26,.15);color:var(--ink)}
+.ovw .pn small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.ovw .mr{position:absolute;border-radius:2px;background:var(--line)}
+.ovw .mr.on{background:var(--ink)}
+.d.st-reserved,.seat.st-reserved{background:var(--owe-soft);box-shadow:inset 0 0 0 1.5px var(--owe)}
+.d.st-deposit{background:linear-gradient(135deg,var(--owe) 50%,var(--owe-soft) 50%);box-shadow:none}
+.d.st-paid{background:var(--paid);box-shadow:none}
+.d.st-sponsor,.d.st-guest{background:var(--spon);box-shadow:none}
+.d.st-blocked{background:repeating-linear-gradient(45deg,var(--sunk) 0 3px,var(--line) 3px 4px);box-shadow:none}
+.d.own{background:color-mix(in srgb,var(--oc) 25%,var(--surface));box-shadow:inset 0 0 0 1.5px var(--oc)}
+.d.own.st-paid{background:var(--oc)}
+.d.own.st-deposit{background:linear-gradient(135deg,var(--oc) 50%,color-mix(in srgb,var(--oc) 25%,var(--surface)) 50%)}
+.d.dim,.seat.dim{opacity:.3}
+.d.sel{box-shadow:0 0 0 2px var(--ink);z-index:1}
+.legend{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none}
+/* area view */
+.atop{display:flex;align-items:center;gap:8px;min-height:56px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+.atop .t{flex:1;text-align:center;font-size:18px;font-weight:600;margin-right:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk{border:0;background:none;color:var(--ink);font-weight:600;font-size:16px;height:44px;display:inline-flex;align-items:center;gap:2px;padding:0 8px 0 0;flex:none}
+.bk svg{width:22px;height:22px}
+.loc{display:flex;gap:14px;align-items:center}.loc .ovw{margin:0;flex:none}
+.loc .l{font-size:13px;line-height:1.4}
+.stage-bar{background:var(--ink);color:var(--bg);border-radius:99px;text-align:center;font-size:13px;font-weight:600;padding:4px}
+.sg{display:grid;gap:8px;margin:0 auto;width:100%}
+.seat{aspect-ratio:1;border:0;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 2px var(--zc);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;position:relative;line-height:1.1;transition:transform .12s;color:var(--ink)}
+.seat.hole{background:none;box-shadow:none;pointer-events:none}
+.seat b{font-size:18px;font-weight:700}
+.seat span{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.9}
+.seat .od{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--oc)}
+.seat.st-deposit{background:linear-gradient(135deg,var(--owe) 50%,var(--owe-soft) 50%);box-shadow:none}
+.seat.st-paid{background:var(--paid);box-shadow:none;color:#fff}
+.seat.st-sponsor,.seat.st-guest{background:var(--spon);box-shadow:none;color:#fff}
+.seat.st-blocked{background:repeating-linear-gradient(45deg,var(--sunk) 0 4px,var(--line) 4px 5px);box-shadow:none;color:var(--muted)}
+.seat.own{background:color-mix(in srgb,var(--oc) 22%,var(--surface));box-shadow:inset 0 0 0 2px var(--oc);color:var(--ink)}
+.seat.own.st-paid{background:var(--oc);color:#fff}
+.seat.own.st-deposit{background:linear-gradient(135deg,var(--oc) 50%,color-mix(in srgb,var(--oc) 22%,var(--surface)) 50%)}
+.seat.sel{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--ink);transform:scale(.92)}
+.seat:active{transform:scale(.92)}
+.seat.dash{background:none;box-shadow:inset 0 0 0 2px var(--line);border:2px dashed var(--muted);color:var(--muted)}
+.seat.lock::after{content:"🔒";position:absolute;top:2px;right:4px;font-size:10px}
+/* lists */
+.list{display:flex;flex-direction:column;gap:8px}
+.it{border:0;background:var(--surface);border-radius:18px;padding:14px 16px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;color:var(--ink);min-height:44px}
+.card .it,.box .it{background:var(--sunk)}
+.box .it{background:var(--surface)}
+.it .nm{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.it .am{font-weight:700;text-align:right;white-space:nowrap}
+.it .mt{grid-column:1/-1;font-size:13px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.it.void{opacity:.45;text-decoration:line-through}
+.tag{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--sunk);white-space:nowrap;font-weight:500;color:var(--ink)}
+.card .tag,.it .tag{background:var(--surface)}
+.card .it .tag{background:var(--surface)}
+.tag.paid{background:var(--paid-soft)!important;color:var(--paid)}
+.tag.deposit,.tag.reserved,.tag.owe{background:var(--owe-soft)!important;color:var(--owe)}
+.tag.bad{background:var(--bad-soft)!important;color:var(--bad)}
+.tag.sponsor,.tag.guest{background:var(--spon-soft)!important;color:var(--spon)}
+.who{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.lab{font-size:13px;color:var(--muted);font-weight:600;padding:6px 4px 0}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.empty .rec,.empty .dog{width:96px;height:96px;color:var(--muted);opacity:.7}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px}
+.kv span:nth-child(even){text-align:right;white-space:nowrap;font-weight:600}
+.hbar{display:grid;grid-template-columns:4em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.track{height:12px;border-radius:99px;background:var(--sunk);overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+.note{background:var(--owe-soft);border-radius:16px;padding:12px 14px;font-size:14px}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--sunk);border-radius:99px;padding:4px;gap:4px}
+.seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 16px)/3);border-radius:99px;background:var(--ink);transform:translateX(calc(var(--i,0) * (100% + 4px)));transition:transform .3s cubic-bezier(.3,.8,.2,1)}
+.seg.drag::before{transition:none}
+.seg button{position:relative;z-index:1;border:0;background:none;height:40px;border-radius:99px;font-weight:600;font-size:14px;color:var(--muted);transition:color .2s}
+.seg button[aria-pressed=true]{color:var(--bg)}
+.swhint{display:flex;justify-content:center;gap:6px;margin-top:-6px}
+.swhint i{width:6px;height:6px;border-radius:99px;background:var(--line);transition:width .25s,background .25s}
+.swhint i.on{width:18px;background:var(--muted)}
+#mpane{will-change:transform}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1 * var(--pad));padding:0 var(--pad);scroll-padding:0 var(--pad)}
+.strip::-webkit-scrollbar{display:none}
+.tc{flex:none;width:120px;height:76px;border:0;border-radius:18px;background:var(--surface);scroll-snap-align:start;padding:10px 12px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:1px;color:var(--ink)}
+.tc[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tc b{font-size:15px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:visible;line-height:1.45}
+.tc span{font-size:13px;opacity:.85}.tc .am{color:var(--owe);font-weight:600}.tc[aria-pressed=true] .am{color:#F0C477}
+/* dogs and logo (masks follow theme colour) */
+.dog{display:inline-block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;flex:none}
+.d1{--m:url(assets/dog1.png);aspect-ratio:240/192}.d2{--m:url(assets/dog2.png);aspect-ratio:240/207}.d3{--m:url(assets/dog3.png);aspect-ratio:240/176}
+.trio{display:flex;align-items:flex-end;justify-content:center;gap:10px}
+.trio .dog{height:52px;width:auto}
+.logo{display:inline-block;aspect-ratio:600/555;background:currentColor;-webkit-mask:url(assets/logo.png) center/contain no-repeat;mask:url(assets/logo.png) center/contain no-repeat}
+.foot{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0;color:var(--ink)}
+.foot .logo{width:84px}
+.stamp{width:72px;height:72px;border-radius:50%;border:3px solid currentColor;display:grid;place-items:center;text-align:center;font-weight:700;font-size:13px;line-height:1.1;transform:rotate(-12deg);flex:none;color:var(--bad)}
+.banner{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.banner .stamp{color:var(--bg)}
+.banner.red{background:var(--bad-soft);color:var(--bad);font-weight:600;flex-direction:row;padding:12px 16px;border-radius:16px;text-align:left}
+.add-mode{background:var(--spon-soft);color:var(--spon);border-radius:16px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.add-mode span{flex:1}
+/* full pages */
+#pg{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+#pg.in{animation:slide .2s ease-out}
+@keyframes slide{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}
+.pgtop{position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(6px + env(safe-area-inset-top,0px)) 8px 6px;display:flex;align-items:center;gap:6px;min-height:56px}
+.pgtop .t{position:absolute;left:96px;right:96px;text-align:center;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.pgtop .r{margin-left:auto;font-size:13px;color:var(--paid);padding-right:8px}
+.pgb{max-width:var(--pgw);margin:0 auto;padding:6px max(var(--pad),env(safe-area-inset-right,0px)) calc(110px + env(safe-area-inset-bottom,0px)) max(var(--pad),env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
+.setrow{display:flex;align-items:center;gap:10px}
+.setrow>label{flex:none;width:96px;font-size:14px;color:var(--muted)}
+.zr{display:grid;grid-template-columns:auto minmax(0,1fr) 84px 84px;gap:6px;align-items:end}
+.zr input:not([type=color]){padding:0 8px}
+.zr~.zr .field{font-size:0;gap:0}.zr~.zr .field input{font-size:16px}
+.rowcard{display:flex;flex-direction:column;gap:10px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{border:0;background:var(--sunk);border-radius:16px;min-height:72px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--muted);text-align:center;gap:2px;color:var(--ink)}
+.tile b{font-size:14px}.tile.emp{font-size:24px;color:var(--muted);background:none;border:2px dashed var(--line)}
+.stp{display:flex;align-items:center;gap:10px}
+.stp button{width:48px;height:48px;border-radius:50%;border:0;background:var(--surface);font-size:22px;font-weight:600;color:var(--ink)}
+.stp input{width:72px;text-align:center}
+.count-it{display:flex;flex-direction:column;gap:10px;background:var(--sunk);border-radius:18px;padding:14px}
+/* sheets */
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:92dvh;border-radius:26px 26px 0 0;background:var(--surface);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog[open]{animation:up .24s ease-out}
+dialog::backdrop{background:rgba(22,17,13,.45)}
+dialog.tall{height:92dvh}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sh{padding:10px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+.sh::before{content:"";width:40px;height:5px;border-radius:99px;background:var(--line);align-self:center;flex:none}
+.sh h2{font-size:20px}
+.shh{display:flex;align-items:center;gap:10px}
+.shh h2{flex:1}
+.shh .ic{background:var(--sunk)}
+.box{background:var(--sunk);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.box .chip{background:var(--surface)}
+#d-team .box .btn.sm:not(.danger){background:var(--surface)}
+.box input,.box select,.box textarea{background:var(--surface)}
+.sug{display:flex;flex-direction:column;gap:6px}
+.sug:empty{display:none}
+.sug button{border:0;background:var(--sunk);border-radius:14px;padding:12px 14px;text-align:left;display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:44px;color:var(--ink)}
+.box .sug button{background:var(--surface)}
+.seatchips{display:flex;flex-wrap:wrap;gap:6px}
+.seatchips:empty{display:none}
+.sc{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border-radius:22px;padding:4px 6px 4px 12px;font-size:14px;font-weight:600;min-height:44px}
+.box .sc{background:var(--surface)}
+.sc.bad{background:var(--bad-soft);color:var(--bad)}
+.sc button{border:0;background:var(--sunk);border-radius:99px;height:36px;padding:0 12px;font-size:12px;color:var(--bad)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;text-wrap:balance;font-size:14px;z-index:99;max-width:calc(100vw - 32px);text-align:center;display:flex;align-items:center;gap:10px;pointer-events:none}
+.toast .rec{width:26px;height:22px;color:var(--bg);animation:hop .6s ease-out}
+.dogswap{animation:hop .5s ease-out}
+@keyframes hop{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-6px) rotate(-10deg)}70%{transform:translateY(0) rotate(6deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.toast .rec,.dogswap{animation:none}}
+.postimg{width:100%;border-radius:14px;display:block}
+.prog{height:8px;border-radius:99px;background:var(--surface);overflow:hidden;display:flex}
+.prog i{display:block;height:100%;background:var(--paid)}
+.pill{display:inline-block;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:600;background:var(--sunk);white-space:nowrap}
+.pill.on{background:var(--paid-soft);color:var(--paid)}.pill.off{background:var(--owe-soft);color:var(--owe)}
+details>summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:14px;color:var(--muted);list-style:none}details>summary::-webkit-details-marker{display:none}details>summary::after{content:'›';font-size:18px;transition:transform .15s}details[open]>summary::after{transform:rotate(90deg)}
+/* projected profit: the one card on the money tab that should jump out */
+.profit{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;padding:18px 20px 16px;color:#fff;display:flex;flex-direction:column;gap:10px;container-type:inline-size;
+  background:radial-gradient(110% 90% at 100% 0%,rgba(255,255,255,.24),transparent 55%),linear-gradient(150deg,#55A074 0%,#337152 55%,#24533B 100%);
+  box-shadow:0 20px 36px -18px rgba(36,83,59,.85),inset 0 1px 0 rgba(255,255,255,.3)}
+.profit.neg{background:radial-gradient(110% 90% at 100% 0%,rgba(255,255,255,.22),transparent 55%),linear-gradient(150deg,#D0644A 0%,#A6432C 55%,#82321F 100%);box-shadow:0 20px 36px -18px rgba(130,50,31,.8),inset 0 1px 0 rgba(255,255,255,.3)}
+.pf-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);border-radius:99px;padding:4px 12px 4px 10px;font-size:13px;font-weight:600}
+.pf-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
+.pf-big{font-size:clamp(40px,16cqi,68px);font-weight:700;line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.18);margin:2px 0}
+.pf-sub{font-size:13px;opacity:.85;margin-top:-4px}
+.pf-bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center;font-size:13px;margin-top:2px}
+.pf-bars b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.pf-tr{height:10px;border-radius:99px;background:rgba(0,0,0,.18);overflow:hidden;display:flex}
+.pf-tr i{display:block;height:100%}
+.pf-tr .a{background:#fff}.pf-tr .p{background:repeating-linear-gradient(45deg,rgba(255,255,255,.75) 0 4px,rgba(255,255,255,.35) 4px 8px)}
+.pf-key{display:flex;gap:14px;font-size:12px;opacity:.8}
+.pf-key .kp{background:repeating-linear-gradient(45deg,rgba(255,255,255,.9) 0 3px,rgba(255,255,255,.35) 3px 6px)}
+.pf-key span{display:inline-flex;align-items:center;gap:5px}.pf-key i{width:12px;height:8px;border-radius:99px;display:inline-block}
+.pf-note{font-size:13px;opacity:.9;border-top:1px solid rgba(255,255,255,.22);padding-top:10px}
+.pf-dog{position:absolute;z-index:-1;right:-14px;bottom:-18px;width:140px;color:#fff;opacity:.12;transform:rotate(-10deg);pointer-events:none}
+.profit.pfin{animation:pfin .5s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pfin{from{transform:scale(.94);opacity:.4}to{transform:none;opacity:1}}
+/* ---------- sizes: small phones ---------- */
+@media (max-width:359px){:root{--pad:12px;--gap:12px}
+  .hero,.profit{padding:16px}.stats{gap:8px}.st{padding:12px 13px}.tc{width:108px}.chip{padding:0 13px}
+  .seg button{font-size:13px}.card{padding:14px}.it{padding:12px 14px}.add{padding:0 18px;font-size:15px}.tab{font-size:10px}}
+/* short screens (phone on its side, small outer screens) */
+@media (max-height:520px){:root{--navh:54px}
+  .tab{flex-direction:row;gap:6px;font-size:12px}.tab svg,.tab .dog{width:22px;height:20px}.hd{height:calc(54px + env(safe-area-inset-top,0px))}
+  .nav{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}}
+/* ---------- wide: iPhone Duo open, tablets, phones on their side ---------- */
+@media (min-width:600px){:root{--maxw:1080px;--pgw:660px;--pad:24px;--gap:16px}
+  .lay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
+  .lay>*{grid-column:1/-1}
+  .lay>.col{grid-column:auto;display:flex;flex-direction:column;gap:var(--gap)}
+  .list.many{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .list.many>.lab,.list.many>.empty{grid-column:1/-1}
+  .stats.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .nav nav{max-width:520px}.selbar>div{max-width:560px}
+  .pt{font-size:30px}
+  dialog{margin:auto;border-radius:26px;max-width:560px}.sh::before{display:none}
+  .sg{gap:10px}.seat b{font-size:20px}
+  /* home, held tall: status side by side, big map underneath */
+  #p-home.lay>.col{display:contents}
+  #p-home.lay>.col>.g-hero,#p-home.lay>.col>.g-stats{grid-column:auto;align-self:stretch}
+  #p-home.lay{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+  #p-home .g-stats{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr}
+  #p-home .g-stats .st{display:flex;flex-direction:column;justify-content:center}
+  #p-home .g-hero{justify-content:center}
+  #p-home .g-full,#p-home .g-map,#p-home .g-todo{grid-column:1/-1}}
+#p-home .g-map{order:1}#p-home .g-todo{order:2}
+@media (min-width:600px) and (orientation:portrait){.g-map .chips{flex-wrap:wrap}}
+/* home, held wide: status left, map right */
+@media (min-width:600px) and (orientation:landscape){
+  #p-home.lay{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  #p-home.lay>.col{display:flex}
+  #p-home.lay>.col.b{position:sticky;top:12px}
+  #p-home .g-stats{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}}
+/* folding screens that report the hinge: one column per side of it */
+@media (horizontal-viewport-segments:2){:root{--maxw:none}
+  .lay,#p-home.lay{grid-template-columns:calc(env(viewport-segment-width 0 0) - var(--pad) - 16px) calc(env(viewport-segment-width 1 0) - var(--pad) - 16px);column-gap:calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 32px)}}
+@media (min-width:1000px){:root{--pad:32px}}
+/* big tablets (iPad Pro): wider page, three-across lists */
+@media (min-width:1180px){:root{--maxw:1200px}.list.many{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ---------- the menu goes where each system puts it (html[data-nav], set by navMode()) ----------
+   bottom : iPhone, every Android (phones, Galaxy Fold, Pixel Fold, tablets) - floating bar at the bottom
+   rail-r : iPhone Duo, folded or open - icon pill on the right edge low by the thumb, round + button under it
+   top    : iPad and computers (iPadOS) - floating tab bar at the top centre, + in the title row */
+html:not([data-nav=bottom]) .selbar{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+html:not([data-nav=bottom]) .app{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+/* iPhone Duo: like the system tab bar - icons only in a glass pill, the action on its own circle below */
+html[data-nav=rail-r]{--railw:60px;--tabh:52px;--plus:60px;--railr:max(10px,env(safe-area-inset-right,0px));--railb:calc(12px + env(safe-area-inset-bottom,0px))}
+html[data-nav=rail-r] .app{padding-right:calc(var(--pad) + max(0px,calc(var(--railw) + 14px - max(0px,(100vw - var(--maxw))/2))))}
+html[data-nav=rail-r] .nav{left:auto;right:var(--railr);bottom:calc(var(--railb) + var(--plus) + 10px);padding:0;display:block}
+html[data-nav=rail-r] .nav nav{width:var(--railw);max-width:none;height:auto;grid-template-columns:minmax(0,1fr);grid-auto-rows:var(--tabh);padding:4px 0;border-radius:99px;box-shadow:0 6px 22px rgba(46,33,26,.16),inset 0 0 0 .5px color-mix(in srgb,var(--ink) 12%,transparent)}
+html[data-nav=rail-r] .tab{position:relative;font-size:0;gap:0;padding:0}
+html[data-nav=rail-r] .tab svg{width:24px;height:24px}html[data-nav=rail-r] .tab .dog{width:30px;height:26px}
+html[data-nav=rail-r] .tab[aria-current=page]::before{content:"";position:absolute;inset:3px 5px;border-radius:99px;background:var(--sunk);z-index:-1}
+html[data-nav=rail-r] .add:not(.pgm){right:var(--railr);bottom:var(--railb);width:var(--plus);height:var(--plus);padding:0;border-radius:50%;justify-content:center;font-size:0;gap:0}
+html[data-nav=rail-r] .add:not(.pgm) svg{width:26px;height:26px}
+html[data-nav=rail-r] .selbar{padding-right:calc(var(--railw) + 26px)}
+/* iPad / computer: tab bar floats at the top centre, title row underneath, + at the end of the title row */
+html[data-nav=top]{--topbar:58px}
+html[data-nav=top] .nav{top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto;padding:0 12px}
+html[data-nav=top] .nav nav{width:auto;max-width:none;height:48px;grid-template-columns:repeat(4,auto);padding:4px;gap:2px;border-radius:99px}
+html[data-nav=top] .tab{flex-direction:row;gap:6px;font-size:14px;padding:0 16px;height:40px;border-radius:99px}
+html[data-nav=top] .tab svg{width:20px;height:20px}html[data-nav=top] .tab .dog{width:24px;height:21px}
+html[data-nav=top] .tab[aria-current=page]{background:var(--sunk)}
+html[data-nav=top] .hd{height:calc(64px + var(--topbar) + env(safe-area-inset-top,0px));padding-top:calc(8px + var(--topbar) + env(safe-area-inset-top,0px))}
+html[data-nav=top] .hd .evb{margin-right:var(--addw,0px)}
+html[data-nav=top] .atop{padding-top:calc(8px + var(--topbar) + env(safe-area-inset-top,0px));padding-right:var(--addw,0px)}
+html[data-nav=top] .atop .t{margin-right:0}
+html[data-nav=top] .add:not(.pgm){top:calc(env(safe-area-inset-top,0px) + var(--topbar) + 18px);bottom:auto;height:44px;padding:0 18px;font-size:15px;box-shadow:none;right:calc(max(var(--pad),env(safe-area-inset-right,0px),(100vw - var(--maxw))/2 + var(--pad)) + 104px)}
+html[data-nav=top] .add:not(.pgm) svg{width:18px;height:18px}
+html[data-nav=top] .add.inarea{right:max(var(--pad),env(safe-area-inset-right,0px),calc((100vw - var(--maxw))/2 + var(--pad)))}
+@media (max-height:520px){html[data-nav=rail-r]{--tabh:44px;--plus:50px}}
+@media (prefers-color-scheme:dark){html[data-nav=bottom] .nav nav{background:color-mix(in srgb,var(--sunk) 92%,transparent);border:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="boot" aria-label="กำลังโหลด"><div class="bw"><i class="lg"></i><i></i></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-rec" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6" opacity=".6"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></g></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.4 3.5 5.2"/></g></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/><path d="M6 6l9-3 1 3" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l4-3 4 1.5 3-1.5 4 3 5-1"/><path d="M6 9v7l4 3 3-1 3 1 4-3v-6"/><path d="M10 10.5l3.5 3.5"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div class="app" id="app">
+  <header class="hd" id="hd">
+    <i class="rec dog dogmark" aria-hidden="true"></i>
+    <button class="evb" type="button" id="evBtn" aria-label="เปลี่ยนงาน"><span class="t"><b id="evName"></b><span class="sub"><span id="evCd"></span><span class="syncp" id="syncP" hidden></span></span></span><svg><use href="#i-down"/></svg></button>
+    <button class="ic" type="button" id="toLog" aria-label="ประวัติการแก้ไข"><svg><use href="#i-clock"/></svg></button>
+    <button class="av" type="button" id="meBtn" aria-label="ฉัน"></button>
+  </header>
+  <section id="p-home" class="pane"></section>
+  <section id="p-buyers" class="pane" hidden></section>
+  <section id="p-money" class="pane" hidden></section>
+  <section id="p-spons" class="pane" hidden></section>
+</div>
+
+<div id="pg" hidden></div>
+<button class="add" type="button" id="add" hidden></button>
+<div class="selbar" id="selbar" hidden><div>
+  <button class="btn x" type="button" id="selClear" aria-label="ยกเลิกที่เลือก"><svg width="20" height="20"><use href="#i-x"/></svg></button>
+  <div class="t"><b id="selN"></b><span id="selTxt"></span></div>
+  <button class="btn" type="button" id="selMore" style="background:color-mix(in srgb,var(--bg) 16%,transparent);color:var(--bg);padding:0 14px">อื่นๆ</button>
+  <button class="btn go" type="button" id="selBook">จองโต๊ะ</button>
+</div></div>
+<div class="nav" id="nav"><nav aria-label="เมนู">
+  <button class="tab" type="button" data-tab="home"><i class="dog dogmark" aria-hidden="true"></i>หน้าหลัก</button>
+  <button class="tab" type="button" data-tab="buyers"><svg><use href="#i-users"/></svg>ลูกค้า</button>
+  <button class="tab" type="button" data-tab="money"><svg><use href="#i-wallet"/></svg>การเงิน</button>
+  <button class="tab" type="button" data-tab="spons"><svg><use href="#i-hand"/></svg>สปอนเซอร์</button>
+</nav></div>
+<div class="toast" id="toast" hidden></div>
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script>
+{
+'use strict';
+const $=id=>document.getElementById(id);
+/* where the menu goes: follow the system the app is running on (see the CSS notes on html[data-nav]) */
+function navMode(){
+  const ua=navigator.userAgent,tp=navigator.maxTouchPoints||0,short=Math.min(screen.width,screen.height),mac=/Macintosh/.test(ua)&&tp>1;
+  const iphone=/iPhone/.test(ua)||(mac&&short<740);            /* an iPad is at least 744 wide; a Duo asking for the desktop site is not */
+  if(iphone)return Math.max(screen.width,screen.height)/short<1.6?'rail-r':'bottom';  /* Duo screens (folded or open) are near-square; other iPhones are about 2:1 */
+  if(/Android/.test(ua)||((navigator.userAgentData||{}).platform==='Android')||(/Linux/.test(ua)&&tp>0))return'bottom';  /* Android keeps the bottom bar on every size */
+  return innerWidth<600?'bottom':'top'}
+const setNav=()=>{let m=navMode();try{const q=new URLSearchParams(location.search).get('nav');if(q)m=q}catch{}document.documentElement.dataset.nav=m};
+setNav();
+/* ================= sync: demo (this phone only) or shared through the Apps Script web app ================= */
+function makeSync(){
+  const API=String(window.SOLLOUD_API||'').trim(),KK='solloud-k',KO='solloud-outbox',KR='solloud-rev';
+  const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+  let token=null,outbox=[],rev=0,busy=false,offline=false,timer=null,lastOk=0,authErr='',prevKey=null;
+  const hasKey=!!(new URLSearchParams(location.search).get('k')||ls.get(KK));
+  const Y={remote:!!API&&hasKey,waiting:false,replaying:false,depth:0};Y.demo=!Y.remote;
+  const saveBox=()=>ls.set(KO,JSON.stringify(outbox));
+  Y.boot=()=>{const q=new URLSearchParams(location.search);
+    if(!Y.remote){let d=Store.load();if(!d||!d.seedDay||dayDiff(d.seedDay)<-7)d=seed();const as=q.get('as');if(as&&d.people.some(p=>p.id===as)){d.me=as;Store.save(d)}return d}
+    const k=q.get('k'),old=ls.get(KK);if(k&&k!==old){prevKey=old;if(!old)ls.set(KK,k);ls.set(KR,'0')}
+    Store.key='solloud-live-v3';token=k||old;
+    if(!k&&token){q.set('k',token);try{history.replaceState(history.state,'',location.pathname+'?'+q+location.hash)}catch{}}
+    try{outbox=JSON.parse(ls.get(KO)||'[]')}catch{outbox=[]}rev=+ls.get(KR)||0;
+    const d=Store.load();if(d)return d;Y.waiting=true;return blankData('')};   /* placeholder behind the boot screen until the first pull */
+  /* every write runs here first (instant screen), then goes to the server in order */
+  Y.wrap=()=>{if(!Y.remote)return;for(const k of WRITE){const f=Store[k];Store[k]=function(...a){if(Y.replaying||Y.depth)return f.apply(Store,a);
+    const rec=[],asFor=Store.asFor||null;Store._rec=rec;Y.depth++;let r;try{r=f.apply(Store,a)}finally{Y.depth--;Store._rec=null}
+    outbox.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),action:k,args:JSON.parse(JSON.stringify(a)),ids:rec,event:D.activeEvent,forWho:asFor});saveBox();setTimeout(Y.flush,0);return r}}};
+  async function post(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:token,...body})});return r.json()}
+  Y.flush=async()=>{if(busy||!outbox.length||!token||authErr)return;busy=true;Y.paint();const op=outbox[0];let res;
+    try{res=await post(op)}catch(x){busy=false;offline=true;Y.paint();clearTimeout(timer);timer=setTimeout(Y.flush,8000);return}
+    busy=false;offline=false;if(res.auth){fail(res.err);return}
+    if(!res.ok&&!res.D){   /* server error, not a rule refusal: keep the write and try again */
+      op.tries=(op.tries||0)+1;
+      if(op.tries<3){saveBox();offline=true;Y.paint();clearTimeout(timer);timer=setTimeout(Y.flush,8000);return}
+      outbox.shift();saveBox();toast('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง');rev=0;ls.set(KR,'0');Y.paint();
+      if(outbox.length)Y.flush();else Y.pull();return}
+    if(prevKey){prevKey=null;ls.set(KK,token)}
+    outbox.shift();saveBox();if(!res.ok)toast(/[\u0E00-\u0E7F]/.test(res.err)?'ไม่สำเร็จ: '+res.err:'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง');
+    if(res.D)adopt(res);else{Y.paint();Y.pull()}
+    if(outbox.length)Y.flush()};
+  Y.pull=async()=>{if(!Y.remote||!token||authErr||busy||outbox.length)return;let res;const tk=token;
+    try{const r=await fetch(API+(API.includes('?')?'&':'?')+'k='+encodeURIComponent(token)+'&rev='+rev);res=await r.json()}catch(x){offline=true;Y.paint();return}
+    offline=false;if(res.auth){if(tk===token)fail(res.err);return}if(!res.ok)return;if(prevKey){prevKey=null;ls.set(KK,token)}lastOk=Date.now();
+    if(res.same){if(res.me&&res.me!==D.me){D.me=res.me;Store.save(D);dirty();renderAll();redrawSheets();rerenderPage()}Y.paint();return}
+    const a=document.activeElement;if(!Y.waiting&&a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;   /* someone is typing: take the new data on the next round */
+    adopt(res)};
+  Y.call=async(action,args)=>{if(!token)throw new Error('ยังไม่ได้เปิดจากลิงก์ของคุณ');const res=await post({id:Date.now().toString(36),action,args});if(res.auth){fail(res.err);throw new Error(res.err)}if(res.D)adopt(res);if(!res.ok)throw new Error(res.err);return res};
+  const keepKey=()=>{const q=new URLSearchParams(location.search);if(q.get('k')===token)return;q.set('k',token);try{history.replaceState(history.state,'',location.pathname+'?'+q+location.hash)}catch{}};
+  Y.setToken=t=>{token=t;ls.set(KK,t);keepKey()};
+  window.addEventListener('popstate',()=>{if(token)keepKey()});   /* older history entries still show the previous key: a reload there would bring it back */
+  function adopt(res){const act=D.activeEvent,d=res.D;d.me=res.me||d.me;
+    d.activeEvent=d.events.some(e=>e.id===act)?act:d.events.some(e=>e.id===d.activeEvent)?d.activeEvent:(d.events[0]||{}).id;
+    D=d;rev=res.rev;ls.set(KR,String(rev));lastOk=Date.now();
+    Y.replaying=true;const keep=[];
+    for(const op of outbox){const ev=D.activeEvent;try{D.activeEvent=op.event;replay(op.action,op.args,op.ids,op.forWho);keep.push(op)}catch(x){toast('ไม่สำเร็จ: '+x.message)}finally{D.activeEvent=ev}}
+    Y.replaying=false;if(keep.length!==outbox.length){outbox=keep;saveBox()}
+    const first=Y.waiting;Y.waiting=false;Store.save(D);dirty();
+    if(S.area&&!ctx().A.some(a=>a.id===S.area))leaveArea();
+    renderAll();redrawSheets();rerenderPage();Y.paint();if(first&&Y.onReady)Y.onReady()}
+  function fail(m){if(prevKey){const t=prevKey;prevKey=null;Y.setToken(t);Y.flush();Y.pull();return}authErr=m||'ลิงก์นี้ใช้ไม่ได้';Y.paint();if(Y.waiting){if(Y.onReady)Y.onReady(authErr)}else block()}
+  /* the link stopped working while the app was open: cover the screen (the outbox is kept) */
+  function block(){for(const d of document.querySelectorAll('dialog[open]'))d.close();const old=$('boot');if(old){if(old.dataset.dead)return;old.remove()}
+    document.body.insertAdjacentHTML('beforeend','<div id="boot" data-dead="1" role="alert"><div class="bw"><i class="lg"></i><p class="bm">ลิงก์นี้ใช้ไม่ได้แล้ว ขอลิงก์ใหม่จากหุ้นส่วน</p></div></div>')}
+  Y.paint=()=>{const el=$('syncP');if(!el)return;const t=Y.demo?'เดโม':authErr?'ลิงก์ใช้ไม่ได้':busy?'กำลังบันทึก…':outbox.length?`ยังไม่ส่ง ${outbox.length} รายการ`:offline?'ออฟไลน์':'';
+    el.hidden=!t;el.textContent=t;el.classList.toggle('bad',!!authErr||(offline&&outbox.length>0))};
+  Y.status=()=>authErr?authErr:`อัปเดตล่าสุด ${lastOk?thTime(lastOk):'–'}${outbox.length?` · ยังไม่ส่ง ${outbox.length} รายการ`:''}`;
+  Y.start=()=>{if(!Y.remote){Y.paint();return}
+    Y.flush();Y.pull();setInterval(()=>{if(document.visibilityState==='visible'){Y.flush();Y.pull()}},20000);
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){Y.flush();Y.pull()}});
+    window.addEventListener('online',()=>{Y.flush();Y.pull()})};
+  return Y}
+const Sync=makeSync();D=Sync.boot();Sync.wrap();
+const S={tab:'home',area:null,mode:'status',mapOwner:'',sel:[],adding:null,bf:'all',bq:'',typer:'',seg:'ov',lf:'all',rule:'share',cat:'all',logAll:false,logWho:'',pg:[],stk:'all',rowMenu:null};
+if(!D.events.some(e=>e.id===D.activeEvent))D.activeEvent=D.events[0].id;
+
+let C=null;
+const ctx=()=>{if(!C){const e=cur(),B=buyersCalc(e);C={e,B,M:money(e,B,S.rule),T:tablesOf(e),A:areasOf(e),K:null};C.K=counts(e,B);C.L=new Set(Object.keys(B).filter(id=>{const h=holdInfo(e,id,B);return h&&h.late}));C.TM=Object.fromEntries(C.T.map(t=>[t.n,t]))}return C};
+const dirty=()=>{C=null};
+
+/* ================= navigation: history + stack ================= */
+const NAVS=[];let pushed=0,skipPop=0,canPush=true,deferred=[];
+function doPush(){try{history.pushState({s:NAVS.length},'');pushed++}catch{canPush=false}}
+function navOpen(close){NAVS.push(close);if(!canPush)return;if(skipPop>0)deferred.push(1);else doPush()}
+function flushDeferred(){while(deferred.length){deferred.pop();if(NAVS.length>pushed)doPush();else break}}
+function navClosed(c){const i=NAVS.lastIndexOf(c);if(i<0)return;NAVS.splice(i,1);
+  if(canPush&&pushed>0&&!deferred.length){pushed--;skipPop++;try{history.back()}catch{skipPop--}setTimeout(()=>{if(skipPop>0){skipPop=0;flushDeferred()}},400)}
+  else if(deferred.length)deferred.pop()}
+window.addEventListener('popstate',()=>{if(skipPop>0){skipPop--;if(!skipPop)flushDeferred();return}
+  if(!NAVS.length)return;const c=NAVS.pop();pushed=Math.max(0,pushed-1);c()});
+function closeTop(){const c=NAVS[NAVS.length-1];if(!c)return;c();navClosed(c)}
+
+/* ================= generic sheets and pages ================= */
+const SH={},PG={};
+const sheet=(name,def)=>{SH[name]=def};const page=(name,def)=>{PG[name]=def};
+function drawSheet(name){const def=SH[name],d=$('d-'+name);if(!d)return;const t=d.scrollTop;d.firstChild.innerHTML=def.render(def.st,def.p);d.scrollTop=t}
+function openSheet(name,p){
+  const def=SH[name];let d=$('d-'+name);
+  if(!d){d=document.createElement('dialog');d.id='d-'+name;d.innerHTML='<div class="sh"></div>';document.body.appendChild(d);
+    d.addEventListener('close',()=>{const c=d._cl;d._cl=null;if(c)navClosed(c);if(def.onClose)def.onClose()});
+    d.addEventListener('click',e=>{if(e.target===d){d.close();return}const x=e.target.closest('[data-close]');if(x&&d.contains(x)){d.close();return}
+      const el=e.target.closest('[data-a]');if(el&&d.contains(el)&&def.click)def.click(el.dataset.a,el,e)});
+    const inp=(e,ch)=>{const el=e.target;if(el.dataset&&el.dataset.f)def.st[el.dataset.f]=el.type==='checkbox'?el.checked:el.value;if(def.input)def.input(el,def.st,ch,e)};
+    d.addEventListener('input',e=>inp(e,false));d.addEventListener('change',e=>inp(e,true));
+    wireSheetDrag(d)}
+  def.p=p||{};def.st=def.init?def.init(def.p):{};
+  d.classList.toggle('tall',!!def.tall);drawSheet(name);
+  if(!d.open){d.showModal();d._cl=()=>d.close();navOpen(d._cl)}
+  if(def.after)def.after(d,def.st,def.p);return d}
+const closeSheet=name=>{const d=$('d-'+name);if(d&&d.open)d.close()};
+const sheetOpen=name=>{const d=$('d-'+name);return !!(d&&d.open)};
+function redrawSheets(){for(const n of Object.keys(SH))if(SH[n].redraw&&sheetOpen(n))drawSheet(n)}
+function wireSheetDrag(d){let y0=null,dy=0,x0=0;
+  d.addEventListener('touchstart',e=>{const t=e.touches[0],top=d.getBoundingClientRect().top;y0=(t.clientY-top<48&&d.scrollTop<=0)?t.clientY:null;x0=t.clientX;dy=0},{passive:true});
+  d.addEventListener('touchmove',e=>{if(y0==null||e.touches.length>1)return;dy=e.touches[0].clientY-y0;if(dy>0){d.style.transform=`translateY(${dy}px)`;d.style.transition='none'}},{passive:true});
+  d.addEventListener('touchend',()=>{if(y0==null)return;d.style.transition='transform .2s';if(dy>90){d.style.transform='translateY(100%)';setTimeout(()=>{d.style.transform='';d.style.transition='';d.close()},180)}else d.style.transform='';y0=null;dy=0;setTimeout(()=>{if(d.style.transition==='transform .2s')d.style.transition=''},250)},{passive:true})}
+function pushPage(name,p){const def=PG[name],it={name,p:p||{},st:def.init?def.init(p||{}):{}};
+  S.pg.push(it);navOpen(()=>{S.pg.pop();renderPage()});renderPage(true)}
+function renderPage(anim){
+  const el=$('pg'),it=S.pg[S.pg.length-1];
+  if(!it){el.hidden=true;el.innerHTML='';el.style.transform='';document.documentElement.style.overflow='';renderAll();return}
+  const def=PG[it.name],prev=S.pg[S.pg.length-2],bn=prev?PG[prev.name].title(prev):'หน้าหลัก',t=el.scrollTop;
+  el.innerHTML=`<div class="pgtop"><button type="button" class="bk" data-a="__back"><svg width="22" height="22"><use href="#i-left"/></svg>${esc(def.backText?def.backText(it,bn):bn)}</button><span class="t">${esc(def.title(it))}</span>${def.right?`<span class="r">${def.right(it)}</span>`:''}</div><div class="pgb">${def.render(it)}</div>`;
+  el.hidden=false;document.documentElement.style.overflow='hidden';
+  if(anim){el.classList.remove('in');void el.offsetWidth;el.classList.add('in')}else el.scrollTop=t;
+  renderChrome();if(def.after)def.after(it,el)}
+$('pg').addEventListener('click',e=>{const it=S.pg[S.pg.length-1];if(!it)return;const el=e.target.closest('[data-a]');if(!el)return;
+  if(el.dataset.a==='__back'){tryBack();return}PG[it.name].click&&PG[it.name].click(el.dataset.a,el,it,e)});
+const pgInput=ch=>e=>{const it=S.pg[S.pg.length-1];if(!it)return;const el=e.target;if(el.dataset&&el.dataset.f)it.st[el.dataset.f]=el.type==='checkbox'?el.checked:el.value;const d=PG[it.name];if(d.input)d.input(el,it,ch)};
+$('pg').addEventListener('input',pgInput(false));$('pg').addEventListener('change',pgInput(true));
+function tryBack(){const it=S.pg[S.pg.length-1];if(it&&PG[it.name].canBack&&!PG[it.name].canBack(it))return;closeTop()}
+const rerenderPage=()=>{if(S.pg.length)renderPage()};
+
+/* ================= misc ui helpers ================= */
+const press=(box,attr,val)=>{if(!box)return;for(const b of box.querySelectorAll('['+attr+']'))b.setAttribute('aria-pressed',String(b.getAttribute(attr)===String(val)))};
+const whoChip=id=>id==='fund'?'<span class="who">กองกลาง</span>':`<span class="who"><i class="dot" style="--c:${esc((P(id)||{}).color)}"></i>${esc(pname(id))}</span>`;
+/* the three dogs are equals: one is picked at random each time the app opens (header + home tab); toasts take turns */
+const DOG=1+Math.floor(Math.random()*3);let dogTurn=DOG;
+let markDog=DOG,taps=0;
+const setMark=n=>document.querySelectorAll('.dogmark').forEach(e=>{e.classList.remove('d1','d2','d3');e.classList.add('d'+n)});
+setMark(DOG);
+/* every 5 taps the next dog takes the header + home tab */
+document.addEventListener('pointerup',()=>{if(++taps%5)return;markDog=markDog%3+1;setMark(markDog);
+  document.querySelectorAll('.dogmark').forEach(e=>{e.classList.remove('dogswap');void e.offsetWidth;e.classList.add('dogswap')})},{passive:true});
+const recSvg=c=>{dogTurn=dogTurn%3+1;return`<i class="rec dog d${dogTurn} ${c||''}" aria-hidden="true"></i>`};
+const dogs=n=>`<i class="dog d${n}"></i>`;
+const trio=()=>`<div class="trio">${dogs(1)}${dogs(2)}${dogs(3)}</div>`;
+const chipBtn=(attr,val,label,on,extra='')=>`<button type="button" class="chip" data-${attr}="${esc(val)}" aria-pressed="${!!on}" ${extra}>${label}</button>`;
+function toast(m,rec){const t=$('toast');t.innerHTML=(rec?recSvg():'')+'<span>'+esc(m)+'</span>';t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2400)}
+function tryAct(fn){try{fn();return true}catch(x){toast(x.message);return false}}
+function commit(msg,rec){Store.save(D);dirty();renderAll();if(msg)toast(msg,rec)}
+function arm(b,fn,label){if(b.dataset.armed){fn();return}b.dataset.armed='1';b.dataset.lab=b.textContent;b.textContent='แตะอีกครั้งเพื่อยืนยัน';clearTimeout(b._t);b._t=setTimeout(()=>{if(b.isConnected&&b.dataset.armed){delete b.dataset.armed;b.textContent=b.dataset.lab}},4000)}
+const noop=()=>{};
+
+/* ================= overview geometry + render ================= */
+function geom(e,W,o={}){
+  const maxCell=o.maxCell||18,sgp=o.sg??8,rg=o.rg??10,stH=o.stH??22,vis=s=>s&&(!s.off||o.showOff),rows=e.layout.rows.map(r=>({slots:Object.fromEntries(SK.map(k=>[k,vis(r.slots[k])?r.slots[k]:null]))})).filter((r,i)=>SK.some(k=>r.slots[k])||!SK.some(k=>e.layout.rows[i].slots[k]));
+  const wOf=s=>!s?0:s.type==='block'?s.cols:s.w,hOf=s=>!s?0:s.type==='block'?s.rows:s.h;
+  let L=0,Cc=0,R=0;for(const r of rows){L=Math.max(L,wOf(r.slots.left));Cc=Math.max(Cc,wOf(r.slots.center));R=Math.max(R,wOf(r.slots.right))}
+  const T=Math.max(1,L+Cc+R),rh=rows.map(r=>Math.max(1,...SK.map(k=>hOf(r.slots[k]))));
+  let cell=Math.min(maxCell,Math.floor((W-2*sgp-(T-1)*2)/T));
+  if(o.maxH){cell=Math.min(cell,Math.floor((o.maxH-stH-rg-rows.length*rg)/sum(rh,x=>x)-2))}
+  cell=Math.max(3,cell);const u=cell+2,wt=T*u-2+2*sgp,ox=Math.max(0,Math.floor((W-wt)/2));
+  const x0={left:0,center:L*u+sgp,right:(L+Cc)*u+2*sgp},off={left:s=>(L-wOf(s))*u,center:s=>Math.floor((Cc-wOf(s))*u/2),right:()=>0};
+  const g={cell,u,W,wt,areas:[],fx:[],tabs:[],offs:[],stage:{x:ox+x0.center,y:0,w:Cc*u-2,h:stH}},org={};let y=stH+rg;
+  rows.forEach((r,ri)=>{for(const k of SK){const s=r.slots[k];if(!s)continue;const bx=ox+x0[k]+off[k](s);
+    if(s.type==='fixture')g.fx.push({x:bx,y,w:s.w*u-2,h:s.h*u-2,label:s.label});
+    else{org[s.id]={bx,y};if(s.off)g.offs.push({x:bx,y,w:s.cols*u-2,h:s.rows*u-2});s.cells.forEach((c,i)=>{if(c)g.tabs.push({n:c.n,z:c.z,off:s.off,x:bx+(i%s.cols)*u,y:y+Math.floor(i/s.cols)*u})})}}
+    y+=rh[ri]*u-2+rg});
+  g.H=Math.max(stH,y-rg);
+  for(const a of areasOf(e)){const og=org[a.bid];g.areas.push({a,x:og.bx+a.c0*u-1,y:og.y-1,w:(a.c1-a.c0)*u-2+2,h:a.block.rows*u-2+2})}
+  return g}
+function tcls(e,B,n,base,TM){
+  const st=stateOf(e,n,B),x=e.bk[n],o=x&&x.buyer?B[x.buyer]:null,t=TM[n];let cls=base+' st-'+st,sty=`--zc:${zone(e,t?t.z:'').color}`;
+  if(o){const ow=P(o.b.owner);sty+=`;--oc:${ow?ow.color:'#999'}`}
+  if(S.mode==='owner'&&o)cls+=' own';
+  if(S.mapOwner&&!(o&&o.b.owner===S.mapOwner))cls+=' dim';
+  if(S.sel.includes(+n))cls+=' sel';
+  if(o&&ctx().L.has(o.b.id))cls+=' late';
+  return{cls,sty,st,o,x}}
+function ovHtml(c,W,o={}){
+  const e=c.e,g=geom(e,W,o);let h=`<div class="ovw" style="width:${o.mini?g.wt:W}px;height:${g.H}px">`;
+  h+=`<div class="fx stage" style="left:${g.stage.x}px;top:0;width:${g.stage.w}px;height:${g.stage.h}px">${o.mini?'':'เวที'}</div>`;
+  for(const f of g.fx)h+=`<div class="fx" style="left:${f.x}px;top:${f.y}px;width:${f.w}px;height:${f.h}px">${o.mini?'':esc(f.label)}</div>`;
+  if(o.mini){for(const q of g.areas)h+=`<i class="mr${q.a.id===o.cur?' on':''}" style="left:${q.x+1}px;top:${q.y+1}px;width:${q.w-2}px;height:${q.h-2}px"></i>`}
+  else{for(const t of g.tabs){if(t.off){h+=`<i class="d st-free" style="left:${t.x}px;top:${t.y}px;width:${g.cell}px;height:${g.cell}px;--zc:${zone(e,t.z).color};opacity:.25"></i>`;continue}const r=tcls(e,c.B,t.n,'d',c.TM);h+=`<i class="${r.cls}" style="left:${t.x}px;top:${t.y}px;width:${g.cell}px;height:${g.cell}px;${r.sty}"></i>`}
+    for(const f of g.offs)h+=`<div class="fx" style="left:${f.x}px;top:${f.y}px;width:${f.w}px;height:${f.h}px;background:transparent;font-size:11px">ซ่อนอยู่</div>`;
+    if(o.areas)for(const q of g.areas){const ts=areaCells(q.a).filter(x=>x.cell),free=ts.filter(x=>!e.bk[x.cell.n]).length;
+      h+=`<button type="button" class="ar" data-a="area:${q.a.id}" style="left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px" aria-label="${esc(q.a.name)} ${free?'ว่าง '+free:'เต็ม'}"><span class="o"></span>${o.labels?`<span class="pn">${esc(q.a.name)}<small>${free?'ว่าง '+free:'เต็ม'}</small></span>`:''}</button>`}}
+  return h+'</div>'}
+const mapW=()=>Math.min(window.innerWidth,innerWidth>=600?660:520)-(innerWidth>=600?80:64);
+/* per-device view preference (localStorage, not in the data blob, not synced, not logged): show area name + free count on the home map */
+const lblOn=()=>{try{const v=localStorage.getItem('solloud-maplabels');if(v!==null)return v==='1'}catch{}return !!S.lbl};
+const lblChip=()=>{const on=lblOn();return`<button type="button" role="switch" aria-checked="${on}" data-a="lbl" style="border:0;background:none;height:44px;padding:0;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:500;color:var(--ink)">แสดงจำนวนว่าง <span class="pill${on?' on':''}">${on?'เปิด':'ปิด'}</span></button>`};
+function modeChips(c){return chipBtn('mode','status','สีตามการจ่าย',S.mode==='status')+chipBtn('mode','owner','สีตามผู้ดูแล',S.mode==='owner')+sellers().map(p=>`<button type="button" class="chip" data-mo="${p.id}" aria-pressed="${S.mapOwner===p.id}"><i class="dot" style="--c:${p.color}"></i>เฉพาะ${esc(p.name)}</button>`).join('')}
+const addingBanner=()=>{if(!S.adding)return'';const e=cur(),nm=S.adding.k==='buyer'?(D.buyers.find(b=>b.id===S.adding.id)||{}).name:(spn(e,S.adding.id)||{}).name;return`<div class="add-mode"><span>กำลังเพิ่มโต๊ะให้ ${esc(nm)}</span><button type="button" class="btn sm" data-a="addcancel">ยกเลิก</button></div>`};
+const selPrice=(e,n,TM)=>{const t=TM[n];return t?priceFor(e,zone(e,t.z),defPT(e)):0};
+
+/* ================= home ================= */
+function todoRows(c){const e=c.e,M=c.M,rows=[],owing=Object.values(c.B).filter(o=>o.due>0),st=evStatus(e);
+  const nq=openReqs(e).length;if(nq&&isPartner()&&st!=='closed')rows.push(['reqs',`คำขอรออนุมัติ ${nq} รายการ`]);
+  const late=[...c.L];if(late.length&&st!=='closed')rows.push(['buyers',`เลยกำหนดมัดจำ ${late.length} ราย`,'late']);
+  if(owing.length)rows.push(['buyers',`ลูกค้าค้างจ่าย ${owing.length} ราย · ${baht(sum(owing,o=>o.due))}`,'due']);
+  const soon=M.pend.filter(x=>x.due&&dayDiff(x.due)<=7);if(soon.length)rows.push(['money',`บิลครบกำหนดใน 7 วัน ${soon.length} รายการ`]);
+  const held=sum(M.people.filter(r=>r.held>0),r=>r.held);if(held>0)rows.push(['money',`เงินลูกค้าอยู่ในบัญชีส่วนตัว ${baht(held)}`]);
+  const und=sum(e.sponsors,s=>s.benefits.filter(b=>!b.done).length);if(und)rows.push(['spons',`สิทธิ์สปอนเซอร์ยังไม่ส่งมอบ ${und} ข้อ`]);
+  if(dayDiff(e.date)<=0&&!e.stockClosed&&st!=='closed')rows.push(['count','นับสต็อกปิดงาน']);
+  if(st==='ended'&&isPartner())rows.push(['close','ปิดงาน']);
+  return rows.slice(0,5)}
+function renderHome(){
+  const c=ctx(),e=c.e,el=$('p-home'),K=c.K;el.classList.remove('lay');
+  if(!c.T.length){el.innerHTML=`<div class="empty card" style="padding:32px 16px"><div style="color:var(--muted);opacity:.7">${trio()}</div><b style="color:var(--ink);font-size:17px">งานนี้ยังไม่มีผังโต๊ะ</b>${isPartner()&&!RO()?'<button class="btn dark" type="button" data-a="mklayout">สร้างผังโต๊ะ</button>':'<span>รอหุ้นส่วนสร้างผัง</span>'}</div>`;return}
+  if(S.area){el.innerHTML=areaHtml(c);const ch=el.querySelector('[data-cur]');if(ch)ch.scrollIntoView({inline:'center',block:'nearest'});return}
+  const mp=(k,col)=>`<i style="width:${K[k]/Math.max(1,K.sellable)*100}%;background:${col}"></i>`;
+  const stt=(l,n,s,cls,a)=>`<button type="button" class="st" ${a?`data-a="${a}"`:'disabled'}><div class="l">${l}</div><div class="n ${cls}">${n}</div><div class="s">${s}</div></button>`;
+  const todo=todoRows(c),ro=RO();el.classList.add('lay');
+  el.innerHTML=`<div class="col a">`+(ro?`<div class="banner g-full"><div class="stamp" style="color:var(--bg)">ปิดงาน<br>แล้ว</div><b>งานนี้ปิดแล้ว ดูได้อย่างเดียว</b>${trio()}${isPartner()?'<button type="button" class="btn sm" data-a="reopen">เปิดงานอีกครั้ง</button>':''}</div>`:'')+(S.adding?`<div class="g-full">${addingBanner()}</div>`:'')+
+  `<div class="hero g-hero"><div class="big">ขายแล้ว ${K.sold} <small>/ ${K.sellable} โต๊ะ</small></div>
+    <div class="meter">${mp('paid','var(--paid)')}${mp('deposit','var(--owe)')}${mp('reserved','color-mix(in srgb,var(--owe) 45%,transparent)')}</div>
+    <div class="sub" style="opacity:1">จ่ายครบ ${K.paid} · มัดจำ ${K.deposit} · ยังไม่จ่าย ${K.reserved} · ว่าง ${K.free}</div>
+    <div class="sub">ไม่นับ: สปอนเซอร์ ${K.sponsor} · แขก ${K.guest} · ตัดออก ${K.blocked}</div></div>
+  <div class="stats g-stats">${stt('เก็บเงินแล้ว',baht(c.M.sales),`${e.pays.filter(p=>!p.void).length} สลิป`,'pos')}${stt('ลูกค้ายังค้าง',baht(c.M.recv),`${Object.values(c.B).filter(o=>o.due>0).length} ราย`,'owe','tile-due')}</div>`+
+  (todo.length?`<div class="card g-todo"><h3>ต้องทำ</h3><div class="list">${todo.map(t=>`<button type="button" class="it" data-a="todo:${t[0]}${t[2]?':'+t[2]:''}"><span class="nm" style="font-weight:500;font-size:15px">${esc(t[1])}</span><span class="am muted">›</span></button>`).join('')}</div></div>`:'')+
+  `</div><div class="col b"><div class="card g-map"><div class="ch"><span>ผังโต๊ะ</span>${lblChip()}</div><div class="small muted" style="margin-top:-6px">แตะพื้นที่เพื่อเลือกโต๊ะ</div>
+    <div id="ovbox"></div>
+    <div class="chips" id="mapModes">${modeChips(c)}</div>
+    <div class="two"><button type="button" class="btn" data-a="post">รูปผังสำหรับโพสต์</button><button type="button" class="btn" data-a="free">คัดลอกโต๊ะว่าง</button></div></div></div>`;
+  const box=$('ovbox'),W=(box.clientWidth-4)||mapW(),wide=innerWidth>=600,land=wide&&innerWidth>innerHeight;
+  box.innerHTML=ovHtml(c,W,{areas:true,labels:lblOn(),maxCell:wide?30:18,maxH:land?Math.max(220,innerHeight-250):wide?Math.round(innerHeight*.56):undefined})}
+function areaHtml(c){
+  const e=c.e,a=c.A.find(x=>x.id===S.area)||c.A[0];if(!a){S.area=null;return''}
+  const cells=areaCells(a),ts=cells.filter(x=>x.cell),free=ts.filter(x=>!e.bk[x.cell.n]).length,zs=[...new Set(ts.map(x=>x.cell.z))],cols=a.c1-a.c0;
+  const dir=a.sk==='left'?'→':a.sk==='right'?'←':'↑';
+  const grid=cells.map(({r,c:cc,cell})=>{if(!cell)return`<span style="grid-area:${r+1}/${cc+1}"></span>`;
+    const q=tcls(e,c.B,cell.n,'seat',c.TM),x=q.x,nm=q.o?q.o.b.name:x&&x.flag?(x.flag==='sponsor'?'สปอนเซอร์':x.flag==='guest'?'แขก':'ตัดออก'):'';
+    return`<button type="button" class="${q.cls}" style="grid-area:${r+1}/${cc+1};${q.sty}" data-a="seat:${cell.n}" aria-label="${esc(`โต๊ะ ${cell.n} ${ST[q.st]} ${nm}`)}">${q.o&&S.mode==='status'&&P(q.o.b.owner)?'<i class="od"></i>':''}<b>${cell.n}</b>${nm?`<span>${esc(nm)}</span>`:''}</button>`}).join('');
+  const sw=(bg,t)=>`<span><i class="sw" style="background:${bg}"></i>${t}</span>`;
+  const leg=S.mode==='status'?sw('var(--surface);box-shadow:inset 0 0 0 2px var(--muted)','ว่าง (ขอบ = สีโซน)')+sw('var(--owe-soft)','ยังไม่จ่าย')+sw('linear-gradient(135deg,var(--owe) 50%,var(--owe-soft) 50%)','มัดจำ')+sw('var(--paid)','จ่ายครบ')+sw('var(--spon)','สปอนเซอร์/แขก')+sw('repeating-linear-gradient(45deg,var(--sunk) 0 3px,var(--line) 3px 4px)','ตัดออก')+'<span>จุดมุม = สีผู้ดูแล</span>':sellers().map(p=>sw(p.color,p.name)).join('')+'<span>ทึบ จ่ายครบ · ครึ่ง มัดจำ · อ่อน ยังไม่จ่าย</span>';
+  return`<div class="atop"><button type="button" class="bk" data-a="areaback"><svg><use href="#i-left"/></svg>ผังรวม</button><span class="t">${esc(a.name)}</span></div>`+addingBanner()+
+  `<div class="card"><div class="loc">${ovHtml(c,72,{mini:true,cur:a.id,sg:2,rg:2,stH:6,maxCell:6})}<div class="l"><div>${zs.map(z=>`${esc(zone(e,z).name)} ${baht(zone(e,z).price)}`).join(' · ')}</div><b>ว่าง ${free} จาก ${ts.length}</b></div></div></div>
+  <div class="chips" id="areaChips">${c.A.map(x=>`<button type="button" class="chip" data-a="area:${x.id}" aria-pressed="${x.id===a.id}" ${x.id===a.id?'data-cur="1"':''}>${esc(x.name)}</button>`).join('')}</div>
+  <div class="stage-bar">ทางเวที ${dir}</div>
+  <div class="sg" style="grid-template-columns:repeat(${cols},minmax(0,1fr));max-width:${cols*72+(cols-1)*8}px">${grid}</div>
+  <div class="legend">${leg}</div><div class="chips" id="mapModes">${modeChips(c)}</div>
+  <p class="small muted" style="margin:0;text-align:center">แตะโต๊ะว่างเพื่อเลือก เลือกได้หลายตัว${RO()?'':''}</p>`}
+
+/* ================= buyers tab ================= */
+function typerStats(c,pid){const mine=Object.values(c.B).filter(o=>o.b.owner===pid&&o.seats.length),r=c.M.people.find(x=>x.p.id===pid);
+  return{mine,seats:sum(mine,o=>o.seats.length),agreed:sum(mine,o=>o.agreed),paid:sum(mine,o=>Math.min(o.paid,o.agreed)),due:sum(mine,o=>Math.max(o.due,0)),held:r?r.held:0}}
+function renderBuyers(){
+  const c=ctx(),e=c.e,el=$('p-buyers');let rows=Object.values(c.B).filter(o=>o.st!=='none');
+  if(!rows.length&&!S.bq&&!S.typer&&S.bf==='all'){el.innerHTML=`<h2 class="pt">ลูกค้า</h2><div class="empty card" style="padding:32px 16px"><i class="dog d1" style="width:96px;height:auto;color:var(--muted);opacity:.7"></i><b style="color:var(--ink);font-size:17px">ยังไม่มีลูกค้า</b><span>กด "+ ลูกค้าใหม่" เพื่อจองโต๊ะแรก</span></div>`;return}
+  const strip=`<button type="button" class="tc" data-a="typer:" aria-pressed="${!S.typer}"><b>ทั้งหมด</b><span>${rows.length} ราย</span><span>${sum(rows,o=>o.seats.length)} โต๊ะ</span></button>`+sellers().map(p=>{const t=typerStats(c,p.id);return`<button type="button" class="tc" data-a="typer:${p.id}" aria-pressed="${S.typer===p.id}"><b><i class="dot" style="--c:${p.color}"></i>${esc(p.name)}</b><span>${t.seats} โต๊ะ</span><span class="am">${t.due?'ค้าง '+baht(t.due):'&nbsp;'}</span></button>`}).join('');
+  let sumCard='';
+  if(S.typer&&P(S.typer)){const t=typerStats(c,S.typer),tl=(a,b,cl='')=>`<div class="st sm"><div class="l">${a}</div><div class="n ${cl}">${b}</div></div>`;
+    sumCard=`<div class="card"><div class="stats">${tl('ยอดขาย',baht(t.agreed))}${tl('เก็บแล้ว',baht(t.paid),'pos')}${tl('ค้างเก็บ',baht(t.due),t.due?'owe':'')}${tl('ถือเงินอยู่',baht(t.held),t.held>0?'neg':'')}</div>${t.held>0?`<div class="note small">ลูกค้าโอนเข้าบัญชีส่วนตัว ${baht(t.held)} ยังไม่โอนเข้ากองกลาง${isPartner()&&!RO()?`<br><button class="btn sm dark" type="button" data-a="xfer:${S.typer}" style="margin-top:8px">บันทึกว่าโอนแล้ว</button>`:''}</div>`:''}</div>`}
+  if(S.typer)rows=rows.filter(o=>o.b.owner===S.typer);
+  if(S.bf==='mine')rows=rows.filter(o=>o.b.owner===D.me);if(S.bf==='due')rows=rows.filter(o=>o.due>0);if(S.bf==='paid')rows=rows.filter(o=>o.st==='paid');if(S.bf==='late')rows=rows.filter(o=>c.L.has(o.b.id));
+  const q=S.bq.trim().toLowerCase();if(q)rows=rows.filter(o=>[o.b.name,o.b.realName,o.b.phone].join(' ').toLowerCase().includes(q)||(/^\d+$/.test(q)&&o.seats.includes(+q)));
+  rows.sort((a,b)=>S.bf==='due'?b.due-a.due:(a.seats[0]||9999)-(b.seats[0]||9999));
+  const focus=document.activeElement&&document.activeElement.id==='bq';
+  const inner=`<div class="strip">${strip}</div>${sumCard}
+  <div class="chips">${[['all','ทั้งหมด'],['mine','ของฉัน'],['due','ค้างจ่าย'],['late','เลยกำหนด'],['paid','จ่ายครบ']].map(([k,t])=>chipBtn('bf',k,t,S.bf===k,'style="background:var(--surface)"')).join('')}</div>
+  <div class="small muted">${rows.length} ราย · ${sum(rows,o=>o.seats.length)} โต๊ะ · ค้าง ${baht(sum(rows,o=>Math.max(o.due,0)))}</div>
+  <div class="list many">${rows.map(o=>`<button type="button" class="it" data-a="buyer:${esc(o.b.id)}"><span class="nm">${esc(o.b.name)}</span><span class="am ${o.due>0?'owe':o.due<0?'neg':'pos'}">${o.due>0?'ค้าง '+baht(o.due):o.due<0?'คืน '+baht(-o.due):baht(o.agreed)}</span><span class="mt"><span class="tag ${o.st==='refund'?'bad':o.st}">${ST[o.st]}</span>${c.L.has(o.b.id)?'<span class="tag bad">เลยกำหนด</span>':''}โต๊ะ ${o.seats.join(', ')||'–'} · ${whoChip(o.b.owner)}</span></button>`).join('')||'<div class="empty">ไม่พบลูกค้า</div>'}</div>
+  <button class="btn full surf" type="button" data-a="gsheet">คัดลอกไป Google Sheet</button>`;
+  if(focus&&$('bwrap')){$('bwrap').innerHTML=inner;return}
+  el.innerHTML=`<h2 class="pt">ลูกค้า</h2><input type="search" id="bq" placeholder="ค้นหาชื่อ เบอร์ หรือเลขโต๊ะ" value="${esc(S.bq)}" style="background:var(--surface)"><div id="bwrap" style="display:flex;flex-direction:column;gap:14px">${inner}</div>`}
+
+/* ================= money tab ================= */
+function renderMoney(){
+  const c=ctx(),e=c.e,M=c.M,el=$('p-money'),can=isPartner()&&!RO();
+  const si=segIdx(),from=S.segFrom??si;
+  const seg=`<div class="seg" id="mseg" role="tablist" style="--i:${from}">${SEGS.map(([k,t],i)=>`<button type="button" role="tab" data-a="seg:${k}" aria-pressed="${i===si}" aria-selected="${i===si}">${t}</button>`).join('')}</div><div class="swhint" aria-hidden="true">${SEGS.map((x,i)=>`<i class="${i===si?'on':''}"></i>`).join('')}</div>`;
+  const note=(S.seg!=='stock'&&!isPartner())?'<div class="note">คุณเป็นทีมขาย ดูบัญชีได้อย่างเดียว</div>':'';
+  let body='';
+  if(S.seg==='list')body=ledgerHtml(c);else if(S.seg==='stock')body=stockHtml(c);else body=moneyOv(c);
+  el.innerHTML=`<h2 class="pt">การเงิน</h2>${seg}<div id="mpane" class="mbody${S.seg==='ov'||!S.seg?' lay':''}">${note}${body}</div>`;
+  if(from!==si){const g=$('mseg');void g.offsetWidth;g.style.setProperty('--i',si)}
+  S.segFrom=null;
+  if(S.pfAnim){S.pfAnim=false;countUp(el.querySelector('.pf-big'))}}
+const SEGS=[['ov','ภาพรวม'],['list','รายการ'],['stock','สต็อก']];
+const segIdx=()=>Math.max(0,SEGS.findIndex(s=>s[0]===S.seg));
+/* the projected-profit number counts up when the overview comes into view */
+function countUp(n){if(!n||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const to=+n.dataset.v||0,t0=performance.now(),d=700;
+  n.closest('.profit').classList.add('pfin');
+  const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);n.textContent=sg(Math.round(to*e));if(k<1&&n.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
+/* change money segment, sliding the content toward the side it comes from */
+function goSeg(k,dir){const old=segIdx();if(SEGS[old][0]===k)return;S.segFrom=old;S.seg=k;if(k==='ov')S.pfAnim=true;
+  dir=dir||(SEGS.findIndex(s=>s[0]===k)>old?1:-1);
+  const top=$('mseg')?$('mseg').getBoundingClientRect().top+scrollY-70:0;
+  renderAll();if(scrollY>top)window.scrollTo(0,Math.max(0,top));
+  const p=$('mpane');if(!p||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  p.style.transition='none';p.style.transform=`translateX(${dir*28}%)`;p.style.opacity='0';void p.offsetWidth;
+  p.style.transition='transform .28s cubic-bezier(.2,.8,.2,1),opacity .22s';p.style.transform='';p.style.opacity='';
+  setTimeout(()=>{if(p.isConnected)p.style.transition=''},300)}
+function moneyOv(c){const e=c.e,M=c.M,free=Object.keys(c.TM).filter(n=>!e.bk[n]).map(n=>zone(e,c.TM[n].z).price);
+  let be='';if(M.proj<0&&free.length){const need=-M.proj,desc=[...free].sort((a,b)=>b-a);let s2=0,i=0;while(i<desc.length&&s2<need)s2+=desc[i++];be=s2>=need?`ต้องขายอีกอย่างน้อย ${i} โต๊ะถึงคุ้มทุน · `:'ขายหมดก็ยังไม่คุ้มทุน · '}
+  const stt=(l,n,s,cls='')=>`<div class="st"><div class="l">${l}</div><div class="n ${cls}">${n}</div><div class="s">${s}</div></div>`;
+  const pend=[...M.pend].sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+  const hold=[{name:'บัญชีกองกลาง',amt:M.fund,id:'fund'},...M.people.filter(r=>r.held).map(r=>({name:r.p.name+' (บัญชีส่วนตัว)',amt:r.held,id:r.p.id,c:r.p.color}))];
+  const can=isPartner()&&!RO();
+  const inA=M.sales+M.other,inP=Math.max(0,M.recv-M.refund),outA=M.expPaid,outP=M.pendKnown,top=Math.max(1,inA+inP,outA+outP),pc=v=>(v/top*100).toFixed(2)+'%';
+  return`<div class="profit ${M.proj<0?'neg':''}"><span class="pf-tag">${e.status==='closed'?'กำไรจริง':'กำไรคาดการณ์'}</span>
+    <div class="pf-big" data-v="${Math.round(M.proj)}">${sg(M.proj)}</div><div class="pf-sub">${e.status==='closed'?'ปิดงานแล้ว':'ถ้าเก็บเงินลูกค้าครบ และจ่ายบิลครบ'}</div>
+    <div class="pf-bars"><span>รายรับ</span><span class="pf-tr"><i class="a" style="width:${pc(inA)}"></i><i class="p" style="width:${pc(inP)}"></i></span><b>${baht(inA+inP)}</b>
+      <span>รายจ่าย</span><span class="pf-tr"><i class="a" style="width:${pc(outA)}"></i><i class="p" style="width:${pc(outP)}"></i></span><b>${baht(outA+outP)}</b></div>
+    <div class="pf-key"><span><i style="background:#fff"></i>เกิดขึ้นแล้ว</span><span><i class="kp"></i>รอเก็บ / รอจ่าย</span></div>
+    <div class="pf-note">${be}โต๊ะว่าง ${free.length} โต๊ะ มูลค่าเต็ม ${baht(sum(free,x=>x))}${M.pendUnknown?` · ยังไม่รวมบิลไม่รู้ยอด ${M.pendUnknown} รายการ`:''}</div>
+    <i class="dog d${markDog} pf-dog" aria-hidden="true"></i></div>
+  <div class="stats s4">${stt('รายรับเก็บแล้ว',baht(M.sales+M.other),`ขายโต๊ะ ${baht(M.sales)}`,'pos')}${stt('จ่ายแล้ว',baht(M.expPaid),`${e.exp.filter(x=>x.status==='paid'&&!x.void).length} รายการ`,'neg')}${stt('กำไรตอนนี้',sg(M.profit),'เก็บแล้ว − จ่ายแล้ว',M.profit<0?'neg':'pos')}${stt('เงินในกองกลาง',baht(M.fund),'ตอนนี้')}</div>
+  <div class="col a"><div class="card"><h3><span>บิลที่ยังไม่จ่าย</span><span class="small muted">${baht(M.pendKnown)}</span></h3><div class="list">${pend.map(x=>`<button type="button" class="it" data-a="m:exp:${x.id}"><span class="nm">${esc(x.title)}</span><span class="am ${x.amt==null?'muted':'neg'}">${x.amt==null?'ไม่รู้ยอด':baht(x.amt)}</span><span class="mt">${x.due?`<span class="tag reserved">ครบกำหนด ${thDate(x.due)}</span>`:''}${esc(x.cat||'')}</span></button>`).join('')||'<div class="empty">ไม่มีบิลค้าง</div>'}</div></div></div>
+  <div class="col b"><div class="card"><h3><span>เงินอยู่ที่ใคร</span></h3><div class="list">${hold.map(h=>`<div class="it"><span class="nm who">${h.c?`<i class="dot" style="--c:${h.c}"></i>`:''}${esc(h.name)}</span><span class="am">${baht(h.amt)}</span>${h.id!=='fund'&&h.amt>0?`<span class="mt">เงินลูกค้าที่โอนเข้าบัญชีนี้ ต้องโอนต่อเข้ากองกลาง${can?` <button class="btn sm dark" type="button" data-a="xfer:${h.id}">บันทึกว่าโอนแล้ว</button>`:''}</span>`:''}</div>`).join('')}</div></div>
+  <div class="card"><h3><span>${e.status==='closed'?'แบ่งเงินหุ้นส่วน':'แบ่งเงินหุ้นส่วน ถ้าปิดบัญชีวันนี้'}</span></h3><div class="chips">${chipBtn('rule','share','แบ่งตามทุนที่ตกลง',S.rule==='share')}${chipBtn('rule','actual','แบ่งตามเงินที่ลงจริง',S.rule==='actual')}</div>
+  <div class="list">${M.people.filter(r=>r.share>0||r.held||r.out).map(r=>`<div class="it"><span class="nm">${whoChip(r.p.id)}</span><span class="am ${r.net<0?'neg':'pos'}">${Math.abs(r.net)<1?'เคลียร์แล้ว':r.net>0?'รับคืน '+baht(r.net):'โอนเข้า '+baht(-r.net)}</span><span class="mt" style="display:block"><span class="kv">${r.share?`<span>ทุนที่ตกลง</span><span>${baht(r.share)}</span>`:''}${r.cap?`<span>ลงเงินสด</span><span>${baht(r.cap)}</span>`:''}${r.out?`<span>ออกค่าใช้จ่ายแทน</span><span>${baht(r.out)}</span>`:''}${r.held?`<span>ถือเงินขายอยู่</span><span>${baht(r.held)}</span>`:''}${r.share?`<span>ส่วนแบ่งกำไร</span><span>${sg(r.cut)}</span>`:''}${r.share&&r.contrib<r.share?`<span class="neg">ลงทุนยังไม่ครบ</span><span class="neg">ขาด ${baht(r.share-r.contrib)}</span>`:''}</span></span></div>`).join('')}</div>
+  <p class="small muted" style="margin:0">กองกลาง ${baht(M.fund)} กันจ่ายบิลค้าง ${baht(M.pendKnown)} เหลือแบ่ง ${sg(M.fundAfter)} · กำไรหลังหักบิลค้าง ${sg(M.split)} · ${S.rule==='share'?'แบ่งตามทุนที่ตกลง คนที่ลงไม่ครบก็ได้เท่ากัน':'แบ่งตามเงินที่ลงจริง ลงน้อยได้น้อย'}</p></div></div>`}
+const INC_KIND={sponsor:'สปอนเซอร์',stocksale:'ขายของต่อ',return:'คืนของ',other:'รายรับอื่น'};
+function ledgerHtml(c){const e=c.e,L=[];const lf=S.lf;
+  if(lf==='all'||lf==='sale')for(const p of e.pays){const b=D.buyers.find(x=>x.id===p.buyer);L.push({d:p.date,k:'pay:'+p.id,t:(b?b.name:'?'),a:Math.abs(p.amt),s:p.amt<0?-1:1,void:p.void,m:p.amt<0?`คืนเงินลูกค้า · ออกจาก${pname(p.to)} · โดย ${pname(p.by)}`:`ค่าโต๊ะ · เข้า${pname(p.to)} · โดย ${pname(p.by)}`})}
+  if(lf==='all'||lf==='exp')for(const x of e.exp.filter(x=>x.status==='paid'||x.void))L.push({d:x.date,k:'exp:'+x.id,void:x.void,nt:x.void,t:x.title,a:x.amt,s:-1,m:(x.who==='fund'?'จ่ายจากกองกลาง':pname(x.who)+' ออกเงินแทน')+(x.stockMove?' · สต็อก':'')});
+  if(lf==='all'||lf==='other'){for(const i of e.inc)L.push({d:i.date,k:'inc:'+i.id,void:i.void,nt:i.void,t:i.title,a:i.amt,s:1,m:(INC_KIND[i.kind]||'รายรับอื่น')+' · เข้า'+pname(i.who)})}
+  if(lf==='all'||lf==='cap'){for(const x of e.cap)L.push({d:x.date,k:'cap:'+x.id,void:x.void,nt:x.void,t:pname(x.who)+' ลงทุน',a:x.amt,s:0,m:'เข้ากองกลาง'});for(const x of e.xfer)L.push({d:x.date,k:'xfer:'+x.id,void:x.void,nt:x.void,t:pname(x.who)+' โอนเข้ากองกลาง',a:x.amt,s:0,m:'ย้ายเงิน ไม่กระทบกำไร'})}
+  L.sort((a,b)=>(b.d||'').localeCompare(a.d||''));let day=null,h='';
+  for(const r of L.slice(0,120)){if(r.d!==day){day=r.d;h+=`<div class="lab">${thDate(day,{weekday:'short',day:'numeric',month:'short'})}</div>`}
+    h+=`<button type="button" class="it${r.void?' void':''}"${r.nt?' disabled':` data-a="m:${r.k}"`}><span class="nm">${esc(r.t)}</span><span class="am ${r.s>0?'pos':r.s<0?'neg':''}">${r.s>0?'+':r.s<0?'−':''}${baht(r.a)}</span><span class="mt">${r.void?'<span class="tag">ยกเลิกแล้ว</span>':''}${esc(r.m)}</span></button>`}
+  return`<div class="chips">${[['all','ทั้งหมด'],['sale','ขายโต๊ะ'],['exp','รายจ่าย'],['other','รายรับอื่น'],['cap','ทุน/โอน']].map(([k,t])=>chipBtn('lf',k,t,S.lf===k,'style="background:var(--surface)"')).join('')}</div><div class="list many">${h||'<div class="empty">ยังไม่มีรายการเงิน</div>'}</div>`}
+
+/* ================= stock ================= */
+function calcCount(e,rows){const SO=stockOf(e).filter(r=>r.inQ>0),out=[];let purchases=0,usedVal=0,leftVal=0,carry=0,resell=0,ret=0,waste=0,sold=0,refund=0,spon=0;
+  for(const r of SO){const c=rows[r.item]||{},left=Math.max(0,Math.min(r.inQ,c.left==null?r.inQ:+c.left||0)),used=r.inQ-left,uv=used*r.unit,lv=left*r.unit,d=c.disp||'waste';
+    purchases+=r.cost;usedVal+=uv;leftVal+=lv;spon+=r.sponVal;
+    if(left>0){if(d==='carry')carry+=lv;else if(d==='resell'){resell+=lv;sold+=+c.amt||0}else if(d==='return'){ret+=lv;refund+=+c.amt||0}else waste+=lv}
+    out.push({r,left,used,uv,lv,d})}
+  return{rows:out,purchases,usedVal,leftVal,carry,resell,ret,waste,sold,refund,spon,real:purchases-sold-refund-carry}}
+function sumCard(t,title){return`<div class="card" style="background:var(--ink);color:var(--bg)"><div class="ch"><span>${title||'สรุปสต็อกงานนี้'}</span></div>
+  <div class="kv" style="font-size:15px"><span>ซื้อของทั้งหมด</span><span>${baht(t.purchases)}</span><span>ใช้ไปในงาน</span><span>${baht(t.usedVal)}</span><span>เหลือ มูลค่า</span><span>${baht(t.leftVal)}</span></div>
+  <div style="font-size:13px;opacity:.85">ยกไปงานหน้า ${baht(t.carry)} · ขายต่อได้ ${baht(t.resell)} · คืนร้าน ${baht(t.ret)} · ตัดทิ้ง ${baht(t.waste)}</div>
+  <div class="kv" style="font-size:16px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);padding-top:8px"><span>ค่าของจริงของงานนี้</span><span>${baht(t.real)}</span></div>${t.spon?`<div style="font-size:12px;opacity:.7">ของจากสปอนเซอร์ มูลค่า ${baht(t.spon)} ไม่นับเป็นต้นทุน</div>`:''}</div>`}
+function stockHtml(c){const e=c.e,SO=stockOf(e).filter(r=>r.inQ>0),ro=RO(),cl=!!e.stockClosed;
+  const buy=sum(SO,r=>r.cost),spv=sum(SO,r=>r.sponVal);
+  if(!SO.length)return`<div class="empty card" style="padding:32px 16px"><i class="dog d2" style="width:96px;height:auto;color:var(--muted);opacity:.7"></i><b style="color:var(--ink);font-size:17px">ยังไม่มีของในสต็อก</b><span>กด "+ รับของเข้า" เมื่อซื้อหรือได้ของจากสปอนเซอร์</span></div>`;
+  const head=cl?sumCard(calcCount(e,(e.count||{}).rows||{})):`<div class="card"><div class="ch"><span>ของเข้า ${baht(buy)}</span><span class="pill off">ยังไม่นับปิดงาน</span></div><div class="small muted">จากสปอนเซอร์ มูลค่า ${baht(spv)}</div></div>`;
+  const cat=S.stk,list=SO.filter(r=>cat==='all'||(D.items.find(i=>i.id===r.item)||{}).cat===cat);
+  const ib=e.stockClosed||ro?'':dayDiff(e.date)<=0?`<button type="button" class="btn dark full" data-a="count">นับของปิดงาน</button>`:'<div class="note">นับของปิดงานได้ตั้งแต่วันงาน</div>';
+  const pb=cl&&!ro&&isPartner()?`<button type="button" class="btn full" data-a="count">แก้การนับ</button>`:'';
+  return head+`<div class="chips">${chipBtn('stk','all','ทั้งหมด',cat==='all','style="background:var(--surface)"')}${CATS.map(([k,t])=>chipBtn('stk',k,t,cat===k,'style="background:var(--surface)"')).join('')}</div>
+  <div class="list many">${list.map(r=>{const it=D.items.find(i=>i.id===r.item)||{name:'?',unit:''},nt=e.notes[r.item]||[...e.moves].reverse().find(m=>m.item===r.item&&!m.void&&m.note&&m.type!=='carryOut')?.note||'';
+    return`<button type="button" class="it" data-a="item:${r.item}"><span class="nm">${esc(it.name)}</span><span class="am">${r.onHand>0?`มี ${r.onHand} ${esc(it.unit)}`:'หมดแล้ว'}</span><span class="mt">${r.onHand>0?`ทุน ${baht(r.onCost)}`:`ใช้ไป ${r.used} ${esc(it.unit)}`}${r.sponQ?` · สปอนเซอร์ ${r.sponQ}`:''}${r.carryQ?` · ยกมา ${r.carryQ} (มูลค่าเดิม ${baht(r.carryVal)})`:''}</span>${nt?`<span class="mt" style="font-style:italic">${esc(nt)}</span>`:''}</button>`}).join('')||'<div class="empty">ไม่มีของในหมวดนี้</div>'}</div>${ib}${pb}`}
+
+/* ================= sponsors tab ================= */
+function renderSpons(){const c=ctx(),e=c.e,el=$('p-spons');
+  if(!e.sponsors.length){el.innerHTML=`<h2 class="pt">สปอนเซอร์</h2><div class="empty card" style="padding:32px 16px"><i class="dog d3" style="width:96px;height:auto;color:var(--muted);opacity:.7"></i><b style="color:var(--ink);font-size:17px">ยังไม่มีสปอนเซอร์</b><span>กด "+ เพิ่มสปอนเซอร์" เพื่อบันทึกดีลแรก</span></div>`;return}
+  const ST2=e.sponsors.map(s=>({s,x:sponStat(e,s)})),agreed=sum(e.sponsors,s=>s.cashAgreed),got=sum(ST2,r=>r.x.cash),goodsV=sum(e.moves.filter(m=>m.type==='sponsor'),m=>m.value),tbl=ST2.reduce((a,r)=>a+r.x.tbl,0),nb=sum(e.sponsors,s=>s.benefits.length),db=sum(e.sponsors,s=>s.benefits.filter(b=>b.done).length);
+  el.innerHTML=`<h2 class="pt">สปอนเซอร์</h2><div class="card"><div class="ch"><span>เงินสด รับแล้ว ${baht(got)} / ตกลง ${baht(agreed)}</span></div><div class="prog"><i style="width:${agreed?Math.min(100,got/agreed*100):0}%"></i></div><div class="small muted">ของ มูลค่า ${baht(goodsV)} · โต๊ะที่ให้ ${tbl} โต๊ะ · สิทธิ์ที่ส่งมอบ ${db}/${nb}</div></div>
+  <div class="list many">${ST2.map(({s,x})=>`<button type="button" class="it" data-a="spon:${s.id}"><span class="nm">${esc(s.name)}</span><span class="tag ${x.st==='full'?'paid':x.st==='agreed'?'sponsor':''}">${SPN[x.st]}</span><span class="mt" style="display:block">เงินสด ${baht(x.cash)}/${baht(s.cashAgreed)} · ของ ${x.goods} รายการ${x.tbl?' · โต๊ะ '+Object.entries(e.bk).filter(([n,b])=>b.sponsor===s.id).map(([n])=>n).sort((a,b)=>a-b).join(', '):''}</span><span class="mt">${whoChip(s.owner)} · สิทธิ์ ${x.done}/${s.benefits.length}</span></button>`).join('')}</div>`}
+
+/* ================= chrome ================= */
+function addSpec(){
+  if(S.pg.length){const it=S.pg[S.pg.length-1],d=PG[it.name];return d.add?d.add(it):null}
+  if(RO()||sheetOpen('book'))return null;const c=ctx();
+  if(S.tab==='home')return c.T.length?{label:'จองโต๊ะ',fn:()=>openBook({})}:null;
+  if(S.tab==='buyers')return{label:'ลูกค้าใหม่',fn:()=>openBook({focusName:true})};
+  if(S.tab==='money')return S.seg==='stock'?{label:'รับของเข้า',fn:()=>openSheet('receive',{})}:isPartner()?{label:'เพิ่มรายการเงิน',fn:()=>openMoney('exp')}:null;
+  if(S.tab==='spons')return isPartner()?{label:'เพิ่มสปอนเซอร์',fn:()=>openSheet('sponsorAdd',{})}:null;return null}
+let addFn=null;
+function renderChrome(){
+  const pgo=S.pg.length>0,areaO=S.tab==='home'&&!!S.area&&!pgo&&ctx().T.length>0;
+  $('hd').hidden=areaO;
+  const selShow=!pgo&&S.tab==='home'&&S.sel.length>0&&!RO();$('selbar').hidden=!selShow;
+  if(selShow){const c=ctx(),e=c.e,ab=S.adding;$('selN').textContent=`${S.sel.length} โต๊ะ · ${baht(sum(S.sel,n=>selPrice(e,n,c.TM)))}`;$('selTxt').textContent='โต๊ะ '+[...S.sel].sort((a,b)=>a-b).join(', ');$('selBook').textContent=ab?'เพิ่มโต๊ะ':'จองโต๊ะ'}
+  const sp=selShow?null:addSpec(),b=$('add');addFn=sp?sp.fn:null;b.hidden=!sp;
+  if(sp){b.innerHTML=`<svg><use href="#i-plus"/></svg>${esc(sp.label)}`;b.title=sp.label;b.classList.toggle('pgm',pgo)}
+  b.classList.toggle('inarea',areaO);document.documentElement.style.setProperty('--addw',document.documentElement.dataset.nav==='top'&&sp&&!pgo&&!areaO?(b.offsetWidth+12)+'px':'0px');
+  $('nav').hidden=pgo;
+  document.body.dataset.noscroll=pgo?'1':''}
+function renderAll(){
+  const c=ctx(),e=c.e,me=P(D.me)||D.people[0];{const keep=S.sel.filter(n=>c.TM[n]&&!e.bk[n]),gone=S.sel.filter(n=>!keep.includes(n));
+    if(gone.length){S.sel=keep;toast(`โต๊ะ ${gone.join(', ')} ถูกจองไปแล้ว`);if(!keep.length){closeSheet('selMore');if(SH.book&&SH.book.st&&SH.book.st.fixed)closeSheet('book')}}}
+  $('evName').textContent=e.name;$('evCd').textContent=cd(e);$('meBtn').textContent=(me.name.replace(/^[เแโใไ]+/,'')||me.name).slice(0,1);$('meBtn').style.setProperty('--c',me.color);
+  for(const p of document.querySelectorAll('.pane'))p.hidden=p.id!=='p-'+S.tab;
+  renderHome();renderBuyers();renderMoney();renderSpons();
+  for(const b of document.querySelectorAll('.tab'))b.dataset.tab===S.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+  renderChrome();redrawSheets();if(S.pg.length&&!S.pgSkip)rerenderPage()}
+function setTab(t){S.tab=t;renderAll();window.scrollTo(0,0)}
+
+/* ================= sheets: booking ================= */
+const holderOpts=sel=>`<option value="fund">บัญชีกองกลาง</option>`+D.people.map(p=>`<option value="${p.id}"${sel===p.id?' selected':''}>${esc(p.name)} (บัญชีส่วนตัว)</option>`).join('');
+const xbtn='<button class="ic" type="button" data-close aria-label="ปิด"><svg><use href="#i-x"/></svg></button>';
+function parseNums(t){const e=cur(),tm=ctx().TM,out=[];for(const part of String(t).split(/[\s,]+/)){const m=part.match(/^(\d+)(?:-(\d+))?$/);if(!m)continue;const a=+m[1],b=m[2]?+m[2]:a;for(let i=Math.min(a,b);i<=Math.max(a,b)&&out.length<80;i++)if(tm[i]&&!out.includes(i))out.push(i)}return out}
+/* emergency: record for someone else (their phone is dead, they are busy at the door…) */
+function behalfHtml(st){const others=D.people.filter(p=>p.id!==D.me);if(!others.length||RO())return'';
+  if(!st.bhOpen&&!st.asFor)return`<button type="button" class="btn sm" data-a="bh:open" style="align-self:flex-start;background:none;text-decoration:underline;color:var(--muted)">บันทึกแทนคนอื่น (ฉุกเฉิน)</button>`;
+  return`<div class="box" style="background:var(--owe-soft)"><span style="font-size:15px;font-weight:600">${st.asFor?'กำลังบันทึกแทน '+esc(pname(st.asFor)):'บันทึกแทนใคร'}</span><div class="chips">${others.map(p=>`<button type="button" class="chip" data-a="bh:${p.id}" aria-pressed="${st.asFor===p.id}" style="background:var(--surface)"><i class="dot" style="--c:${p.color}"></i>${esc(p.name)}</button>`).join('')}<button type="button" class="chip" data-a="bh:off" style="background:none">ไม่ใช้</button></div><span class="small muted">นับเป็นของคนที่เลือก ประวัติบันทึกว่า ${esc(pname(D.me))} ทำแทน</span></div>`}
+function behalfClick(st,v){if(v==='open')st.bhOpen=true;else if(v==='off'){st.asFor='';st.bhOpen=false}else st.asFor=st.asFor===v?'':v}
+function asActor(st,fn){Store.asFor=st.asFor||null;try{return fn()}finally{Store.asFor=null}}
+const REASONS=['ญาติ/คนรู้จัก','ลูกค้าประจำ','ซื้อหลายโต๊ะ','อื่นๆ'];
+function openBook(o){if(RO())return;openSheet('book',o||{})}
+sheet('book',{
+  init(p){const e=cur(),fixed=S.sel.length>0&&!p.focusName,ab=S.adding&&S.adding.k==='buyer'?D.buyers.find(b=>b.id===S.adding.id):null;
+    return{fixed,numsT:fixed?'':S.sel.join(' '),name:ab?ab.name:'',realName:'',phone:'',ch:'LINE',owner:(P(D.me)||{}).sells?D.me:(sellers()[0]||{}).id,pt:defPT(e),reason:'',reasonT:'',ym:'none',amt:'',slip:'',to:'fund',spKey:'',focusName:!!p.focusName,hh:holdHrsOf(e),hhT:false,asFor:'',bhOpen:false}},
+  render(st){return`<div class="shh"><h2 id="bk-title">จองโต๊ะ</h2>${xbtn}</div>
+  ${st.fixed?'':`<label class="field">เลขโต๊ะ<input id="bk-nums" data-f="numsT" inputmode="text" autocomplete="off" placeholder="เช่น 12 หรือ 30-33 หรือ 7 9 15" value="${esc(st.numsT)}"></label><div class="seatchips" id="bk-chips"></div><button type="button" class="btn sm" data-a="pickmap" style="align-self:flex-start">เลือกจากผังแทน</button>`}
+  <label class="field">ชื่อลูกค้า (ชื่อในไลน์/เฟส)<input id="bk-name" data-f="name" autocomplete="off" value="${esc(st.name)}"></label>
+  <div class="sug" id="bk-sug"></div><div class="note small" id="bk-exist" hidden></div>
+  <div id="bk-new" style="display:flex;flex-direction:column;gap:10px">
+    <label class="field">ชื่อจริง (ไม่บังคับ)<input data-f="realName" autocomplete="off" value="${esc(st.realName)}"></label>
+    <div class="two"><label class="field">เบอร์โทร<input data-f="phone" type="tel" inputmode="tel" value="${esc(st.phone)}"></label><label class="field">ช่องทาง<select data-f="ch">${['LINE','Facebook','โทร','หน้างาน'].map(x=>`<option${st.ch===x?' selected':''}>${x}</option>`).join('')}</select></label></div>
+    <div class="field">ผู้ดูแลลูกค้า<div class="chips" id="bk-own">${D.people.filter(p=>p.sells).map(p=>`<button type="button" class="chip" data-a="own:${p.id}" aria-pressed="${st.owner===p.id}" style="background:var(--sunk)"><i class="dot" style="--c:${p.color}"></i>${esc(p.name)}</button>`).join('')}</div></div></div>
+  <div class="box"><div class="ch" style="font-size:15px"><span>ราคา</span><b id="bk-total">฿0</b></div>
+    <div class="chips" id="bk-pt">${[['full','ราคาเต็ม'],['eb','Early Bird'],['special','ราคาพิเศษ']].map(([k,t])=>`<button type="button" class="chip" data-a="pt:${k}" aria-pressed="${st.pt===k}">${t}</button>`).join('')}</div>
+    <div id="bk-sp" hidden><div class="chips" id="bk-rs">${REASONS.map(r=>`<button type="button" class="chip" data-a="rs:${r}" aria-pressed="${st.reason===r}">${r}</button>`).join('')}</div><input id="bk-rt" data-f="reasonT" placeholder="เหตุผล (สั้นๆ)" value="${esc(st.reasonT)}" hidden style="margin-top:8px"><div class="two" id="bk-pz" style="margin-top:8px"></div></div></div>
+  <div class="box"><span style="font-size:15px;font-weight:600">รับเงินตอนนี้</span>
+    <div class="chips" id="bk-ym">${[['none','ยังไม่จ่าย'],['dep','มัดจำ'],['full','จ่ายเต็ม']].map(([k,t])=>`<button type="button" class="chip" data-a="ym:${k}" aria-pressed="${st.ym===k}">${t}</button>`).join('')}</div>
+    <div id="bk-pay" style="display:flex;flex-direction:column;gap:10px" hidden><div class="two"><label class="field">ยอดที่รับ<input id="bk-amt" data-f="amt" type="number" min="0" step="1" inputmode="numeric" value="${esc(st.amt)}"></label><label class="field">เลขสลิป<input data-f="slip" inputmode="numeric" placeholder="4 หลักท้าย" value="${esc(st.slip)}"></label></div>
+    <label class="field">เงินเข้าบัญชีของ<select data-f="to">${holderOpts(st.to)}</select></label></div>
+    <div class="field" id="bk-hold">ต้องจ่ายมัดจำภายใน<div class="chips" id="bk-hh">${HOLD_OPTS.map(([h,t])=>`<button type="button" class="chip" data-a="hh:${h}" aria-pressed="${st.hh===h}">${t}</button>`).join('')}</div></div></div>
+  <div id="bk-bh" style="display:flex;flex-direction:column;gap:10px">${behalfHtml(st)}</div>
+  <button type="button" class="btn dark full" id="bk-save" data-a="save">บันทึกการจอง</button>`},
+  after(d,st){bkSync();setTimeout(()=>{const i=d.querySelector(st.fixed||st.focusName?'#bk-name':'#bk-nums');if(i)i.focus()},60)},
+  input(el,st,ch,e){if(el.id==='bk-amt')st.amtT=1;if(el.id==='bk-nums'||el.id==='bk-name'||el.dataset.pz||el.id==='bk-rt'||el.id==='bk-amt')bkSync(el.id)},
+  click(a,el){const st=SH.book.st,[k,v]=[a.split(':')[0],a.slice(a.indexOf(':')+1)];
+    if(k==='own'){st.owner=v;press($('bk-own'),'data-a','own:'+v)}
+    else if(k==='pt'){st.pt=v;press($('bk-pt'),'data-a','pt:'+v)}
+    else if(k==='rs'){st.reason=st.reason===v?'':v;press($('bk-rs'),'data-a','rs:'+st.reason)}
+    else if(k==='ym'){st.ym=v;st.amtT=0;press($('bk-ym'),'data-a','ym:'+v)}
+    else if(k==='hh'){st.hh=+v;st.hhT=true;press($('bk-hh'),'data-a','hh:'+v)}
+    else if(k==='bh'){behalfClick(st,v);if(st.asFor&&(P(st.asFor)||{}).sells){st.owner=st.asFor;press($('bk-own'),'data-a','own:'+st.owner)}$('bk-bh').innerHTML=behalfHtml(st)}
+    else if(k==='pick'){st.name=D.buyers.find(b=>b.id===v).name;$('bk-name').value=st.name}
+    else if(k==='pickmap'){const nums=parseNums(st.numsT).filter(n=>!cur().bk[n]);S.sel=nums;closeSheet('book');S.tab='home';leaveArea();renderAll();toast('แตะพื้นที่ แล้วเลือกโต๊ะว่าง');return}
+    else if(k==='save'){return bkSave()}
+    bkSync()}});
+function bkPrice(n,st){const e=cur(),t=ctx().TM[n],z=zone(e,t?t.z:'');if(st.pt==='full')return z.price;if(st.pt==='eb')return z.eb;const i=document.getElementById('pz-'+z.id);return i&&i.value!==''?+i.value||0:z.eb}
+function bkSync(src){
+  const st=SH.book.st,d=$('d-book');if(!d||!d.open)return;const c=ctx(),e=c.e;
+  const all=st.fixed?[...S.sel]:parseNums(st.numsT),free=all.filter(n=>!e.bk[n]&&c.TM[n]).sort((a,b)=>a-b);st._free=free;
+  $('bk-title').textContent=free.length?'จองโต๊ะ '+free.join(', '):'จองโต๊ะ';
+  const ch=$('bk-chips');if(ch)ch.innerHTML=all.map(n=>{const x=e.bk[n];return x?`<span class="sc bad">${n} ${esc(x.buyer?(D.buyers.find(b=>b.id===x.buyer)||{}).name:ST[x.flag])}</span>`:`<span class="sc">${n} <span class="small muted" style="font-weight:500">ว่าง</span></span>`}).join('');
+  const nm=st.name.trim(),b=D.buyers.find(x=>x.name===nm),q=nm.toLowerCase();
+  $('bk-sug').innerHTML=!b&&q?D.buyers.filter(x=>x.name.toLowerCase().includes(q)).slice(0,4).map(x=>`<button type="button" data-a="pick:${esc(x.id)}"><span>ลูกค้าเดิม: ${esc(x.name)}</span>${whoChip(x.owner)}</button>`).join(''):'';
+  $('bk-exist').hidden=!b;$('bk-new').hidden=!!b;
+  if(b){const o=c.B[b.id];$('bk-exist').innerHTML=`ลูกค้าเดิม · ดูแลโดย ${whoChip(b.owner)} · มีโต๊ะ ${esc(o?o.seats.join(', ')||'–':'–')} · รวมเป็นบิลเดียวกัน`}
+  $('bk-sp').hidden=st.pt!=='special';
+  if(st.pt==='special'){const zs=[...new Set(free.map(n=>c.TM[n].z))],key=zs.join(',')+'|'+free.length;
+    if(st.spKey!==key){st.spKey=key;const old={};for(const i of $('bk-pz').querySelectorAll('input'))old[i.dataset.pz]=i.value;
+      $('bk-pz').innerHTML=zs.map(z=>`<label class="field">${esc(zone(e,z).name)} ×${free.filter(n=>c.TM[n].z===z).length} (ต่อโต๊ะ)<input id="pz-${z}" data-pz="${z}" type="number" min="0" step="1" inputmode="numeric" value="${old[z]??zone(e,z).eb}"></label>`).join('')}
+    $('bk-rt').hidden=st.reason!=='อื่นๆ'}
+  const tot=sum(free,n=>bkPrice(n,st));$('bk-total').textContent=baht(tot);
+  $('bk-pay').hidden=st.ym==='none';$('bk-hold').hidden=st.ym!=='none'||!!(b&&c.B[b.id]&&c.B[b.id].paid>0);
+  if(st.ym==='full'){st.amt=String(tot);$('bk-amt').value=st.amt}else if(st.ym==='dep'&&!st.amtT){st.amt=String(Math.round(tot/2/500)*500||tot);$('bk-amt').value=st.amt}
+  $('bk-save').disabled=!(free.length&&nm)}
+function bkSave(){const st=SH.book.st,e=cur();bkSync();const free=st._free||[],nm=st.name.trim();if(!free.length||!nm)return;
+  const b=D.buyers.find(x=>x.name===nm),prices={};for(const n of free)prices[n]=bkPrice(n,st);
+  const note=st.pt==='special'?(st.reason==='อื่นๆ'?st.reasonT.trim():st.reason):'';
+  const pay=st.ym==='none'?0:(+st.amt||0);
+  const hold=pay>0||(b&&!st.hhT)?undefined:st.hh?Date.now()+st.hh*36e5:null;   /* an existing buyer keeps their deadline unless it was changed here */
+  if(!tryAct(()=>asActor(st,()=>Store.book({nums:free,buyerId:b&&b.id,name:nm,realName:st.realName.trim(),phone:st.phone.trim(),ch:st.ch,owner:st.owner,prices,priceType:st.pt,priceNote:note,pay,to:st.to,slip:st.slip.trim(),hold})))){dirty();bkSync();return}
+  S.sel=[];S.adding=null;closeSheet('book');commit('บันทึกการจองแล้ว',true)}
+
+/* ================= buyer sheet ================= */
+const ptTag=x=>x.priceType==='special'?`<span class="tag owe">ราคาพิเศษ${x.priceNote?' · '+esc(x.priceNote):''}</span>`:x.priceType==='eb'?'<span class="tag">Early Bird</span>':'';
+function openBuyer(id){openSheet('buyer',{id})}
+sheet('buyer',{redraw:true,tall:false,
+  init(p){return{id:p.id,pa:'',ps:'',pt:'fund',editN:null,ept:'eb',epv:'',er:'',asFor:'',bhOpen:false,ra:'',rs:'',rf:'fund'}},
+  render(st){const c=ctx(),e=c.e,o=c.B[st.id],ro=RO(),can=!ro;
+    if(!o){const b=D.buyers.find(x=>x.id===st.id);if(!b)return'';return`<div class="shh"><h2>${esc(b.name)}</h2>${xbtn}</div><p class="muted">ไม่มีรายการในงานนี้</p>`}
+    const b=o.b,pays=e.pays.filter(p=>p.buyer===b.id),oq=openReqs(e),rq=(t,x)=>oq.some(r=>r.type===t&&r.target===x),paidAny=pays.some(p=>!p.void),dis=can?'':'disabled';
+    return`<div class="shh"><h2>${esc(b.name)}</h2><span class="tag ${o.st==='refund'?'bad':o.st}">${ST[o.st]}</span>${xbtn}</div>
+    <label class="field">ชื่อจริง<input data-save="realName" ${dis} value="${esc(b.realName||'')}" autocomplete="off"></label>
+    <div class="two"><label class="field">เบอร์โทร<input data-save="phone" type="tel" inputmode="tel" ${dis} value="${esc(b.phone||'')}"></label><label class="field">ช่องทาง<select data-save="ch" ${dis}>${['LINE','Facebook','โทร','หน้างาน'].map(x=>`<option${b.ch===x?' selected':''}>${x}</option>`).join('')}</select></label></div>
+    <div class="field">ผู้ดูแลลูกค้า<div class="chips">${D.people.filter(p=>p.sells).map(p=>`<button type="button" class="chip" data-a="own:${p.id}" aria-pressed="${p.id===b.owner}" ${dis} style="${p.id===b.owner?'':'background:var(--sunk)'}"><i class="dot" style="--c:${p.color}"></i>${esc(p.name)}</button>`).join('')}</div></div>
+    <div class="box"><div class="ch" style="font-size:15px"><span>โต๊ะ ${o.seats.length} ตัว · ${baht(o.agreed)}</span>${can?'<button class="btn sm" type="button" data-a="more" style="background:var(--surface)">+ เพิ่มโต๊ะ</button>':''}</div>
+     <div class="seatchips">${o.seats.map(n=>{const x=e.bk[n],t=c.TM[n];return`<span class="sc" style="flex-wrap:wrap;padding-right:6px">${n} <span class="small muted" style="font-weight:500">${esc(zone(e,t?t.z:'').name)} ${baht(x.price)}</span> ${ptTag(x)}${can&&isPartner()?`<button type="button" data-a="pe:${n}" style="color:var(--ink)">แก้ราคา</button>`:''}${!can?'':isPartner()||!paidAny?`<button type="button" data-a="rel:${n}">ปล่อย</button>`:rq('release',n)?'':`<button type="button" data-a="rq:release:${n}">ขออนุมัติปล่อยโต๊ะ</button>`}</span>`}).join('')}</div>${o.seats.length?'':'<span class="small muted">ไม่มีโต๊ะ</span>'}
+     ${st.editN!=null&&e.bk[st.editN]?`<div class="box" style="background:var(--surface)"><b style="font-size:14px">แก้ราคาโต๊ะ ${st.editN}</b><div class="chips">${[['full','ราคาเต็ม'],['eb','Early Bird'],['special','ราคาพิเศษ']].map(([k,t])=>`<button type="button" class="chip" data-a="ept:${k}" aria-pressed="${st.ept===k}" style="background:var(--sunk)">${t}</button>`).join('')}</div>${st.ept==='special'?`<div class="chips">${REASONS.map(r=>`<button type="button" class="chip" data-a="er:${r}" aria-pressed="${st.er===r}" style="background:var(--sunk)">${r}</button>`).join('')}</div>`:''}<label class="field">ราคาต่อโต๊ะ<input data-f="epv" type="number" min="0" inputmode="numeric" value="${esc(st.epv)}" style="background:var(--sunk)"></label><button type="button" class="btn dark" data-a="pesave">บันทึกราคา</button></div>`:''}</div>
+    <div class="box"><div class="ch" style="font-size:15px"><span>การจ่ายเงิน</span><b class="${o.due>0?'owe':o.due<0?'neg':'pos'}">${o.due>0?'ค้าง '+baht(o.due):o.due<0?'ต้องคืนเงิน '+baht(-o.due):'ครบแล้ว'}</b></div>
+     <div class="list">${pays.map(p=>`<div class="it${p.void?' void':''}"><span>${thDate(p.date)} · ${p.amt<0?'คืนเงิน · ออกจาก':'เข้า'}${esc(pname(p.to))}</span><span class="am">${sg(p.amt)}</span><span class="mt">โดย ${esc(pname(p.by))}${p.slip?' · สลิป '+esc(p.slip):''}${p.void?' · ยกเลิกแล้ว':!can?'':isPartner()?` <button class="btn sm danger" type="button" data-a="void:${p.id}">ยกเลิกสลิป</button>`:rq('void',p.id)?'':` <button class="btn sm danger" type="button" data-a="rq:void:${p.id}">ขออนุมัติยกเลิกสลิป</button>`}</span></div>`).join('')||'<span class="small muted">ยังไม่ได้รับเงิน</span>'}</div>
+     ${oq.filter(r=>reqInfo(e,r).buyer===b.id).map(r=>`<div class="small muted">รออนุมัติ: ${esc(reqInfo(e,r).txt)}</div>`).join('')}
+     ${(h=>h&&can?`<div class="note small"${h.late?' style="color:var(--bad)"':''}>${lateTxt(h)}<div class="chips" style="margin-top:6px">${[[24,'เลื่อน +24 ชม.'],[48,'เลื่อน +48 ชม.'],[0,'ไม่กำหนด']].map(([x,t])=>`<button type="button" class="chip" data-a="hd:${x}" style="background:var(--surface)">${t}</button>`).join('')}</div></div>`:'')(holdInfo(e,b.id,c.B))}
+     ${can&&o.due<0?isPartner()?`<div class="two"><label class="field">คืนเงินลูกค้า<input id="by-rf" data-f="ra" type="number" min="0" step="1" inputmode="numeric" value="${esc(st.ra===''?-o.due:st.ra)}"></label><label class="field">เลขสลิป<input data-f="rs" inputmode="numeric" placeholder="4 หลักท้าย" value="${esc(st.rs)}"></label></div><label class="field">เงินออกจากบัญชีของ<select data-f="rf">${holderOpts(st.rf)}</select></label><button class="btn dark full" type="button" data-a="refund">บันทึกคืนเงิน</button>`:'<div class="note small">ลูกค้าจ่ายเกิน ต้องคืนเงิน ให้หุ้นส่วนบันทึกการคืนเงิน</div>':''}
+     ${can&&o.due>0?`<div class="two"><label class="field">รับเงินเพิ่ม<input id="by-amt" data-f="pa" type="number" min="0" step="1" inputmode="numeric" value="${esc(st.pa===''?o.due:st.pa)}"></label><label class="field">เลขสลิป<input data-f="ps" inputmode="numeric" placeholder="4 หลักท้าย" value="${esc(st.ps)}"></label></div><label class="field">เงินเข้าบัญชีของ<select data-f="pt">${holderOpts(st.pt)}</select></label>${behalfHtml(st)}<button class="btn ok full" type="button" data-a="pay" id="by-pay">บันทึกรับเงิน ${baht(st.pa===''?o.due:+st.pa||0)}</button>`:''}</div>`},
+  input(el,st,ch){if(el.dataset.save){const b=D.buyers.find(x=>x.id===st.id);if(b&&ch&&b[el.dataset.save]!==el.value.trim()){const k=el.dataset.save;Store.buyerEdit(b.id,{[k]:el.value.trim()},`แก้${k==='phone'?'เบอร์':k==='ch'?'ช่องทาง':'ชื่อจริง'}ของ ${b.name}`);commit('บันทึกแล้ว')}}
+    else if(el.id==='by-amt'){const bt=$('by-pay');if(bt)bt.textContent='บันทึกรับเงิน '+baht(+el.value||0)}},
+  click(a,el){const st=SH.buyer.st,b=D.buyers.find(x=>x.id===st.id),e=cur();if(!b||RO())return;const k=a.split(':')[0],v=a.slice(k.length+1);
+    if(k==='own'){if(v!==b.owner){const from=b.owner;Store.buyerEdit(b.id,{owner:v},`ย้ายผู้ดูแล ${b.name}: ${pname(from)} → ${pname(v)}`);commit('บันทึกแล้ว')}}
+    else if(k==='more'){S.adding={k:'buyer',id:b.id};S.sel=[];closeSheet('buyer');S.tab='home';leaveArea();renderAll();toast('แตะพื้นที่ แล้วเลือกโต๊ะว่างเพื่อเพิ่มให้ '+b.name)}
+    else if(k==='pay'){const amt=+($('by-amt')||{}).value||0;if(amt<=0)return;if(!tryAct(()=>asActor(st,()=>Store.payment(b.id,amt,st.pt,st.ps.trim()))))return;st.pa='';st.ps='';st.asFor='';st.bhOpen=false;commit('บันทึกรับเงินแล้ว',true)}
+    else if(k==='bh'){behalfClick(st,v);drawSheet('buyer')}
+    else if(k==='refund'){const amt=+($('by-rf')||{}).value||0;if(amt<=0)return;if(!tryAct(()=>Store.refund(b.id,amt,st.rf,st.rs.trim())))return;st.ra='';st.rs='';commit('บันทึกคืนเงินแล้ว')}
+    else if(k==='hd'){const x=+v,now=Date.now(),base=Math.max(now,(e.holds||{})[b.id]||now);if(tryAct(()=>Store.setHold(b.id,x?base+x*36e5:null)))commit('บันทึกแล้ว')}
+    else if(k==='rel')arm(el,()=>{if(tryAct(()=>Store.release(+v)))commit('ปล่อยโต๊ะแล้ว')});
+    else if(k==='void')arm(el,()=>{if(tryAct(()=>Store.voidPay(v)))commit('ยกเลิกสลิปแล้ว')});
+    else if(k==='rq')arm(el,()=>{const[t,x]=v.split(':');if(tryAct(()=>Store.request(t,t==='release'?+x:x)))commit('ส่งคำขอแล้ว รอหุ้นส่วนอนุมัติ')});
+    else if(k==='pe'){const x=e.bk[+v];st.editN=+v;st.ept=x.priceType==='full'?'full':x.priceType==='eb'?'eb':'special';st.epv=String(x.price);st.er=x.priceNote||'';drawSheet('buyer')}
+    else if(k==='ept'){const t=ctx().TM[st.editN],z=zone(e,t?t.z:'');st.ept=v;st.epv=String(v==='full'?z.price:z.eb);drawSheet('buyer')}
+    else if(k==='er'){st.er=st.er===v?'':v;drawSheet('buyer')}
+    else if(k==='pesave'){const x=e.bk[st.editN];if(x){Store.setPrice(st.editN,+st.epv||0,st.ept,st.ept==='special'?st.er:'');st.editN=null;commit('บันทึกราคาแล้ว')}}}});
+
+/* ================= non-buyer table + other sheet ================= */
+sheet('table',{redraw:true,
+  render(st,p){const e=cur(),x=e.bk[p.n];if(!x)return'<div class="shh"><h2>โต๊ะว่าง</h2>'+xbtn+'</div>';const sp=x.sponsor?spn(e,x.sponsor):null;
+    return`<div class="shh"><h2>โต๊ะ ${p.n} · ${ST[x.flag]}</h2>${xbtn}</div><p class="muted" style="margin:0">${esc(sp?sp.name:x.label||'')}</p>
+    <div class="two">${sp?'<button type="button" class="btn" data-a="opensp">เปิดสปอนเซอร์นี้</button>':''}${RO()?'':'<button type="button" class="btn danger" data-a="free">ปล่อยเป็นโต๊ะว่าง</button>'}</div>`},
+  click(a,el,){const p=SH.table.p,x=cur().bk[p.n];
+    if(a==='opensp'){closeSheet('table');S.tab='spons';renderAll();openSheet('sponsor',{id:x.sponsor})}
+    if(a==='free')arm(el,()=>{if(!tryAct(()=>Store.release(p.n)))return;closeSheet('table');commit('ปล่อยโต๊ะแล้ว')})}});
+sheet('selMore',{
+  init(){return{step:'menu',note:'',kind:''}},
+  render(st){const e=cur();
+    if(st.step==='sponsor')return`<div class="shh"><h2>ให้สปอนเซอร์…</h2>${xbtn}</div><div class="list">${e.sponsors.map(s=>`<button type="button" class="it" data-a="sp:${s.id}"><span class="nm">${esc(s.name)}</span><span class="am muted">เลือก</span></button>`).join('')}</div><button type="button" class="btn full" data-a="newsp">+ เพิ่มสปอนเซอร์</button>`;
+    if(st.step==='note')return`<div class="shh"><h2>${st.kind==='guest'?'ให้แขก / แจกฟรี':'ตัดออก ไม่ขาย'}</h2>${xbtn}</div><label class="field">${st.kind==='guest'?'ให้ใคร (โน้ตสั้นๆ)':'เหตุผล เช่น ติดเสา'}<input data-f="note" id="sm-note" autocomplete="off" value="${esc(st.note)}"></label><button type="button" class="btn dark full" data-a="savenote">บันทึก</button>`;
+    return`<div class="shh"><h2>ทำอะไรกับโต๊ะที่เลือก</h2>${xbtn}</div>
+    <button type="button" class="btn full" data-a="step:sponsor" style="background:var(--spon-soft);color:var(--spon)">ให้สปอนเซอร์…</button>
+    <button type="button" class="btn full" data-a="step:guest">ให้แขก / แจกฟรี</button><button type="button" class="btn full" data-a="step:blocked">ตัดออก ไม่ขาย</button>
+    <button type="button" class="btn full" data-close style="background:none">ยกเลิก</button>`},
+  click(a){const st=SH.selMore.st,k=a.split(':')[0],v=a.slice(k.length+1);
+    if(k==='step'){if(v==='sponsor'){st.step='sponsor'}else{st.step='note';st.kind=v}drawSheet('selMore');if(st.step==='note')setTimeout(()=>$('sm-note')&&$('sm-note').focus(),50)}
+    else if(k==='sp'){if(!tryAct(()=>Store.flag(S.sel,'sponsor','',v)))return;S.sel=[];S.adding=null;closeSheet('selMore');commit('ให้โต๊ะสปอนเซอร์แล้ว')}
+    else if(k==='newsp'){const sel=[...S.sel];closeSheet('selMore');openSheet('sponsorAdd',{then:sel})}
+    else if(k==='savenote'){if(!tryAct(()=>Store.flag(S.sel,st.kind,st.note.trim(),null)))return;S.sel=[];closeSheet('selMore');commit('บันทึกแล้ว')}}});
+
+/* ================= events ================= */
+const evSold=e=>{const K=counts(e,buyersCalc(e));return`${K.sold}/${K.sellable}`};
+sheet('events',{redraw:true,
+  render(){const act=D.events.filter(e=>e.status!=='closed').sort((a,b)=>a.date.localeCompare(b.date)),cl=D.events.filter(e=>e.status==='closed').sort((a,b)=>b.date.localeCompare(a.date));
+    const row=e=>{const on=e.id===D.activeEvent;return`<div><button type="button" class="it" data-a="sw:${e.id}" style="background:var(--sunk)"><span class="nm">${on?'✓ ':''}${esc(e.name)}</span><span class="pill">${esc(cd(e))}</span><span class="mt" style="display:block">${thDate(e.date,{day:'numeric',month:'short',year:'2-digit'})} · ${esc(e.venue)} · ขายแล้ว ${evSold(e)}</span></button>${on?`<button type="button" class="btn sm" data-a="settings" style="margin-top:6px">ตั้งค่างานนี้</button>`:''}</div>`};
+    return`<div class="shh"><h2>งานทั้งหมด</h2>${xbtn}</div><div class="lab">กำลังดำเนินการ</div><div class="list">${act.map(row).join('')||'<div class="empty">ไม่มีงาน</div>'}</div>
+    ${cl.length?`<details><summary>งานที่ปิดแล้ว (${cl.length})</summary><div class="list">${cl.map(row).join('')}</div></details>`:''}
+    ${isPartner()?'<button type="button" class="btn dark full" data-a="new">+ สร้างงานใหม่</button>':''}`},
+  click(a){const k=a.split(':')[0],v=a.slice(k.length+1);
+    if(k==='sw'){if(v!==D.activeEvent){Store.eventSwitch(v);S.sel=[];S.adding=null;leaveArea();S.typer='';S.bf='all';S.bq='';closeSheet('events');commit('เปลี่ยนเป็นงาน '+cur().name)}else closeSheet('events')}
+    else if(k==='settings'){closeSheet('events');pushPage('settings')}
+    else if(k==='new'){closeSheet('events');openSheet('newEvent')}}});
+sheet('newEvent',{
+  init(){const last=[...D.events].sort((a,b)=>b.date.localeCompare(a.date))[0];return{name:'',date:'',venue:'',mode:'copy',from:last?last.id:'',tpl:(D.templates[0]||{}).id||'',cpZones:true,cpShares:true,hk:D.holding.map((h,i)=>i)}},
+  render(st){const hd=D.holding;return`<div class="shh"><h2>สร้างงานใหม่</h2>${xbtn}</div>
+    <label class="field">ชื่องาน<input data-f="name" autocomplete="off" value="${esc(st.name)}"></label>
+    <div class="two"><label class="field">วันที่<input data-f="date" type="date" value="${esc(st.date)}"></label><label class="field">สถานที่<input data-f="venue" autocomplete="off" value="${esc(st.venue)}"></label></div>
+    <div class="lab">ผังโต๊ะ</div>
+    <div class="box"><button type="button" class="chip" data-a="m:copy" aria-pressed="${st.mode==='copy'}" style="justify-content:flex-start">คัดลอกจากงาน</button>${st.mode==='copy'?`<select data-f="from">${D.events.map(e=>`<option value="${e.id}"${st.from===e.id?' selected':''}>${esc(e.name)}</option>`).join('')}</select>`:''}
+     <button type="button" class="chip" data-a="m:tpl" aria-pressed="${st.mode==='tpl'}" style="justify-content:flex-start">ใช้แม่แบบสถานที่</button>${st.mode==='tpl'?(D.templates.length?`<select data-f="tpl">${D.templates.map(t=>`<option value="${t.id}"${st.tpl===t.id?' selected':''}>${esc(t.name)}</option>`).join('')}</select>`:'<span class="small muted">ยังไม่มีแม่แบบ</span>'):''}
+     <button type="button" class="chip" data-a="m:blank" aria-pressed="${st.mode==='blank'}" style="justify-content:flex-start">เริ่มจากผังเปล่า</button></div>
+    ${st.mode!=='blank'?`<label class="ck"><input type="checkbox" data-f="cpZones" ${st.cpZones?'checked':''}>คัดลอกโซนและราคา</label>`:''}${st.mode==='copy'?`<label class="ck"><input type="checkbox" data-f="cpShares" ${st.cpShares?'checked':''}>คัดลอกหุ้นส่วนและทุนที่ตกลง</label>`:''}
+    ${hd.length?`<div class="lab">ของยกมาจากงานก่อน · เลือกที่รับเข้างานนี้</div><div class="box">${hd.map((h,i)=>{const it=D.items.find(x=>x.id===h.item)||{};return`<label class="ck"><input type="checkbox" data-hk="${i}" ${st.hk.includes(i)?'checked':''}>${esc(it.name||'?')} ${h.qty} ${esc(it.unit||'')} <span class="small muted">· มูลค่าเดิม ${baht(h.qty*h.unitCost)} · จาก ${esc(h.fromName||'งานก่อน')}</span></label>`}).join('')}<span class="small muted">ที่ไม่เลือก จะรอไว้ให้งานถัดไป</span></div>`:''}
+    <button type="button" class="btn dark full" data-a="create" id="ne-go">สร้างงาน</button>`},
+  click(a){const st=SH.newEvent.st;if(a.startsWith('m:')){st.mode=a.slice(2);drawSheet('newEvent');return}
+    if(a==='create'){if(!st.name.trim()){toast('ใส่ชื่องานก่อน');return}if(!st.date){toast('เลือกวันที่งานก่อน');return}
+      const mode=st.mode==='tpl'&&!D.templates.length?'blank':st.mode;
+      Store.eventCreate({name:st.name.trim(),date:st.date,venue:st.venue.trim(),mode,from:mode==='copy'?st.from:st.tpl,cpZones:st.cpZones,cpShares:st.cpShares,holding:st.hk.filter(i=>i<D.holding.length)});
+      S.sel=[];S.adding=null;leaveArea();S.tab='home';closeSheet('newEvent');commit('สร้างงาน '+cur().name+' แล้ว',true);if(mode==='blank')pushPage('layoutEd')}},
+  input(el,st,ch){if(el.dataset.hk!=null){const i=+el.dataset.hk;st.hk=el.checked?[...new Set([...st.hk,i])]:st.hk.filter(x=>x!==i);return}if(ch&&el.tagName==='SELECT'&&el.dataset.f==='from')drawSheet('newEvent')}});
+
+/* ================= me, team, templates ================= */
+sheet('me',{redraw:true,
+  render(){const role=p=>p.sells&&p.partner?'หุ้นส่วน + ทีมขาย':p.partner?'หุ้นส่วน':'ทีมขาย',me=P(D.me)||{name:'?',color:'#999'};
+    return`<div class="shh"><h2>ฉัน</h2>${xbtn}</div>
+    <div class="it" style="background:var(--sunk)"><span class="nm who"><i class="dot" style="--c:${me.color}"></i>${esc(me.name)}</span><span class="am small muted" style="font-weight:500">${role(me)}</span><span class="mt">${esc(Sync.remote?Sync.status():'โหมดเดโม ข้อมูลตัวอย่าง เก็บในเครื่องนี้เท่านั้น')}</span>${Sync.demo&&window.SOLLOUD_API?'<span class="mt">ทีมงาน: เปิดจากลิงก์ส่วนตัวของคุณเพื่อใช้ข้อมูลจริง</span>':''}</div>
+    ${Sync.remote?'':`<div class="box"><span style="font-size:15px;font-weight:600">ทดลองเปิดเป็นคนอื่น (เฉพาะเดโม)</span><span class="small muted">ระบบจริงแต่ละคนเปิดจากลิงก์ของตัวเอง เปลี่ยนคนในแอปไม่ได้</span><div class="chips">${D.people.filter(p=>p.id!==D.me).map(p=>`<a class="chip" href="?as=${esc(p.id)}" style="background:var(--surface);text-decoration:none;color:inherit"><i class="dot" style="--c:${p.color}"></i>${esc(p.name)}</a>`).join('')}</div></div>`}
+    ${isPartner()?'<button type="button" class="it" data-a="team" style="background:var(--sunk)"><span class="nm">คนในทีม</span><span class="am muted">›</span></button>':''}
+    ${isPartner()?'<button type="button" class="it" data-a="tpls" style="background:var(--sunk)"><span class="nm">แม่แบบสถานที่</span><span class="am muted">›</span></button>':''}
+    ${Sync.remote?'':'<div style="text-align:center"><button type="button" class="btn danger sm" data-a="reset">รีเซ็ตข้อมูลเดโม</button></div>'}
+    <div class="foot"><i class="logo"></i>${trio()}</div>`},
+  click(a,el){const k=a.split(':')[0],v=a.slice(k.length+1);
+    if(k==='team'){closeSheet('me');openSheet('team')}else if(k==='tpls'){closeSheet('me');openSheet('tpls')}
+    else if(k==='reset'&&!Sync.remote)arm(el,()=>{closeSheet('me');while(S.pg.length)closeTop();leaveArea();Store.reset();S.sel=[];S.adding=null;S.typer='';S.bq='';S.bf='all';commit('รีเซ็ตแล้ว')})}});
+sheet('team',{redraw:false,
+  init(){return{nn:''}},
+  render(st){return`<div class="shh"><h2>คนในทีม</h2>${xbtn}</div>
+    <div class="list">${D.people.map(p=>`<div class="box"><div class="row"><input type="color" data-pc="${p.id}" value="${p.color}"><input data-pn="${p.id}" value="${esc(p.name)}" autocomplete="off"></div><div class="chips"><button type="button" class="chip" data-a="r:sells:${p.id}" aria-pressed="${p.sells}">ทีมขาย</button><button type="button" class="chip" data-a="r:partner:${p.id}" aria-pressed="${p.partner}">หุ้นส่วน</button></div><div class="row"><button type="button" class="btn sm" data-a="lk:${p.id}">คัดลอกลิงก์</button>${Sync.remote?`<button type="button" class="btn sm danger" data-a="lkn:${p.id}">ออกลิงก์ใหม่</button>`:''}</div></div>`).join('')}</div>
+    <p class="small muted" style="margin:0">ส่งลิงก์ให้แต่ละคนทางไลน์ส่วนตัว ใครเปิดลิงก์ไหนก็คือคนนั้น ถ้าลิงก์หลุดไป กด "ออกลิงก์ใหม่" ลิงก์เดิมจะใช้ไม่ได้ทันที</p>
+    <div class="row"><input data-f="nn" id="tm-nn" placeholder="ชื่อคนใหม่" autocomplete="off" value="${esc(st.nn)}"><button type="button" class="btn dark" data-a="add" style="flex:none">+ เพิ่มคน</button></div>`},
+  input(el,st,ch){if(!ch)return;if(el.dataset.pn){const p=P(el.dataset.pn),n=el.value.trim();if(n&&n!==p.name){Store.person(p.id,{name:n},`เปลี่ยนชื่อ ${p.name} → ${n}`);commit('บันทึกแล้ว')}}
+    if(el.dataset.pc){const p=P(el.dataset.pc);Store.person(p.id,{color:el.value},`เปลี่ยนสี ${p.name}`);commit('บันทึกแล้ว')}},
+  click(a,el){const k=a.split(':')[0];if(k==='r'){const[,f,id]=a.split(':'),p=P(id);if(f==='partner'&&p.partner&&partners().length<2){toast('ต้องมีหุ้นส่วนอย่างน้อย 1 คน');return}
+      Store.person(id,{[f]:!p[f]},`${p.name}: ${f==='sells'?'ทีมขาย':'หุ้นส่วน'} ${!p[f]?'เปิด':'ปิด'}`);commit('บันทึกแล้ว');drawSheet('team')}
+    else if(k==='lk'||k==='lkn'){const id=a.slice(k.length+1),p=P(id),base=location.origin+location.pathname;
+      if(!Sync.remote){showCopy('ลิงก์ของ '+p.name,base+'?as='+id);return}
+      const go=()=>Sync.call('personLink',[id,k==='lkn']).then(r=>{if(k==='lkn'&&id===D.me)Sync.setToken(r.token);showCopy('ลิงก์ของ '+p.name,base+'?k='+r.token)}).catch(x=>toast(x.message));
+      if(k==='lkn')arm(el,go);else go()}
+    else if(k==='add'){const n=SH.team.st.nn.trim();if(!n)return;Store.personAdd(n);SH.team.st.nn='';commit('เพิ่มแล้ว');drawSheet('team')}}});
+sheet('tpls',{
+  render(){return`<div class="shh"><h2>แม่แบบสถานที่</h2>${xbtn}</div>
+    <div class="list">${D.templates.map(t=>`<div class="box"><input data-tn="${t.id}" value="${esc(t.name)}" autocomplete="off"><div class="small muted">${sum(t.layout.rows,r=>sum(SK,k=>r.slots[k]&&r.slots[k].type==='block'&&!r.slots[k].off?r.slots[k].cells.filter(Boolean).length:0))} โต๊ะ</div><button type="button" class="btn danger sm" data-a="del:${t.id}">ลบแม่แบบ</button></div>`).join('')||'<div class="empty">ยังไม่มีแม่แบบ บันทึกจาก ตั้งค่างาน › แก้ผังโต๊ะ</div>'}</div>`},
+  input(el,st,ch){if(ch&&el.dataset.tn){const t=D.templates.find(x=>x.id===el.dataset.tn),n=el.value.trim();if(n&&n!==t.name){Store.templateRename(t.id,n);commit('บันทึกแล้ว')}}},
+  click(a,el){if(a.startsWith('del:'))arm(el,()=>{const t=D.templates.find(x=>x.id===a.slice(4));Store.templateDel(t.id);commit('ลบแล้ว');drawSheet('tpls')})}});
+
+/* ================= money sheet ================= */
+function openMoney(k,item){openSheet('money',{k,item})}
+const MKIND=[['exp','รายจ่าย'],['inc','รายรับอื่น'],['cap','ลงทุน'],['xfer','โอนเข้ากองกลาง']];
+sheet('money',{
+  init(p){const it=p.item;return{k:p.k,edit:!!it,id:it&&it.id,title:it?it.title||'':'',amt:it?(it.amt==null?'':String(it.amt)):'',date:it?it.date||'':today(),status:it?it.status||'paid':'paid',due:it?it.due||'':'',cat:it?it.cat||EXP_CATS[0]:EXP_CATS[0],who:it?it.who:(p.k==='cap'?(partners()[0]||{}).id:'fund'),stock:!!(it&&it.stockMove),lock:!!(it&&moneyLock(cur(),p.k,it))}},
+  render(st){const can=isPartner()&&!RO(),dis=can?'':'disabled',k=st.k;
+    const whoOpts=k==='exp'?'<option value="fund">จ่ายจากกองกลาง</option>'+D.people.map(p=>`<option value="${p.id}">${esc(p.name)} ออกเงินไปก่อน</option>`).join(''):k==='inc'?holderOpts():k==='cap'?partners().map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join(''):D.people.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+    const hint={exp:'ยอดเว้นว่างได้ถ้ายังไม่รู้ (เฉพาะบิลที่ยังไม่จ่าย)',inc:'เช่น เงินสปอนเซอร์ ขายบัตร Walk-in',cap:'เงินลงทุนเข้าบัญชีกองกลาง',xfer:'เงินลูกค้าที่เข้าบัญชีส่วนตัว แล้วโอนต่อเข้ากองกลาง ไม่กระทบกำไร'}[k];
+    return`<div class="shh"><h2>${st.edit?'แก้ไขรายการ':'เพิ่มรายการเงิน'}</h2>${xbtn}</div>
+    ${st.edit?'':`<div class="chips">${MKIND.map(([a,t])=>`<button type="button" class="chip" data-a="k:${a}" aria-pressed="${k===a}" style="background:var(--sunk)">${t}</button>`).join('')}</div>`}
+    ${k==='exp'||k==='inc'?`<label class="field">รายการ<input data-f="title" ${dis} placeholder="เช่น ค่าศิลปิน งวด 2" value="${esc(st.title)}"></label>`:''}
+    <div class="two"><label class="field">ยอด (บาท)<input id="mo-amt" data-f="amt" type="number" min="0" step="0.01" inputmode="decimal" ${can&&!st.lock?'':'disabled'} value="${esc(st.amt)}"></label><label class="field">วันที่<input data-f="date" type="date" ${dis} value="${esc(st.date)}"></label></div>
+    ${k==='exp'?`<div class="two"><label class="field">สถานะ<select data-f="status" ${dis}><option value="paid"${st.status==='paid'?' selected':''}>จ่ายแล้ว</option><option value="pending"${st.status==='pending'?' selected':''}>ยังไม่จ่าย</option></select></label><label class="field">ครบกำหนด<input data-f="due" type="date" ${dis} value="${esc(st.due)}"></label></div>
+    <label class="field">หมวด<select data-f="cat" ${dis}>${EXP_CATS.map(c=>`<option${st.cat===c?' selected':''}>${c}</option>`).join('')}</select></label>`:''}
+    <label class="field">${k==='exp'?'ใครจ่าย':k==='inc'?'เงินเข้าบัญชีของ':k==='cap'?'หุ้นส่วนที่ลงเงิน':'ใครโอนเข้ากองกลาง'}<select data-f="who" ${dis}>${whoOpts.replace(`value="${st.who}"`,`value="${st.who}" selected`)}</select></label>
+    <p class="small muted" style="margin:0">${hint}${st.stock?' · รายการนี้มาจากสต็อก แก้ยอดแล้วต้นทุนสต็อกปรับตาม':''}</p>
+    ${st.lock?`<div class="note">${esc(LOCK_MSG)}</div>`:''}
+    ${can?`<button type="button" class="btn dark full" data-a="save">บันทึก</button>`:''}${can&&st.edit?`<button type="button" class="btn danger full" data-a="del"${st.lock?' disabled':''}>ยกเลิกรายการนี้</button>`:''}`},
+  after(d,st){if(st.xfer0){}},
+  click(a,el){const st=SH.money.st;if(!isPartner()||RO())return;
+    if(a.startsWith('k:')){st.k=a.slice(2);st.who=st.k==='cap'?(partners()[0]||{}).id:'fund';drawSheet('money');return}
+    if(a==='save'){const k=st.k,raw=String(st.amt).trim(),amt=raw===''?null:+raw;
+      if(!(k==='exp'&&st.status==='pending')&&!(amt>0)){$('mo-amt').focus();return}
+      if((k==='exp'||k==='inc')&&!st.title.trim()){toast('ใส่ชื่อรายการก่อน');return}
+      const rec={title:st.title.trim(),amt,date:st.date,who:st.who};if(k==='exp')Object.assign(rec,{cat:st.cat,status:st.status,due:st.due});
+      if(!tryAct(()=>{if(st.edit)Store.moneyEdit(k,st.id,rec);else Store.moneyAdd(k,k==='inc'?{...rec,kind:'other'}:rec)}))return;
+      closeSheet('money');commit('บันทึกแล้ว')}
+    if(a==='del')arm(el,()=>{if(!tryAct(()=>Store.moneyVoid(st.k,st.id)))return;closeSheet('money');commit('ยกเลิกรายการแล้ว')})}});
+function openXfer(id){if(!isPartner()){toast('เดโม: สลับเป็นหุ้นส่วน (แพน/โอ๊ต) เพื่อบันทึกเงินโอน');return}const r=ctx().M.people.find(x=>x.p.id===id);openMoney('xfer');SH.money.st.k='xfer';SH.money.st.who=id;SH.money.st.amt=String(Math.max(0,Math.round(r?r.held:0)));drawSheet('money')}
+
+/* ================= copy, poster ================= */
+function showCopy(title,text){openSheet('copy',{title,text})}
+sheet('copy',{render(st,p){return`<div class="shh"><h2>${esc(p.title)}</h2>${xbtn}</div><textarea id="cp-text" rows="9" readonly style="font-size:16px">${esc(p.text)}</textarea><span class="small muted" id="cp-msg"></span><div class="two"><button type="button" class="btn" data-close>ปิด</button><button type="button" class="btn dark" data-a="copy">คัดลอก</button></div>`},
+  click:async()=>{const t=$('cp-text');try{await navigator.clipboard.writeText(t.value);$('cp-msg').textContent='คัดลอกแล้ว'}catch{t.focus();t.select();$('cp-msg').textContent='เลือกข้อความให้แล้ว กดค้างแล้วเลือกคัดลอก'}}});
+function copyFree(){const c=ctx(),e=c.e;const t=e.zones.map(z=>{const f=c.T.filter(x=>x.z===z.id&&!e.bk[x.n]).map(x=>x.n).sort((a,b)=>a-b);return f.length||c.T.some(x=>x.z===z.id)?`${z.name} ${baht(z.price)} · ว่าง ${f.length} โต๊ะ\n${f.join(', ')||'เต็มแล้ว'}`:''}).filter(Boolean).join('\n\n');
+  showCopy('โต๊ะว่าง สำหรับโพสต์',`${e.name} · ${thDate(e.date,{day:'numeric',month:'long'})}\n\n${t}`)}
+function gsheet(){const rows=sheetRows(cur());
+  showCopy('วางใน Google Sheet',rows.map(r=>r.join('\t')).join('\n'))}
+const imgCache={};
+function loadImg(src){return imgCache[src]||(imgCache[src]=new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src;setTimeout(()=>res(null),4000)}))}
+function tint(img,w,h,color){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(img,0,0,w,h);g.globalCompositeOperation='source-in';g.fillStyle=color;g.fillRect(0,0,w,h);return c}
+async function showPoster(){
+  const c=ctx(),e=c.e,imgs=await Promise.all(['logo','dog1','dog2','dog3'].map(n=>loadImg('assets/'+n+'.png')));
+  const draw=useImg=>{const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+    const F=(w,s)=>`${w} ${s}px Anuphan, "IBM Plex Sans Thai", sans-serif`;
+    const box=(x,y,w,h,r,fill)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);g.fillStyle=fill;g.fill()};
+    g.fillStyle='#EFE6D8';g.fillRect(0,0,W,H);g.fillStyle='#2E211A';g.fillRect(0,0,W,200);
+    g.textBaseline='alphabetic';g.textAlign='left';g.fillStyle='#F3E6CF';g.font=F(700,52);g.fillText(e.name,60,92);
+    g.font=F(500,28);g.fillStyle='#D9C4A3';g.fillText(thDate(e.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+e.venue,60,148);
+    const gm=geom(e,W-120,{maxCell:44,sg:16,rg:14,stH:34,maxH:780}),ox=60,oy=226;
+    g.textAlign='center';g.textBaseline='middle';
+    box(ox+gm.stage.x,oy,gm.stage.w,gm.stage.h,10,'#2E211A');g.fillStyle='#F3E6CF';g.font=F(600,22);g.fillText('เวที',ox+gm.stage.x+gm.stage.w/2,oy+gm.stage.h/2);
+    for(const f of gm.fx){box(ox+f.x,oy+f.y,f.w,f.h,10,'#FFFFFF');g.fillStyle='#6E5B4A';g.font=F(600,Math.max(14,Math.min(22,gm.cell*.5)));g.fillText(f.label,ox+f.x+f.w/2,oy+f.y+f.h/2)}
+    for(const t of gm.tabs){const x=ox+t.x,y=oy+t.y,sold=stateOf(e,t.n,c.B)!=='free',zc=zone(e,t.z).color;
+      box(x,y,gm.cell,gm.cell,Math.max(3,gm.cell/6),sold?'#FFFFFF':zc);g.fillStyle=sold?'#BBAE98':'#FFFFFF';g.font=F(700,Math.max(9,gm.cell*.38));g.fillText(t.n,x+gm.cell/2,y+gm.cell/2+1);
+      if(sold){g.strokeStyle='#3A2A1E';g.lineWidth=Math.max(2,gm.cell/12);g.lineCap='round';const m=gm.cell*.18;g.beginPath();g.moveTo(x+m,y+m);g.lineTo(x+gm.cell-m,y+gm.cell-m);g.moveTo(x+gm.cell-m,y+m);g.lineTo(x+m,y+gm.cell-m);g.stroke()}}
+    let ly=oy+gm.H+60;g.textAlign='left';const zw=(W-120)/Math.min(4,e.zones.length||1);
+    e.zones.forEach((z,i)=>{const x=60+(i%4)*zw,y=ly+Math.floor(i/4)*90;box(x,y-18,34,34,8,z.color);g.fillStyle='#2E211A';g.font=F(600,24);g.fillText(z.name,x+46,y-4);g.font=F(500,22);g.fillStyle='#6E5B4A';const f=c.T.filter(t=>t.z===z.id&&!e.bk[t.n]).length;g.fillText(`${baht(z.price)} · ${f?'ว่าง '+f:'เต็ม'}`,x+46,y+24)});
+    ly+=Math.ceil(e.zones.length/4)*90+10;
+    if(useImg&&imgs[0]){const lh=120,lw=lh*600/555,fy=Math.min(H-lh-24,Math.max(ly,H-lh-24));g.drawImage(tint(imgs[0],Math.round(lw),lh,'#2E211A'),W/2-lw/2-170,fy,lw,lh);
+      [[1,0],[2,1],[3,2]].forEach(([n,i])=>{const im=imgs[n];if(!im)return;const dh=80,dw=dh*im.width/im.height;g.drawImage(tint(im,Math.round(dw),dh,'#2E211A'),W/2+10+i*(dw+14)-20,fy+lh-dh,dw,dh)})}
+    else{g.textAlign='center';g.fillStyle='#2E211A';g.font=F(700,40);g.fillText('S · O · L  LOVD',W/2,H-60)}
+    return cv.toDataURL('image/png')};
+  let url;try{url=draw(true)}catch{try{url=draw(false)}catch{url=''}}
+  openSheet('poster',{url})}
+sheet('poster',{render(st,p){return`<div class="shh"><h2>รูปผังสำหรับโพสต์</h2>${xbtn}</div><img class="postimg" src="${p.url}" alt="ผังโต๊ะ โต๊ะที่ขายแล้วถูกกากบาท"><p class="small muted" style="margin:0">กดค้างที่รูปแล้วเลือกบันทึกรูป ไม่มีชื่อลูกค้า โต๊ะที่ขายแล้วถูกกากบาทให้อัตโนมัติ</p>`}});
+
+/* ================= close event, prompt, done ================= */
+sheet('reqs',{redraw:true,render(){const e=cur(),can=isPartner()&&!RO();return`<div class="shh"><h2>คำขอรออนุมัติ</h2>${xbtn}</div><div class="list">${openReqs(e).map(r=>{const i=reqInfo(e,r),b=D.buyers.find(x=>x.id===i.buyer);return`<div class="it" style="background:var(--sunk)"><span class="nm" style="font-size:15px">${esc(i.txt)}</span><span class="am">${baht(i.amt)}</span><span class="mt">${whoChip(r.by)} ขอ · ${thTime(r.t)} · ลูกค้า ${esc(b?b.name:'?')}</span>${can?`<span class="mt"><button type="button" class="btn sm dark" data-a="ok:${r.id}">อนุมัติ</button><button type="button" class="btn sm" data-a="no:${r.id}">ไม่อนุมัติ</button></span>`:''}</div>`}).join('')||'<div class="empty">ไม่มีคำขอค้าง</div>'}</div>`},
+  click(a,el){const k=a.split(':')[0],id=a.slice(k.length+1),go=()=>{if(tryAct(()=>Store.reqDecide(id,k==='ok')))commit(k==='ok'?'อนุมัติแล้ว':'ไม่อนุมัติคำขอแล้ว')};if(k==='ok')arm(el,go);else if(k==='no')go()}});
+function closeLines(c){const e=c.e,M=c.M,owing=Object.values(c.B).filter(o=>o.due>0),held=sum(M.people.filter(r=>r.held>0),r=>r.held),und=sum(e.sponsors,s=>s.benefits.filter(b=>!b.done).length),hasStock=stockOf(e).some(r=>r.inQ>0),nq=openReqs(e).length;
+  return[{ok:!owing.length,t:`ลูกค้าค้างจ่าย ${owing.length} ราย`,go:'buyers'},{ok:!M.pend.length,t:`บิลที่ยังไม่จ่าย ${M.pend.length} รายการ`,go:'money'},
+    {ok:held<=0,t:held>0?`เงินในบัญชีส่วนตัว ${baht(held)} ยังไม่โอนเข้ากองกลาง`:'เงินในบัญชีส่วนตัว โอนเข้ากองกลางครบ',go:'money'},
+    {ok:!hasStock||!!e.stockClosed,t:!hasStock||e.stockClosed?'นับสต็อกปิดงานแล้ว':'ยังไม่ได้นับสต็อกปิดงาน',go:'count'},
+    {ok:!und,t:und?`สิทธิ์สปอนเซอร์ยังไม่ส่งมอบ ${und} ข้อ`:'สิทธิ์สปอนเซอร์ส่งมอบครบ',go:'spons'},{ok:!nq,t:nq?`คำขอรออนุมัติ ${nq} รายการ`:'ไม่มีคำขอค้างอนุมัติ',go:'reqs'}]}
+sheet('closeEvent',{redraw:true,init(){return{rule:'share'}},
+  render(st){const c=ctx(),L=closeLines(c),S2=settle(c.e,c.B,st.rule);
+    return`<div class="shh"><h2>ปิดงาน</h2>${xbtn}</div>
+    <div class="list">${L.map(l=>`<div class="it" style="background:var(--sunk)"><span class="nm" style="font-size:15px;font-weight:500;color:${l.ok?'var(--paid)':'var(--owe)'}">${l.ok?'✓':'!'} ${esc(l.t)}</span>${l.ok?'<span></span>':`<button type="button" class="btn sm" data-a="go:${l.go}" style="background:var(--surface)">ไปดู</button>`}</div>`).join('')}</div>
+    <div class="lab">แบ่งเงินหุ้นส่วน</div><div class="chips">${chipBtn('rl','share','แบ่งตามทุนที่ตกลง',st.rule==='share')}${chipBtn('rl','actual','แบ่งตามเงินที่ลงจริง',st.rule==='actual')}</div>
+    <div class="list">${S2.map(r=>`<div class="it" style="background:var(--sunk)"><span class="nm">${whoChip(r.p.id)}</span><span class="am ${r.net<0?'neg':'pos'}">${Math.abs(r.net)<1?'เคลียร์แล้ว':r.net>0?'รับคืน '+baht(r.net):'โอนเข้า '+baht(-r.net)}</span></div>`).join('')}</div>
+    <button type="button" class="btn dark full" data-a="close">ปิดงานและล็อกข้อมูล</button>`},
+  click(a,el){const st=SH.closeEvent.st;
+    if(a.startsWith('go:')){const g=a.slice(3);closeSheet('closeEvent');if(g==='count')pushPage('count');else if(g==='reqs')openSheet('reqs');else{if(g==='buyers')S.bf='due';S.tab=g;leaveArea();renderAll()}}
+    else if(a==='close')arm(el,()=>{const c=ctx(),lines=closeLines(c).filter(l=>!l.ok).map(l=>l.t);Store.close(st.rule,lines);closeSheet('closeEvent');S.sel=[];S.adding=null;leaveArea();commit('ปิดงานแล้ว',true);openSheet('done',{title:'ปิดงานเรียบร้อย',lines:['ข้อมูลถูกล็อก ดูได้อย่างเดียว']})})}});
+document.addEventListener('click',e=>{const b=e.target.closest('#d-closeEvent [data-rl]');if(b){SH.closeEvent.st.rule=b.dataset.rl;drawSheet('closeEvent')}});
+sheet('prompt',{init(p){return{v:p.value||''}},render(st,p){return`<div class="shh"><h2>${esc(p.title)}</h2>${xbtn}</div><label class="field">${esc(p.label)}<input id="pr-in" data-f="v" autocomplete="off" value="${esc(st.v)}"></label><button type="button" class="btn dark full" data-a="ok">${esc(p.ok||'บันทึก')}</button>`},
+  after(){setTimeout(()=>{const i=$('pr-in');if(i)i.focus()},60)},click(a){const st=SH.prompt.st,p=SH.prompt.p;if(!st.v.trim())return;closeSheet('prompt');p.fn(st.v.trim())}});
+sheet('done',{render(st,p){return`<div class="shh"><h2>${esc(p.title)}</h2>${xbtn}</div><div style="padding:8px 0;color:var(--ink)">${trio()}</div><div class="list">${(p.lines||[]).map(l=>`<div class="it" style="background:var(--sunk)"><span class="nm" style="font-size:15px;font-weight:500">${esc(l)}</span></div>`).join('')}</div><button type="button" class="btn dark full" data-close>เรียบร้อย</button>`}});
+
+/* ================= sponsors ================= */
+sheet('sponsorAdd',{init(p){return{name:'',contact:'',phone:'',owner:(P(D.me)||{}).id,agreed:'',note:''}},
+  render(st,p){return`<div class="shh"><h2>เพิ่มสปอนเซอร์</h2>${xbtn}</div>
+    <label class="field">ชื่อสปอนเซอร์/แบรนด์<input id="sa-name" data-f="name" autocomplete="off" value="${esc(st.name)}"></label><div class="sug" id="sa-sug"></div>
+    <div class="two"><label class="field">ผู้ติดต่อ<input data-f="contact" autocomplete="off" value="${esc(st.contact)}"></label><label class="field">เบอร์โทร<input data-f="phone" type="tel" inputmode="tel" value="${esc(st.phone)}"></label></div>
+    <div class="field">ผู้ดูแล<div class="chips">${D.people.map(x=>`<button type="button" class="chip" data-a="own:${x.id}" aria-pressed="${st.owner===x.id}" style="background:var(--sunk)"><i class="dot" style="--c:${x.color}"></i>${esc(x.name)}</button>`).join('')}</div></div>
+    <label class="field">เงินสดที่ตกลง (บาท)<input data-f="agreed" type="number" min="0" step="1" inputmode="numeric" value="${esc(st.agreed)}" placeholder="0 ได้ ถ้าเป็นของ/โต๊ะอย่างเดียว"></label>
+    <label class="field">หมายเหตุ<textarea data-f="note" rows="2">${esc(st.note)}</textarea></label>
+    <button type="button" class="btn dark full" data-a="save">บันทึกสปอนเซอร์</button>`},
+  input(el,st){if(el.id==='sa-name'){const q=st.name.trim().toLowerCase(),seen=new Set(cur().sponsors.map(s=>s.name)),all=[];for(const ev of D.events)for(const s of ev.sponsors)if(!seen.has(s.name)&&!all.some(x=>x.name===s.name))all.push(s);
+      $('sa-sug').innerHTML=q?all.filter(s=>s.name.toLowerCase().includes(q)).slice(0,4).map(s=>`<button type="button" data-a="pick:${esc(s.name)}"><span>จากงานก่อน: ${esc(s.name)}</span><span class="small muted">${esc(s.contact||'')}</span></button>`).join(''):''}},
+  click(a){const st=SH.sponsorAdd.st,p=SH.sponsorAdd.p;
+    if(a.startsWith('own:')){st.owner=a.slice(4);const box=$('d-sponsorAdd');for(const b of box.querySelectorAll('[data-a^="own:"]'))b.setAttribute('aria-pressed',String(b.dataset.a==='own:'+st.owner))}
+    else if(a.startsWith('pick:')){const nm=a.slice(5);const s0=D.events.flatMap(e=>e.sponsors).find(s=>s.name===nm);st.name=nm;if(s0){st.contact=s0.contact||'';st.phone=s0.phone||''}drawSheet('sponsorAdd')}
+    else if(a==='save'){if(!st.name.trim()){$('sa-name').focus();return}const s=Store.sponsorAdd({name:st.name.trim(),contact:st.contact.trim(),phone:st.phone.trim(),owner:st.owner,cashAgreed:+st.agreed||0,note:st.note.trim()});
+      let msg='บันทึกสปอนเซอร์แล้ว';
+      if(p.then&&p.then.length){const c=ctx(),ok=p.then.filter(n=>c.TM[n]&&!c.e.bk[n]),lost=p.then.filter(n=>!ok.includes(n));
+        if(ok.length&&!tryAct(()=>Store.flag(ok,'sponsor','',s.id)))lost.push(...ok);
+        if(lost.length)msg+=` แต่โต๊ะ ${lost.sort((a,b)=>a-b).join(', ')} ถูกจองไปแล้ว`;S.sel=[];S.adding=null}
+      closeSheet('sponsorAdd');commit(msg)}}});
+sheet('sponsor',{redraw:true,init(p){return{id:p.id,ra:'',rd:today(),rt:'fund',bt:''}},
+  render(st){const c=ctx(),e=c.e,s=spn(e,st.id);if(!s)return'<div class="shh"><h2>สปอนเซอร์</h2>'+xbtn+'</div>';const x=sponStat(e,s),can=isPartner()&&!RO(),ro=RO(),dis=can?'':'disabled';
+    const cashRows=nv(e.inc).filter(i=>i.sponsor===s.id),goods=e.moves.filter(m=>m.sponsor===s.id),tbls=Object.entries(e.bk).filter(([n,b])=>b.sponsor===s.id).map(([n])=>+n).sort((a,b)=>a-b);
+    return`<div class="shh"><h2>${esc(s.name)}</h2><span class="tag ${x.st==='full'?'paid':x.st==='agreed'?'sponsor':''}">${SPN[x.st]}</span>${xbtn}</div>
+    <div class="two"><label class="field">ผู้ติดต่อ<input data-save="contact" ${dis} value="${esc(s.contact||'')}"></label><label class="field">เบอร์โทร<input data-save="phone" type="tel" ${dis} value="${esc(s.phone||'')}"></label></div>
+    <div class="box"><div class="ch" style="font-size:15px"><span>เงินสด</span><b>รับแล้ว ${baht(x.cash)} จาก ${baht(s.cashAgreed)}</b></div>
+      <div class="list">${cashRows.map(i=>`<button type="button" class="it" data-a="rc:${i.id}"><span>${thDate(i.date)} · เข้า${esc(pname(i.who))}</span><span class="am">${baht(i.amt)}</span><span class="mt">บันทึกโดย ${esc(pname(i.by||'?'))}</span></button>`).join('')||'<span class="small muted">ยังไม่ได้รับเงิน</span>'}</div>
+      ${can?`<div class="two"><label class="field">รับเงิน (บาท)<input data-f="ra" type="number" min="0" inputmode="numeric" value="${esc(st.ra)}"></label><label class="field">วันที่<input data-f="rd" type="date" value="${esc(st.rd)}"></label></div><label class="field">เงินเข้าบัญชีของ<select data-f="rt">${holderOpts(st.rt)}</select></label><button type="button" class="btn ok" data-a="recv">รับเงิน</button>`:''}</div>
+    <div class="box"><div class="ch" style="font-size:15px"><span>ของที่ให้</span></div><div class="list">${goods.map(m=>{const it=D.items.find(i=>i.id===m.item)||{};return`<div class="it"><span>${esc(it.name)} ${m.qty} ${esc(it.unit||'')}</span><span class="am">${m.value?baht(m.value):''}</span></div>`}).join('')||'<span class="small muted">ยังไม่มีของ</span>'}</div>${ro?'':'<button type="button" class="btn" data-a="goods" style="background:var(--surface)">+ รับของจากสปอนเซอร์</button>'}</div>
+    <div class="box"><div class="ch" style="font-size:15px"><span>โต๊ะที่ให้</span></div><div class="seatchips">${tbls.map(n=>`<span class="sc">${n}${ro?'':`<button type="button" data-a="trel:${n}">ปล่อย</button>`}</span>`).join('')||'<span class="small muted">ยังไม่มีโต๊ะ</span>'}</div>${ro?'':'<button type="button" class="btn" data-a="tables" style="background:var(--surface)">+ เลือกโต๊ะให้สปอนเซอร์</button>'}</div>
+    <div class="box"><div class="ch" style="font-size:15px"><span>สิทธิ์ที่สัญญาไว้</span><span class="small muted">${x.done}/${s.benefits.length}</span></div>
+      <div class="list">${s.benefits.map(b=>`<button type="button" class="it" data-a="ben:${b.id}" ${ro?'disabled':''}><span class="nm" style="font-size:15px;${b.done?'color:var(--paid)':''}">${b.done?'✓':'○'} ${esc(b.text)}</span>${b.done?`<span class="mt">ส่งมอบโดย ${esc(pname(b.by))} · ${thTime(b.t)}</span>`:'<span></span>'}</button>`).join('')||'<span class="small muted">ยังไม่มีสิทธิ์</span>'}</div>
+      ${ro?'':`<div class="chips">${BEN_Q.filter(q=>!s.benefits.some(b=>b.text===q)).map(q=>`<button type="button" class="chip" data-a="bq:${q}">+ ${q}</button>`).join('')}</div><div class="row"><input data-f="bt" placeholder="สิทธิ์อื่นๆ" value="${esc(st.bt)}"><button type="button" class="btn" data-a="badd" style="flex:none;background:var(--surface)">+ เพิ่มสิทธิ์</button></div>`}</div>
+    ${can?'<button type="button" class="btn danger full" data-a="del">ลบสปอนเซอร์</button>':''}`},
+  input(el,st,ch){if(el.dataset.save&&ch&&isPartner()){const s=spn(cur(),st.id),k=el.dataset.save;if(s[k]!==el.value.trim()){Store.sponsorEdit(s.id,{[k]:el.value.trim()},`แก้${k==='phone'?'เบอร์':'ผู้ติดต่อ'}สปอนเซอร์ ${s.name}`);commit('บันทึกแล้ว')}}},
+  click(a,el){const st=SH.sponsor.st,e=cur(),s=spn(e,st.id);if(!s)return;const k=a.split(':')[0],v=a.slice(k.length+1);
+    if(k==='recv'){const amt=+st.ra||0;if(amt<=0)return;Store.sponsorCash(s.id,amt,st.rd,st.rt);st.ra='';commit('บันทึกรับเงินแล้ว',true)}
+    else if(k==='rc'){const i=e.inc.find(x=>x.id===v);if(i&&isPartner()&&!RO())openMoney('inc',i)}
+    else if(k==='goods')openSheet('receive',{src:'sponsor',sponsor:s.id});
+    else if(k==='tables'){S.adding={k:'sponsor',id:s.id};S.sel=[];closeSheet('sponsor');S.tab='home';leaveArea();renderAll();toast('แตะพื้นที่ แล้วเลือกโต๊ะว่างให้ '+s.name)}
+    else if(k==='trel')arm(el,()=>{if(!tryAct(()=>Store.release(+v)))return;commit('ปล่อยโต๊ะแล้ว')});
+    else if(k==='ben'){Store.sponsorBen(s.id,v);commit()}
+    else if(k==='bq'){Store.sponsorBenAdd(s.id,v);commit()}
+    else if(k==='badd'){const t=st.bt.trim();if(!t)return;Store.sponsorBenAdd(s.id,t);st.bt='';commit()}
+    else if(k==='del'){const x=sponStat(e,s);if(x.cash>0||x.goods||x.tbl){toast('ลบไม่ได้ ยังมีเงิน ของ หรือโต๊ะที่ผูกอยู่');return}arm(el,()=>{Store.sponsorDel(s.id);closeSheet('sponsor');commit('ลบแล้ว')})}}});
+
+/* ================= stock sheets ================= */
+const MVN={buy:'ซื้อมา',sponsor:'สปอนเซอร์ให้',carryIn:'ยกมาจากงานก่อน',use:'ใช้ไป',carryOut:'ยกไปงานหน้า',sold:'ขายต่อ',return:'คืนร้าน',writeoff:'ตัดทิ้ง'};
+sheet('receive',{init(p){const it=p.item?D.items.find(i=>i.id===p.item):null;return{item:it?it.id:'',name:it?it.name:'',cat:it?it.cat:'snack',unit:it?it.unit:'ขวด',qty:'',cost:'',src:p.src||'buy',who:'fund',sponsor:p.sponsor||(cur().sponsors[0]||{}).id||'',value:'',note:'',asFor:'',bhOpen:false}},
+  render(st){const e=cur(),isNew=!st.item&&st.name.trim()&&!D.items.some(i=>i.name===st.name.trim());
+    return`<div class="shh"><h2>รับของเข้า</h2>${xbtn}</div>
+    <label class="field">สินค้า<input id="rc-name" data-f="name" autocomplete="off" value="${esc(st.name)}"></label><div class="sug" id="rc-sug"></div>
+    <div id="rc-new" ${isNew?'':'hidden'} class="box"><div class="field">หมวด<div class="chips">${CATS.map(([k,t])=>`<button type="button" class="chip" data-a="cat:${k}" aria-pressed="${st.cat===k}">${t}</button>`).join('')}</div></div></div>
+    <div class="two"><label class="field">จำนวน<input id="rc-qty" data-f="qty" type="number" min="0" step="1" inputmode="numeric" value="${esc(st.qty)}"></label><label class="field">หน่วย<select data-f="unit">${UNITS.map(u=>`<option${st.unit===u?' selected':''}>${u}</option>`).join('')}</select></label></div>
+    <div class="chips">${[['buy','ซื้อมา'],['sponsor','สปอนเซอร์ให้'],['carry','ยกมาจากงานก่อน']].map(([k,t])=>`<button type="button" class="chip" data-a="src:${k}" aria-pressed="${st.src===k}" style="background:var(--sunk)">${t}</button>`).join('')}</div>
+    ${st.src==='buy'?`<div class="two"><label class="field">ราคารวม (บาท)<input id="rc-cost" data-f="cost" type="number" min="0" inputmode="decimal" value="${esc(st.cost)}"></label><label class="field">ใครจ่าย<select data-f="who"><option value="fund"${st.who==='fund'?' selected':''}>กองกลาง</option>${D.people.map(p=>`<option value="${p.id}"${st.who===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select></label></div>`:''}
+    ${st.src==='sponsor'?`<div class="two"><label class="field">สปอนเซอร์<select data-f="sponsor">${e.sponsors.length?e.sponsors.map(s=>`<option value="${s.id}"${st.sponsor===s.id?' selected':''}>${esc(s.name)}</option>`).join(''):'<option value="">ยังไม่มีสปอนเซอร์</option>'}</select></label><label class="field">มูลค่าประมาณ (บาท)<input data-f="value" type="number" min="0" inputmode="numeric" value="${esc(st.value)}" placeholder="ไม่บังคับ"></label></div>`:''}
+    ${st.src==='carry'?`<label class="field">มูลค่าเดิม (บาท)<input data-f="value" type="number" min="0" inputmode="numeric" value="${esc(st.value)}" placeholder="ไม่บังคับ"></label>`:''}
+    <label class="field">โน้ต (ไม่บังคับ)<input data-f="note" autocomplete="off" placeholder="เช่น ซื้อแม็คโคร สุรินทร์" value="${esc(st.note)}"></label>
+    ${behalfHtml(st)}<button type="button" class="btn dark full" data-a="save">บันทึกรับของ</button>`},
+  input(el,st){if(el.id==='rc-name'){const q=st.name.trim().toLowerCase(),ex=D.items.find(i=>i.name===st.name.trim());st.item=ex?ex.id:'';if(ex){st.cat=ex.cat;st.unit=ex.unit}
+      $('rc-sug').innerHTML=q&&!ex?D.items.filter(i=>i.name.toLowerCase().includes(q)).slice(0,4).map(i=>`<button type="button" data-a="pick:${i.id}"><span>${esc(i.name)}</span><span class="small muted">${esc(i.unit)}</span></button>`).join(''):'';
+      $('rc-new').hidden=!(q&&!ex)}},
+  click(a){const st=SH.receive.st,k=a.split(':')[0],v=a.slice(k.length+1);
+    if(k==='pick'){const i=D.items.find(x=>x.id===v);st.item=i.id;st.name=i.name;st.cat=i.cat;st.unit=i.unit;drawSheet('receive')}
+    else if(k==='cat'){st.cat=v;drawSheet('receive')}else if(k==='src'){st.src=v;drawSheet('receive')}else if(k==='bh'){behalfClick(st,v);drawSheet('receive')}
+    else if(k==='save'){const name=st.name.trim(),qty=+st.qty||0;if(!name){$('rc-name').focus();return}if(qty<=0){$('rc-qty').focus();return}
+      if(st.src==='buy'&&!(+st.cost>=0&&st.cost!=='')){$('rc-cost').focus();return}
+      if(!tryAct(()=>asActor(st,()=>Store.receive({item:st.item,name,cat:st.cat,unit:st.unit,qty,src:st.src,cost:+st.cost||0,who:st.who,sponsor:st.sponsor,value:+st.value||0,note:st.note.trim()}))))return;
+      closeSheet('receive');commit('บันทึกรับของแล้ว')}}});
+sheet('item',{redraw:true,init(p){return{id:p.id,en:false,nt:''}},
+  render(st){const e=cur(),it=D.items.find(i=>i.id===st.id),r=stockOf(e).find(x=>x.item===st.id)||{inQ:0,onHand:0,onCost:0,unit:0};if(!it)return'';
+    const mv=[...e.moves.filter(m=>m.item===st.id)].reverse(),ro=RO();
+    return`<div class="shh"><h2>${esc(it.name)}</h2>${xbtn}</div><div class="box"><div class="kv"><span>รับเข้า</span><span>${r.inQ} ${esc(it.unit)}</span><span>มี</span><span>${r.onHand} ${esc(it.unit)}</span><span>ทุนคงเหลือ</span><span>${baht(r.onCost)}</span></div>
+    ${st.en?`<textarea data-f="nt" rows="2" placeholder="โน้ตของสินค้านี้">${esc(st.nt)}</textarea><button type="button" class="btn dark" data-a="savenote">บันทึกโน้ต</button>`:e.notes[st.id]?`<div class="small" style="font-style:italic">${esc(e.notes[st.id])}</div>`:''}</div>
+    ${ro?'':`<div class="two"><button type="button" class="btn dark" data-a="recv">+ รับของเข้า</button>${st.en?'<span></span>':'<button type="button" class="btn" data-a="editnote">แก้โน้ต</button>'}</div>`}
+    <div class="lab">การเคลื่อนไหว</div><div class="list">${mv.map(m=>`<div class="it${m.void?' void':''}" style="background:var(--sunk)"><span class="nm" style="font-size:15px">${MVN[m.type]||m.type} ${m.qty} ${esc(it.unit)}</span><span class="am small">${m.cost?baht(m.cost):m.value?'มูลค่า '+baht(m.value):''}</span><span class="mt">${thDate(m.date)} · ${esc(pname(m.by))}${m.sponsor?' · '+esc((spn(e,m.sponsor)||{}).name||''):''}${m.note?' · '+esc(m.note):''}${m.void?' · ยกเลิกแล้ว':''}</span></div>`).join('')||'<div class="empty">ยังไม่มีรายการ</div>'}</div>`},
+  click(a){const st=SH.item.st;if(a==='recv')openSheet('receive',{item:st.id});
+    else if(a==='editnote'){st.en=true;st.nt=cur().notes[st.id]||'';drawSheet('item')}
+    else if(a==='savenote'){Store.itemNote(st.id,st.nt.trim());st.en=false;commit('บันทึกแล้ว')}}});
+
+/* ================= layout block editor ================= */
+function partRange(cols,p){const parts=Math.max(1,Math.ceil(cols/6));let c0=0;for(let i=0;i<parts;i++){const sz=Math.floor(cols/parts)+(i<cols%parts?1:0);if(i===p)return[c0,c0+sz];c0+=sz}return[0,cols]}
+function otherMax(e,d){let m=0;for(const t of tablesOf(e,true))if(t.bid!==d.id)m=Math.max(m,t.n);return m}
+function bRenum(st){const e=cur(),d=st.d;
+  if(!st.locked.length){const seq=[];for(let r=0;r<d.rows;r++)for(let c=0;c<d.cols;c++)seq.push([r,c]);if(d.dir==='col')seq.sort((a,b)=>a[1]-b[1]||a[0]-b[0]);let n=+d.start||1;for(const[r,c]of seq){const cell=d.cells[r*d.cols+c];if(!cell||cell.manual)continue;cell.n=n++}}
+  else{let n=Math.max(otherMax(e,d),...d.cells.filter(Boolean).map(c=>c.n))+1;for(const c of d.cells)if(c&&!c.n)c.n=n++}}
+function bMake(st,rows,cols){const d=st.d,old=d.cells,or=d.rows,oc=d.cols,cells=[];
+  for(let i=0;i<or*oc;i++){const r=Math.floor(i/oc),c=i%oc;if((r>=rows||c>=cols)&&old[i]&&st.locked.includes(old[i].n)){toast(`โต๊ะ ${old[i].n} มีคนจองอยู่ ต้องปล่อยก่อน`);return false}}
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){cells.push(r<or&&c<oc?old[r*oc+c]:{n:0,z:st.zsel})}
+  d.rows=rows;d.cols=cols;d.cells=cells;st.part=0;bRenum(st);return true}
+const bErr=()=>{};
+sheet('blockEd',{tall:true,
+  init(p){const e=cur(),rows=e.layout.rows,slot=p.ri!=null&&rows[p.ri]?rows[p.ri].slots[p.sk]:null,z0=(e.zones[e.zones.length-1]||{}).id||'a';
+    let ri=p.ri,sk=p.sk;if(!slot&&ri==null){ri=rows.length;sk='center';rows.forEach((r,i)=>{if(ri===rows.length)for(const k of SK)if(!r.slots[k]){ri=i;sk=k}})}
+    const maxN=Math.max(0,...tablesOf(e,true).map(t=>t.n)),st={isNew:!slot,type:slot&&slot.type==='fixture'?'fixture':'block',ri:slot?p.ri:null,sk:slot?p.sk:null,pos:{ri,sk},zsel:z0,tool:'paint',part:0,edit:null,fx:{label:slot&&slot.type==='fixture'?slot.label:'',w:slot&&slot.type==='fixture'?slot.w:3,h:slot&&slot.type==='fixture'?slot.h:2},locked:[],off0:!!(slot&&slot.off)};
+    if(slot&&slot.type==='block'){st.d=JSON.parse(JSON.stringify(slot));st.locked=slot.cells.filter(c=>c&&e.bk[c.n]).map(c=>c.n)}
+    else{st.d={type:'block',id:sid('k')+Math.random().toString(36).slice(2,5),name:'',rows:3,cols:4,start:maxN+1,dir:'row',cells:[]};st.d.cells=Array.from({length:12},()=>({n:0,z:z0}));bRenum(st)}
+    return st},
+  render(st){const e=cur(),d=st.d,rows=e.layout.rows,fx=st.type==='fixture',L=st.locked.length>0;
+    const stp=(label,field,val,mn,mx)=>`<div class="field">${label}<div class="stp"><button type="button" data-a="stp:${field}:-1">−</button><b style="min-width:32px;text-align:center;font-size:18px;color:var(--ink)">${val}</b><button type="button" data-a="stp:${field}:1">+</button></div></div>`;
+    let h=`<div class="shh"><h2>บล็อกโต๊ะ</h2>${xbtn}</div>
+    <label class="field">ชื่อพื้นที่<input data-f="${fx?'fxl':'bname'}" maxlength="12" autocomplete="off" value="${esc(fx?st.fx.label:d.name)}"></label>
+    <div class="chips"><button type="button" class="chip" data-a="type:block" aria-pressed="${!fx}" style="background:var(--sunk)">โต๊ะ</button><button type="button" class="chip" data-a="type:fixture" aria-pressed="${fx}" style="background:var(--sunk)">จุดสังเกต</button></div>`;
+    if(!fx)h+=`<div class="field">บนผังโต๊ะ<div class="chips"><button type="button" class="chip" data-a="off:0" aria-pressed="${!d.off}" style="background:var(--sunk)">แสดงบนผัง</button><button type="button" class="chip" data-a="off:1" aria-pressed="${!!d.off}" style="background:var(--sunk)">ซ่อนบล็อกนี้</button></div><div class="small muted">${d.off?'ซ่อนอยู่ ไม่นับโต๊ะและไม่ขึ้นในผังขาย เลขโต๊ะยังจองไว้ ':'ซ่อนแล้วไม่นับโต๊ะและไม่ขึ้นในผังขาย '}· บันทึกเมื่อกด เสร็จ</div></div>`;
+    if(fx)h+=`<div class="two">${stp('กว้าง (ช่อง)','fw',st.fx.w)}${stp('สูง (ช่อง)','fh',st.fx.h)}</div>`;
+    else{const parts=Math.ceil(d.cols/6),[c0,c1]=partRange(d.cols,st.part),n=c1-c0,tb=d.cells.filter(Boolean);
+      h+=`<div class="two">${stp('แถว','rows',d.rows)}${stp('คอลัมน์','cols',d.cols)}</div>
+      <div class="two"><label class="field">เริ่มที่เลข<input data-f="start" type="number" min="1" inputmode="numeric" ${L?'disabled':''} value="${esc(d.start)}"></label><div class="field">เรียงเลข<div class="chips"><button type="button" class="chip" data-a="dir:row" aria-pressed="${d.dir==='row'}" ${L?'disabled':''} style="background:var(--sunk)">ทีละแถว →</button><button type="button" class="chip" data-a="dir:col" aria-pressed="${d.dir==='col'}" ${L?'disabled':''} style="background:var(--sunk)">ทีละคอลัมน์ ↓</button></div></div></div>
+      ${L?'<div class="small muted">บล็อกนี้มีโต๊ะที่ถูกจอง จึงเปลี่ยนเลขที่มีอยู่ไม่ได้ โต๊ะใหม่จะได้เลขต่อท้าย</div>':''}
+      <div class="chips">${[['paint','ทาสีโซน'],['hole','ลบ/คืนโต๊ะ'],['num','แก้เลข']].map(([k,t])=>`<button type="button" class="chip" data-a="tool:${k}" aria-pressed="${st.tool===k}" style="background:var(--sunk)">${t}</button>`).join('')}</div>
+      ${st.tool==='paint'?`<div class="chips">${e.zones.map(z=>`<button type="button" class="chip" data-a="z:${z.id}" aria-pressed="${st.zsel===z.id}" style="background:var(--sunk)"><i class="sw" style="background:${z.color}"></i>${esc(z.name)}</button>`).join('')}</div>`:''}
+      ${parts>1?`<div class="chips">${Array.from({length:parts},(_,i)=>`<button type="button" class="chip" data-a="part:${i}" aria-pressed="${st.part===i}" style="background:var(--sunk)">${parts===2?['ซ้าย','ขวา'][i]:['ซ้าย','กลาง','ขวา'][i]}</button>`).join('')}</div>`:''}
+      <div class="sg" style="grid-template-columns:${st.tool==='paint'?'auto ':''}repeat(${n},minmax(0,1fr));max-width:${n*72+(n-1)*8+(st.tool==='paint'?60:0)}px">${Array.from({length:d.rows},(_,r)=>(st.tool==='paint'?`<button type="button" class="chip" data-a="row:${r}" style="height:44px;padding:0 8px;font-size:12px;background:var(--sunk)">แถว ${r+1}</button>`:'')+Array.from({length:n},(_,k)=>{const i=r*d.cols+c0+k,c=d.cells[i];
+        if(!c)return`<button type="button" class="seat dash" data-a="cell:${i}" aria-label="คืนโต๊ะ"><b style="font-size:16px">+</b></button>`;
+        const lk=st.locked.includes(c.n);return`<button type="button" class="seat${lk?' lock':''}${st.edit===i?' sel':''}" style="--zc:${zone(e,c.z).color}" data-a="cell:${i}"><b>${c.n||'·'}</b>${c.manual?'<span>●</span>':''}</button>`}).join('')).join('')}</div>
+      ${st.tool==='num'&&st.edit!=null&&d.cells[st.edit]?`<div class="row"><input id="be-num" data-f="bnum" type="number" min="1" inputmode="numeric" placeholder="เลขใหม่ของโต๊ะ ${d.cells[st.edit].n}"><button type="button" class="btn dark" data-a="setnum" style="flex:none">ตั้งเลข</button></div>`:''}`}
+    const maxR=rows.length;
+    h+=`<div class="two"><label class="field">แถวที่<select data-f="posri">${Array.from({length:maxR+1},(_,i)=>`<option value="${i}"${st.pos.ri===i?' selected':''}>${i+1}${i===maxR?' (แถวใหม่)':''}</option>`).join('')}</select></label><label class="field">ตำแหน่ง<select data-f="posk">${SK.map(k=>`<option value="${k}"${st.pos.sk===k?' selected':''}>${SKN[k]}</option>`).join('')}</select></label></div>
+    <button type="button" class="btn dark full" data-a="done">เสร็จ</button>${st.isNew?'':'<button type="button" class="btn danger full" data-a="del">ลบบล็อกนี้</button>'}`;return h},
+  input(el,st,ch){const f=el.dataset.f;
+    if(f==='bname')st.d.name=el.value;else if(f==='fxl')st.fx.label=el.value;
+    else if(f==='start'&&ch){st.d.start=+el.value||1;bRenum(st);drawSheet('blockEd')}
+    else if(f==='posri'){st.pos.ri=+el.value}else if(f==='posk'){st.pos.sk=el.value}},
+  click(a,el){const st=SH.blockEd.st,d=st.d,k=a.split(':')[0],v=a.split(':').slice(1);
+    if(k==='stp'){const f=v[0],dl=+v[1];
+      if(f==='fw')st.fx.w=Math.max(1,Math.min(12,st.fx.w+dl));else if(f==='fh')st.fx.h=Math.max(1,Math.min(12,st.fx.h+dl));
+      else{const nr=f==='rows'?Math.max(1,Math.min(12,d.rows+dl)):d.rows,nc=f==='cols'?Math.max(1,Math.min(12,d.cols+dl)):d.cols;if(!bMake(st,nr,nc))return}drawSheet('blockEd')}
+    else if(k==='type'){if(v[0]==='fixture'&&st.locked.length){toast(`โต๊ะ ${st.locked[0]} มีคนจองอยู่ ต้องปล่อยก่อน`);return}st.type=v[0];drawSheet('blockEd')}
+    else if(k==='off'){const on=v[0]==='1',e=cur(),h=d.cells.find(c=>c&&on&&heldTbl(e,c.n));if(h){toast(`โต๊ะ ${h.n} มีคนจองอยู่ ต้องปล่อยก่อน`);return}if(on||'off' in d)d.off=on;drawSheet('blockEd')}
+    else if(k==='dir'){d.dir=v[0];bRenum(st);drawSheet('blockEd')}
+    else if(k==='tool'){st.tool=v[0];st.edit=null;drawSheet('blockEd')}else if(k==='z'){st.zsel=v[0];drawSheet('blockEd')}else if(k==='part'){st.part=+v[0];drawSheet('blockEd')}
+    else if(k==='row'){const r=+v[0];for(let c=0;c<d.cols;c++){const x=d.cells[r*d.cols+c];if(x)x.z=st.zsel}drawSheet('blockEd')}
+    else if(k==='cell'){const i=+v[0],c=d.cells[i];
+      if(st.tool==='paint'){if(c)c.z=st.zsel}
+      else if(st.tool==='hole'){if(c){if(st.locked.includes(c.n)){toast(`โต๊ะ ${c.n} มีคนจองอยู่ ต้องปล่อยก่อน`);return}d.cells[i]=null;bRenum(st)}else{d.cells[i]={n:0,z:st.zsel};bRenum(st)}}
+      else if(st.tool==='num'){if(!c)return;if(st.locked.includes(c.n)){toast(`โต๊ะ ${c.n} มีคนจองอยู่ ต้องปล่อยก่อน`);return}st.edit=i}
+      drawSheet('blockEd')}
+    else if(k==='setnum'){const n=+($('be-num')||{}).value;if(!(n>0)||st.edit==null)return;const c=d.cells[st.edit];c.n=n;c.manual=true;st.edit=null;drawSheet('blockEd')}
+    else if(k==='del'){if(st.locked.length){toast(`โต๊ะ ${st.locked[0]} มีคนจองอยู่ ต้องปล่อยก่อน`);return}arm(el,()=>{Store.layout('ลบบล็อก “'+d.name+'”',l=>{l.rows[st.ri].slots[st.sk]=null;l.rows=l.rows.filter(r=>SK.some(k=>r.slots[k]))});closeSheet('blockEd');commit('ลบบล็อกแล้ว')})}
+    else if(k==='done'){const slot=st.type==='fixture'?{type:'fixture',label:st.fx.label.trim()||'จุดสังเกต',w:st.fx.w,h:st.fx.h}:{...d,name:d.name.trim()||'พื้นที่'};
+      const e=cur(),tgt=e.layout.rows[st.pos.ri]&&e.layout.rows[st.pos.ri].slots[st.pos.sk],same=!st.isNew&&st.pos.ri===st.ri&&st.pos.sk===st.sk;
+      if(st.isNew&&tgt){toast('ช่องนี้มีบล็อกอยู่แล้ว เลือกช่องว่างหรือตำแหน่งอื่น');return}
+      const offCh=st.type==='block'&&!st.isNew&&!!slot.off!==st.off0,base=(st.isNew?'เพิ่ม':'แก้')+(st.type==='fixture'?'จุดสังเกต “':'บล็อกโต๊ะ “')+(slot.name||slot.label)+'”',offTxt=offCh?(slot.off?'ซ่อนบล็อก “':'แสดงบล็อก “')+slot.name+(slot.off?'” จากผัง':'” บนผัง'):'';
+      let other=!offCh;if(offCh){const o0=JSON.parse(JSON.stringify(e.layout.rows[st.ri].slots[st.sk])),n0=JSON.parse(JSON.stringify(slot));delete o0.off;delete n0.off;other=JSON.stringify(o0)!==JSON.stringify(n0)||st.pos.ri!==st.ri||st.pos.sk!==st.sk}
+      Store.layout(offCh?(other?base+' · ':'')+offTxt:base,l=>{
+        if(!st.isNew)l.rows[st.ri].slots[st.sk]=null;
+        if(st.pos.ri>=l.rows.length)l.rows.push({slots:{left:null,center:null,right:null}});
+        const occ=l.rows[st.pos.ri].slots[st.pos.sk];if(occ&&!st.isNew)l.rows[st.ri].slots[st.sk]=occ;
+        l.rows[st.pos.ri].slots[st.pos.sk]=slot;l.rows=l.rows.filter(r=>SK.some(k=>r.slots[k]))});
+      closeSheet('blockEd');commit('บันทึกแล้ว')}}});
+
+/* ================= pages ================= */
+page('log',{title:()=>'ประวัติการแก้ไข',backText:()=>'กลับ',init(){return{}},
+  render(){const ev=cur(),ppl=`<button type="button" class="chip" data-a="lw:" aria-pressed="${!S.logWho}" style="background:var(--surface)">ทุกคน</button>`+D.people.map(p=>`<button type="button" class="chip" data-a="lw:${p.id}" aria-pressed="${S.logWho===p.id}" style="background:var(--surface)"><i class="dot" style="--c:${p.color}"></i>${esc(p.name)}</button>`).join('');
+    const rows=D.log.filter(l=>(S.logAll||l.event===ev.id)&&(!S.logWho||l.who===S.logWho)).slice().reverse();
+    return`<div class="small muted">ทุกการแก้ไขบันทึกชื่อคนทำและเวลา ลบไม่ได้</div><div class="chips">${chipBtn('la','1','งานนี้',!S.logAll,'style="background:var(--surface)"').replace('data-la="1"','data-a="la:0"')}${chipBtn('la','2','ทุกงาน',S.logAll,'style="background:var(--surface)"').replace('data-la="2"','data-a="la:1"')}</div><div class="chips">${ppl}</div>
+    <div class="list">${rows.map(l=>{const en=D.events.find(x=>x.id===l.event);return`<div class="it"><span>${esc(l.txt)}</span><span class="am small muted" style="font-weight:500">${thTime(l.t)}</span><span class="mt">${whoChip(l.who)}${S.logAll&&en?' · '+esc(en.name):''}</span></div>`}).join('')||'<div class="empty">ยังไม่มีประวัติ</div>'}</div>`},
+  click(a){if(a.startsWith('lw:'))S.logWho=a.slice(3);else if(a.startsWith('la:'))S.logAll=a==='la:1';rerenderPage()}});
+page('settings',{title:()=>'ตั้งค่างานนี้',init(){return{}},
+  render(){const c=ctx(),e=c.e,can=isPartner()&&!RO(),dis=can?'':'disabled',K=c.K,ar=c.A.length,zc=e.zones.map(z=>`${z.name} ${c.T.filter(t=>t.z===z.id).length}`).join(' · ');
+    const row=(l,f,t,v)=>`<div class="setrow"><label>${l}</label><input data-sv="${f}" type="${t}" ${dis} value="${esc(v)}"></div>`;
+    return`<div class="card">${row('ชื่องาน','name','text',e.name)}${row('วันที่','date','date',e.date)}${row('สถานที่','venue','text',e.venue)}${row('Early Bird ถึง','ebUntil','date',e.ebUntil||'')}</div>
+    <div class="card"><h3>ต้องจ่ายมัดจำภายใน</h3><div class="chips">${HOLD_OPTS.map(([h,t])=>`<button type="button" class="chip" data-a="hh:${h}" aria-pressed="${holdHrsOf(e)===h}" ${dis}>${t}</button>`).join('')}</div><p class="small muted" style="margin:0">นับจากเวลาจอง ใช้กับลูกค้าที่ยังไม่จ่ายเลย เลยกำหนดแล้วจะขึ้นในต้องทำ ให้คนตัดสินใจปล่อยโต๊ะหรือเลื่อน</p></div>
+    <div class="card"><h3>โซนและราคา</h3>${e.zones.map(z=>`<div class="zr"><input type="color" data-zc="${z.id}" ${dis} value="${z.color}"><label class="field">ชื่อโซน<input data-zf="${z.id}:name" ${dis} value="${esc(z.name)}"></label><label class="field">ราคาเต็ม<input data-zf="${z.id}:price" type="number" inputmode="numeric" ${dis} value="${z.price}"></label><label class="field">Early Bird<input data-zf="${z.id}:eb" type="number" inputmode="numeric" ${dis} value="${z.eb}"></label></div>`).join('')}${can?'<button type="button" class="btn" data-a="addzone">+ เพิ่มโซน</button>':''}</div>
+    ${can?`<button type="button" class="it" data-a="layout"><span class="nm">แก้ผังโต๊ะ</span><span class="am muted">›</span><span class="mt">${K.total} โต๊ะ · ${ar} พื้นที่</span></button>`:`<div class="it"><span class="nm">ผังโต๊ะ</span><span class="mt">${K.total} โต๊ะ · ${ar} พื้นที่</span></div>`}
+    <div class="card"><h3>หุ้นส่วนและทุนที่ตกลง</h3>${partners().map(p=>`<div class="setrow"><label>${whoChip(p.id)}</label><input data-sh="${p.id}" type="number" inputmode="numeric" ${dis} value="${e.shares[p.id]||0}"></div>`).join('')}</div>
+    ${isPartner()&&!RO()?`<div class="card" style="background:var(--bad-soft)"><h3 style="color:var(--bad)">ปิดงาน</h3><p class="small" style="margin:0">ปิดงานได้หลังจบงาน ข้อมูลจะถูกล็อกดูได้อย่างเดียว</p><button type="button" class="btn danger" data-a="closeev" ${evStatus(e)==='ended'?'':'disabled'}>ปิดงาน</button></div>`:''}
+    ${can?'':'<p class="small muted" style="text-align:center">ดูได้อย่างเดียว</p>'}`},
+  input(el,it,ch){if(!ch||!isPartner()||RO())return;const e=cur();
+    if(el.dataset.sv){const f=el.dataset.sv,v=el.value.trim();if(f==='name'&&!v)return;if(e[f]!==v){const lab={name:'ชื่องาน',date:'วันที่',venue:'สถานที่',ebUntil:'Early Bird ถึง'}[f];Store.eventEdit({[f]:v},`แก้${lab}: ${e[f]||'-'} → ${v||'-'}`);commit('บันทึกแล้ว')}}
+    else if(el.dataset.zf){const[id,f]=el.dataset.zf.split(':'),z=zone(e,id),v=f==='name'?el.value.trim():+el.value||0;if(v!==z[f]&&(f!=='name'||v)){Store.zoneEdit(z.id,f,v);commit('บันทึกแล้ว')}}
+    else if(el.dataset.zc){const z=zone(e,el.dataset.zc);Store.zoneEdit(z.id,'color',el.value);commit('บันทึกแล้ว')}
+    else if(el.dataset.sh){const id=el.dataset.sh,v=+el.value||0;Store.shareSet(id,v);commit('บันทึกแล้ว')}},
+  click(a){const e=cur();if(a.startsWith('hh:')){const h=+a.slice(3);if(h!==holdHrsOf(e)&&tryAct(()=>Store.eventEdit({holdHrs:h},`แก้กำหนดจ่ายมัดจำ: ${(HOLD_OPTS.find(o=>o[0]===holdHrsOf(e))||[,'?'])[1]} → ${HOLD_OPTS.find(o=>o[0]===h)[1]}`)))commit('บันทึกแล้ว');return}
+    if(a==='layout')pushPage('layoutEd');
+    else if(a==='addzone'){Store.zoneAdd();commit('เพิ่มโซนแล้ว')}
+    else if(a==='closeev')openSheet('closeEvent')}});
+page('layoutEd',{title:()=>'แก้ผังโต๊ะ',backText:()=>'ตั้งค่างาน',init(){return{}},right:()=>'บันทึกแล้ว',
+  canBack(){const d=dupNums(cur());if(d.length){toast('เลขโต๊ะซ้ำ: '+d.slice(0,5).join(', ')+' ต้องแก้ก่อนออก');return false}return true},
+  add:()=>({label:'เพิ่มบล็อกโต๊ะ',fn:()=>openSheet('blockEd',{})}),
+  render(){const c=ctx(),e=c.e,rows=e.layout.rows,dup=dupNums(e),K=c.K;
+    const cap=`${K.total} โต๊ะ`+e.zones.filter(z=>c.T.some(t=>t.z===z.id)).map(z=>` · ${z.name} ${c.T.filter(t=>t.z===z.id).length}`).join('');
+    const rng=s=>{const ns=s.cells.filter(Boolean).map(x=>x.n);return ns.length?`โต๊ะ ${Math.min(...ns)}–${Math.max(...ns)}`:'ไม่มีโต๊ะ'};
+    return`${dup.length?`<div class="banner red">เลขโต๊ะซ้ำ: ${dup.slice(0,8).join(', ')}</div>`:''}
+    <div class="card">${c.T.length||rows.length?ovHtml(c,mapW(),{showOff:true}):'<div class="empty">ยังไม่มีผัง กด "+ เพิ่มบล็อกโต๊ะ"</div>'}<div class="small muted" style="text-align:center">${esc(cap)}</div></div>
+    ${rows.map((r,ri)=>`<div class="card rowcard"><div class="ch"><span>แถวที่ ${ri+1}${ri===0?' (ติดเวที)':''}</span><button type="button" class="chip" data-a="rm:${ri}" aria-label="เมนูแถว" style="background:var(--sunk)">⋯</button></div>
+      ${S.rowMenu===ri?`<div class="chips"><button type="button" class="btn sm" data-a="rup:${ri}" ${ri===0?'disabled':''}>ย้ายขึ้น</button><button type="button" class="btn sm" data-a="rdn:${ri}" ${ri===rows.length-1?'disabled':''}>ย้ายลง</button><button type="button" class="btn sm danger" data-a="rdel:${ri}">ลบแถวนี้</button></div>`:''}
+      <div class="tiles">${SK.map(k=>{const s=r.slots[k];return s?`<button type="button" class="tile" data-a="slot:${ri}:${k}"${s.off?' style="opacity:.5"':''}><b>${esc(s.type==='block'?s.name:s.label)}</b>${s.type==='block'?`<span>${s.cols} × ${s.rows}</span><span>${rng(s)}</span>${s.off?'<span>ซ่อนอยู่</span>':''}`:`<span>${s.w} × ${s.h}</span><span>จุดสังเกต</span>`}</button>`:`<button type="button" class="tile emp" data-a="slot:${ri}:${k}" aria-label="เพิ่ม${SKN[k]}">+</button>`}).join('')}</div></div>`).join('')}
+    <button type="button" class="btn full" data-a="addrow" style="background:var(--surface)">+ เพิ่มแถว</button>
+    <div class="two"><button type="button" class="btn" data-a="renum">เรียงเลขโต๊ะใหม่ทั้งผัง</button><button type="button" class="btn" data-a="tpl">บันทึกเป็นแม่แบบสถานที่</button></div>`},
+  click(a,el){const e=cur(),k=a.split(':')[0],v=a.split(':').slice(1);const rowBooked=r=>SK.some(x=>{const s=r.slots[x];return s&&s.type==='block'&&s.cells.some(c=>c&&e.bk[c.n])});
+    if(k==='slot')openSheet('blockEd',{ri:+v[0],sk:v[1]});
+    else if(k==='rm'){S.rowMenu=S.rowMenu===+v[0]?null:+v[0];rerenderPage()}
+    else if(k==='rup'||k==='rdn'){const i=+v[0],j=k==='rup'?i-1:i+1;Store.layout(`ย้ายแถวที่ ${i+1} ${k==='rup'?'ขึ้น':'ลง'}`,l=>{[l.rows[i],l.rows[j]]=[l.rows[j],l.rows[i]]});S.rowMenu=null;commit('บันทึกแล้ว')}
+    else if(k==='rdel'){const i=+v[0];if(rowBooked(e.layout.rows[i])){toast('แถวนี้มีโต๊ะที่ถูกจอง ลบไม่ได้');return}arm(el,()=>{Store.layout(`ลบแถวที่ ${i+1}`,l=>{l.rows.splice(i,1)});S.rowMenu=null;commit('ลบแถวแล้ว')})}
+    else if(k==='addrow'){Store.layout('เพิ่มแถวใหม่',l=>{l.rows.push({slots:{left:null,center:null,right:null}})});commit('บันทึกแล้ว')}
+    else if(k==='renum'){Store.layout('เรียงเลขโต๊ะใหม่ทั้งผัง',l=>{const keep=new Set();for(const r of l.rows)for(const x of SK){const s=r.slots[x];if(s&&s.type==='block')for(const c of s.cells)if(c&&e.bk[c.n])keep.add(c.n)}
+        let n=1;for(const r of l.rows)for(const x of SK){const s=r.slots[x];if(!s||s.type!=='block')continue;const seq=[];for(let i=0;i<s.rows;i++)for(let j=0;j<s.cols;j++)seq.push([i,j]);if(s.dir==='col')seq.sort((p,q)=>p[1]-q[1]||p[0]-q[0]);
+          for(const[i,j]of seq){const c=s.cells[i*s.cols+j];if(!c)continue;delete c.manual;if(keep.has(c.n))continue;while(keep.has(n))n++;c.n=n++}}});commit('เรียงเลขใหม่แล้ว')}
+    else if(k==='tpl')openSheet('prompt',{title:'บันทึกเป็นแม่แบบสถานที่',label:'ชื่อแม่แบบ',value:e.venue,fn:nm=>{Store.template(nm);commit('บันทึกแม่แบบแล้ว')}})}});
+/* ---- stock count page ---- */
+function cdef(r,it){return(it&&(it.cat==='beer'||it.cat==='liquor'))?'carry':'waste'}
+page('count',{title:()=>'นับของปิดงาน',backText:()=>'สต็อก',
+  init(){const e=cur(),old=(e.count&&e.count.rows)||{},rows={};for(const r of stockOf(e).filter(x=>x.inQ>0)){const it=D.items.find(i=>i.id===r.item),o=old[r.item];rows[r.item]=o?{...o}:{left:r.inQ,note:'',disp:cdef(r,it),who:'',amt:'',to:'fund'}}return{rows,note:(e.count&&e.count.note)||''}},
+  render(it){return`<div class="lab">นับของที่เหลือ</div><div id="ct-rows" class="list">${countRowsHtml(it)}</div><div class="lab">ของที่เหลือ ทำอย่างไร</div><div id="ct-disp" class="list">${countDispHtml(it)}</div><div id="ct-sum">${countSumHtml(it)}</div>
+    <label class="field">โน้ตปิดสต็อก<textarea data-cn="1" rows="2">${esc(it.st.note)}</textarea></label><button type="button" class="btn dark full" data-a="confirm">ยืนยันและเคลียร์สต็อก</button>`},
+  input(el,it,ch){const id=el.dataset.cl||el.dataset.cf&&el.dataset.cf.split(':')[0]||el.dataset.cnt,R=it.st.rows;
+    if(el.dataset.cl){R[id].left=el.value===''?'':+el.value;countRefresh(it,id,true)}
+    else if(el.dataset.cnt){R[id].note=el.value}
+    else if(el.dataset.cn){it.st.note=el.value}
+    else if(el.dataset.cf){const[i,f]=el.dataset.cf.split(':');R[i][f]=el.value;$('ct-sum').innerHTML=countSumHtml(it)}},
+  click(a,el,it){const R=it.st.rows,e=cur(),k=a.split(':')[0],v=a.split(':').slice(1);
+    if(k==='st'){const id=v[0],r=R[id],inQ=stockOf(e).find(x=>x.item===id).inQ;r.left=Math.max(0,Math.min(inQ,(+r.left||0)+ +v[1]));const inp=document.querySelector(`[data-cl="${id}"]`);if(inp)inp.value=r.left;countRefresh(it,id,true)}
+    else if(k==='dp'){R[v[0]].disp=v[1];$('ct-disp').innerHTML=countDispHtml(it);$('ct-sum').innerHTML=countSumHtml(it)}
+    else if(k==='all'){for(const id in R)if((+R[id].left||0)>0)R[id].disp=v[0];$('ct-disp').innerHTML=countDispHtml(it);$('ct-sum').innerHTML=countSumHtml(it)}
+    else if(k==='confirm')arm(el,()=>{const rows={};for(const id in R)rows[id]={...R[id],left:+R[id].left||0};const t=calcCount(e,rows);Store.count(rows,it.st.note);closeTop();commit('เคลียร์สต็อกแล้ว',true);openSheet('done',{title:'เคลียร์สต็อกเรียบร้อย',lines:[`ซื้อของทั้งหมด ${baht(t.purchases)}`,`ใช้ไปในงาน ${baht(t.usedVal)}`,`เหลือ มูลค่า ${baht(t.leftVal)}: ยกไปงานหน้า ${baht(t.carry)} · ขายต่อ ${baht(t.resell)} · คืนร้าน ${baht(t.ret)} · ตัดทิ้ง ${baht(t.waste)}`,`ค่าของจริงของงานนี้ ${baht(t.real)}`]})})}});
+function cRows(it){const R={};for(const id in it.st.rows)R[id]={...it.st.rows[id],left:it.st.rows[id].left===''?0:+it.st.rows[id].left||0};return R}
+function countRowsHtml(it){const e=cur();return stockOf(e).filter(r=>r.inQ>0).map(r=>{const ii=D.items.find(i=>i.id===r.item)||{name:'?',unit:''},c=it.st.rows[r.item],left=Math.max(0,Math.min(r.inQ,+c.left||0)),used=r.inQ-left;
+  return`<div class="count-it"><div class="ch" style="font-size:16px"><b>${esc(ii.name)}</b><span class="small muted">รับเข้า ${r.inQ} ${esc(ii.unit)}</span></div>
+  <div class="stp"><button type="button" data-a="st:${r.item}:-1" aria-label="ลด">−</button><input data-cl="${r.item}" type="number" min="0" max="${r.inQ}" inputmode="numeric" value="${c.left}" aria-label="เหลือ"><button type="button" data-a="st:${r.item}:1" aria-label="เพิ่ม">+</button><span class="small muted">เหลือ</span></div>
+  <div id="cu-${r.item}" style="font-weight:600">ใช้ไป ${used} · ${baht(used*r.unit)}</div>
+  <input data-cnt="${r.item}" placeholder="โน้ต เช่น แตก 2 ขวด" autocomplete="off" value="${esc(c.note||'')}" style="background:var(--surface)"></div>`}).join('')}
+function countDispHtml(it){const e=cur(),rs=stockOf(e).filter(r=>r.inQ>0&&(+it.st.rows[r.item].left||0)>0);
+  if(!rs.length)return'<div class="empty">ไม่มีของเหลือ</div>';
+  const sh=`<div class="chips"><span class="small muted" style="align-self:center">ตั้งทั้งหมดเป็น…</span>${[['carry','ยกไปงานหน้า'],['resell','ขายต่อ'],['return','คืนร้าน'],['waste','ตัดทิ้ง']].map(([k,t])=>`<button type="button" class="chip" data-a="all:${k}" style="background:var(--surface)">${t}</button>`).join('')}</div>`;
+  return sh+rs.map(r=>{const ii=D.items.find(i=>i.id===r.item)||{name:'?',unit:''},c=it.st.rows[r.item],left=Math.min(r.inQ,+c.left||0);
+    return`<div class="count-it"><div class="ch" style="font-size:15px"><b>${esc(ii.name)} · เหลือ ${left} ${esc(ii.unit)}</b><span class="small muted">มูลค่า ${baht(left*r.unit)}</span></div>
+    <div class="chips">${[['carry','ยกไปงานหน้า'],['resell','ขายต่อ'],['return','คืนร้าน'],['waste','ตัดทิ้ง']].map(([k,t])=>`<button type="button" class="chip" data-a="dp:${r.item}:${k}" aria-pressed="${c.disp===k}">${t}</button>`).join('')}</div>
+    ${c.disp==='resell'?`<label class="field">ขายให้ใคร<input data-cf="${r.item}:who" autocomplete="off" value="${esc(c.who||'')}" style="background:var(--surface)"></label>`:''}
+    ${c.disp==='resell'||c.disp==='return'?`<div class="two"><label class="field">${c.disp==='resell'?'ได้เงิน (บาท)':'ได้เงินคืน (บาท)'}<input data-cf="${r.item}:amt" type="number" min="0" inputmode="numeric" value="${esc(c.amt||'')}" style="background:var(--surface)"></label><label class="field">เงินเข้าบัญชีของ<select data-cf="${r.item}:to" style="background:var(--surface)">${holderOpts(c.to)}</select></label></div>`:''}</div>`}).join('')}
+function countSumHtml(it){const e=cur(),t=calcCount(e,cRows(it));return sumCard(t,'สรุปการนับ')}
+function countRefresh(it,id,full){const e=cur(),r=stockOf(e).find(x=>x.item===id),c=it.st.rows[id],left=Math.max(0,Math.min(r.inQ,+c.left||0)),used=r.inQ-left,u=$('cu-'+id);if(u)u.textContent=`ใช้ไป ${used} · ${baht(used*r.unit)}`;$('ct-disp').innerHTML=countDispHtml(it);$('ct-sum').innerHTML=countSumHtml(it)}
+
+/* ================= wiring ================= */
+let areaCloser=null;
+function openArea(id){if(S.area){S.area=id;renderAll();return}S.area=id;areaCloser=()=>{S.area=null;areaCloser=null;renderAll()};navOpen(areaCloser);renderAll();window.scrollTo(0,0)}
+function leaveArea(){if(!S.area)return;S.area=null;const c=areaCloser;areaCloser=null;if(c)navClosed(c)}
+function countAction(){const e=cur();if(e.stockClosed){if(!isPartner()){toast('เฉพาะหุ้นส่วนแก้การนับได้');return}if(!Store.countReopen()){toast('ของที่ยกไปงานหน้าถูกรับเข้างานอื่นแล้ว แก้ไม่ได้');return}Store.save(D);dirty();renderAll()}pushPage('count')}
+function toggleSel(n){if(RO())return;const i=S.sel.indexOf(n);i<0?S.sel.push(n):S.sel.splice(i,1);try{navigator.vibrate&&navigator.vibrate(8)}catch{}renderAll()}
+$('app').addEventListener('click',e=>{
+  const t=e.target.closest('[data-a],[data-mode],[data-mo],[data-bf],[data-rule],[data-lf],[data-stk]');if(!t||!$('app').contains(t))return;const D2=t.dataset;
+  if(D2.mode){S.mode=D2.mode;renderAll();return}if(D2.mo!==undefined){S.mapOwner=S.mapOwner===D2.mo?'':D2.mo;renderAll();return}
+  if(D2.bf){S.bf=D2.bf;renderAll();return}if(D2.rule){S.rule=D2.rule;renderAll();return}if(D2.lf){S.lf=D2.lf;renderAll();return}if(D2.stk){S.stk=D2.stk;renderAll();return}
+  const a=D2.a;if(!a)return;const k=a.split(':')[0],v=a.slice(k.length+1);
+  switch(k){
+    case'area':openArea(v);break;case'areaback':closeTop();break;
+    case'seat':{const n=+v,x=cur().bk[n];if(!x)toggleSel(n);else if(x.flag)openSheet('table',{n});else openBuyer(x.buyer);break}
+    case'lbl':{const nv=!lblOn();S.lbl=nv;try{localStorage.setItem('solloud-maplabels',nv?'1':'0')}catch{}renderAll();break}break;case'post':showPoster();break;case'free':copyFree();break;
+    case'mklayout':pushPage('layoutEd');break;case'reopen':arm(t,()=>{Store.reopen();commit('เปิดงานอีกครั้งแล้ว')});break;
+    case'addcancel':S.adding=null;S.sel=[];renderAll();break;
+    case'tile-due':S.bf='due';S.typer='';setTab('buyers');break;
+    case'todo':{const[w,x]=v.split(':');if(w==='buyers'){S.bf=x||'all';S.typer='';leaveArea();setTab('buyers')}else if(w==='money'){S.seg='ov';leaveArea();setTab('money')}else if(w==='spons'){leaveArea();setTab('spons')}else if(w==='count')countAction();else if(w==='reqs')openSheet('reqs');else if(w==='close')openSheet('closeEvent');break}
+    case'typer':S.typer=v;S.bf='all';renderAll();break;
+    case'buyer':openBuyer(v);break;case'gsheet':gsheet();break;
+    case'xfer':openXfer(v);break;
+    case'seg':goSeg(v);break;case'count':countAction();break;case'item':openSheet('item',{id:v});break;
+    case'spon':openSheet('sponsor',{id:v});break;
+    case'm':{const[kk,id]=v.split(':');if(kk==='pay'){const p=cur().pays.find(y=>y.id===id);if(p)openBuyer(p.buyer);return}const it=cur()[kk]&&cur()[kk].find(y=>y.id===id);if(it&&!it.void)openMoney(kk,it);break}
+  }});
+$('app').addEventListener('input',e=>{if(e.target.id==='bq'){S.bq=e.target.value;renderBuyers()}});
+for(const b of document.querySelectorAll('.tab'))b.onclick=()=>{leaveArea();setTab(b.dataset.tab)};
+$('evBtn').onclick=()=>openSheet('events');$('toLog').onclick=()=>pushPage('log');$('meBtn').onclick=()=>openSheet('me');
+$('add').onclick=()=>{if(addFn)addFn()};
+$('selClear').onclick=()=>{S.sel=[];renderAll()};$('selMore').onclick=()=>openSheet('selMore');
+$('selBook').onclick=()=>{if(!S.sel.length)return;const ad=S.adding;
+  if(ad&&ad.k==='sponsor'){if(!tryAct(()=>Store.flag(S.sel,'sponsor','',ad.id)))return;S.sel=[];S.adding=null;commit('ให้โต๊ะสปอนเซอร์แล้ว');return}
+  openBook({})};
+
+/* ---- no zoom (spec 4.5) ---- */
+const stop=e=>e.preventDefault();
+for(const t of['gesturestart','gesturechange','gestureend'])document.addEventListener(t,stop,{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('dblclick',stop);
+document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+
+/* ---- in-app edge swipe back (home-screen app or inside an iframe) ---- */
+const inApp=()=>{try{return !!(navigator.standalone||matchMedia('(display-mode: standalone)').matches||window.top!==window)}catch{return true}};
+{let sw=null;
+ document.addEventListener('touchstart',e=>{sw=null;const t=e.touches[0];if(e.touches.length>1||t.clientX>=24||!inApp()||document.querySelector('dialog[open]'))return;
+   const el=S.pg.length?$('pg'):(S.area&&S.tab==='home'?$('p-home'):null);if(!el)return;sw={x:t.clientX,y:t.clientY,el,go:false,dx:0}},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!sw)return;const t=e.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
+   if(!sw.go){if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>12){sw=null;return}if(dx>10&&dx>Math.abs(dy))sw.go=true}
+   if(sw.go){sw.dx=Math.max(0,dx);sw.el.style.transition='none';sw.el.style.transform=`translateX(${sw.dx}px)`}},{passive:true});
+ document.addEventListener('touchend',()=>{if(!sw)return;const s=sw;sw=null;if(!s.go)return;
+   if(s.dx>70){s.el.style.transition='transform .12s';s.el.style.transform='translateX(100%)';setTimeout(()=>{s.el.style.transition='';s.el.style.transform='';tryBack()},120)}
+   else{s.el.style.transition='transform .15s';s.el.style.transform='';setTimeout(()=>{s.el.style.transition=''},170)}},{passive:true})}
+/* ---- money tab: swipe left/right between ภาพรวม · รายการ · สต็อก ---- */
+{let m=null,swUntil=0;const mp=$('p-money'),ign='.chips,.strip,input,select,textarea';
+ mp.addEventListener('click',e=>{if(performance.now()<swUntil){e.stopPropagation();e.preventDefault()}},true);
+ mp.addEventListener('touchstart',e=>{m=null;if(e.touches.length>1||S.pg.length||document.querySelector('dialog[open]'))return;const t=e.touches[0];
+   if(t.clientX<24||e.target.closest(ign))return;m={x:t.clientX,y:t.clientY,t:performance.now(),go:false,dx:0}},{passive:true});
+ mp.addEventListener('touchmove',e=>{if(!m)return;if(e.touches.length>1){m=null;return}const t=e.touches[0],dx=t.clientX-m.x,dy=t.clientY-m.y;
+   if(!m.go){if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)){m=null;return}if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2){m.go=true;m.t=performance.now();m.x=t.clientX-Math.sign(dx)*2}else return}
+   const i=segIdx(),d=t.clientX-m.x,edge=(d>0&&i===0)||(d<0&&i===SEGS.length-1),w=mp.clientWidth||innerWidth;m.dx=edge?d*.25:d;
+   const p=$('mpane'),sgm=$('mseg');if(p){p.style.transition='none';p.style.transform=`translateX(${m.dx}px)`;p.style.opacity=String(1-Math.min(.5,Math.abs(m.dx)/w*.9))}
+   if(sgm&&!edge){sgm.classList.add('drag');sgm.style.setProperty('--i',Math.max(0,Math.min(SEGS.length-1,i-d/w)))}},{passive:true});
+ const end=()=>{if(!m)return;const s=m;m=null;if(!s.go)return;swUntil=performance.now()+400;
+   const i=segIdx(),w=mp.clientWidth||innerWidth,v=Math.abs(s.dx)/Math.max(1,performance.now()-s.t),p=$('mpane'),sgm=$('mseg'),ni=i+(s.dx<0?1:-1);
+   if(sgm)sgm.classList.remove('drag');
+   if((Math.abs(s.dx)>Math.min(90,w*.22)||(v>.45&&Math.abs(s.dx)>30))&&ni>=0&&ni<SEGS.length){
+     try{navigator.vibrate&&navigator.vibrate(6)}catch{}
+     if(p){p.style.transition='transform .13s ease-in,opacity .13s';p.style.transform=`translateX(${s.dx<0?-30:30}%)`;p.style.opacity='0'}
+     setTimeout(()=>goSeg(SEGS[ni][0],s.dx<0?1:-1),120)}
+   else{if(p){p.style.transition='transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s';p.style.transform='';p.style.opacity=''}if(sgm)sgm.style.setProperty('--i',i)}};
+ mp.addEventListener('touchend',end,{passive:true});mp.addEventListener('touchcancel',end,{passive:true})}
+{const hd=$('hd');let on=false;const f=()=>{const v=scrollY>4;if(v!==on){on=v;hd.classList.toggle('up',v)}};addEventListener('scroll',f,{passive:true});f()}
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{setNav();if(!document.querySelector('dialog[open]'))renderAll()},150)});
+
+window.addEventListener('error',ev=>{const m=(ev.error&&ev.error.message)||ev.message||'';if(!m||/Script error/i.test(m))return;toast(m);dirty();try{renderAll()}catch{}});
+
+/* ---- start ---- */
+try{history.replaceState({root:1},'')}catch{}
+renderAll();
+const done=()=>{const b=$('boot');if(!b||b.dataset.dead)return;b.classList.add('out');setTimeout(()=>b.remove(),400)};
+const ready=Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,2500))]);
+if(Sync.waiting){Sync.onReady=err=>{if(err){const b=$('boot');if(b)b.querySelector('.bw').insertAdjacentHTML('beforeend',`<p class="bm">${esc(err)}</p>`);return}ready.then(()=>{renderAll();done()})}}
+else ready.then(()=>{renderAll();done()});
+Sync.start();
+}
+</script>
+</body></html>
