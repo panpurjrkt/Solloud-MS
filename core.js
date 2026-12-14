@@ -150,16 +150,16 @@ const Store={
   uid(p){if(Store._play&&Store._play.length)return Store._play.shift();const id=p+Date.now().toString(36).slice(-4)+Math.random().toString(36).slice(2,6);if(Store._rec)Store._rec.push(id);return id},
   log(txt,ev){const f=Store.asFor&&Store.asFor!==D.me?Store.asFor:null;D.log.push(f?{t:Date.now(),who:D.me,for:f,event:ev||D.activeEvent,txt:`(แทน ${pname(f)}) `+txt}:{t:Date.now(),who:D.me,event:ev||D.activeEvent,txt})},
   /* write actions: each changes D and writes one log line; the screen calls commit() after */
-  book(o){const e=cur();open_(e);let b=o.buyerId&&D.buyers.find(x=>x.id===o.buyerId),isNew=!b;
+  book(o){const to=acct(o.to);const e=cur();open_(e);let b=o.buyerId&&D.buyers.find(x=>x.id===o.buyerId),isNew=!b;
     const ns=[...o.nums].map(Number).sort((a,c)=>a-c),T=new Set(tablesOf(e).map(t=>t.n));
     if(!ns.length)throw new Error('ยังไม่ได้เลือกโต๊ะ');
     for(const n of ns){if(!T.has(n))throw new Error(`ไม่มีโต๊ะ ${n} ในผังนี้`);const x=e.bk[n];if(x){const h=x.buyer?(D.buyers.find(y=>y.id===x.buyer)||{}).name:ST[x.flag];throw new Error(`โต๊ะ ${n} ถูกจองแล้ว${h?' ('+h+')':''}`)}}
-    if(!b){b={id:Store.uid('b'),name:o.name,realName:o.realName||'',phone:o.phone||'',ch:o.ch||'LINE',owner:o.owner};D.buyers.push(b)}
+    if(!b){b={id:Store.uid('b'),name:o.name,realName:o.realName||'',phone:o.phone||'',ch:o.ch||'LINE',owner:keeper(o.owner)};D.buyers.push(b)}
     for(const n of ns)e.bk[n]={buyer:b.id,price:o.prices[n],priceType:o.priceType,priceNote:o.priceNote||''};
-    if(o.pay>0)e.pays.push({id:Store.uid('y'),buyer:b.id,amt:o.pay,date:today(),to:o.to,slip:o.slip||'',by:actor(),void:false});
+    if(o.pay>0)e.pays.push({id:Store.uid('y'),buyer:b.id,amt:o.pay,date:today(),to,slip:o.slip||'',by:actor(),void:false});
     if(!(o.pay>0)&&!paidOf(e,b.id)){e.holds=e.holds||{};const h=o.hold!==undefined?o.hold:holdFrom(e,Date.now());if(o.hold!==undefined||!(b.id in e.holds))e.holds[b.id]=h}
-    Store.log(`จองโต๊ะ ${ns.join(', ')} ให้ ${b.name}`+(isNew?` (ลูกค้าใหม่ ผู้ดูแล ${pname(b.owner)})`:'')+(o.priceType==='special'?` · ราคาพิเศษ${o.priceNote?' ('+o.priceNote+')':''}`:'')+(o.pay>0?` · รับเงิน ${baht(o.pay)} เข้า${pname(o.to)}`:''));return b},
-  payment(bid,amt,to,slip){const e=cur(),b=D.buyers.find(x=>x.id===bid);open_(e);if(!(amt>0))throw new Error('ใส่ยอดเงินก่อน');e.pays.push({id:Store.uid('y'),buyer:bid,amt,date:today(),to,slip:slip||'',by:actor(),void:false});Store.log(`รับเงิน ${baht(amt)} จาก ${b.name} เข้า${pname(to)}`)},
+    Store.log(`จองโต๊ะ ${ns.join(', ')} ให้ ${b.name}`+(isNew?` (ลูกค้าใหม่ ผู้ดูแล ${pname(b.owner)})`:'')+(o.priceType==='special'?` · ราคาพิเศษ${o.priceNote?' ('+o.priceNote+')':''}`:'')+(o.pay>0?` · รับเงิน ${baht(o.pay)} เข้า${pname(to)}`:''));return b},
+  payment(bid,amt,to,slip){to=acct(to);const e=cur(),b=D.buyers.find(x=>x.id===bid);open_(e);if(!(amt>0))throw new Error('ใส่ยอดเงินก่อน');e.pays.push({id:Store.uid('y'),buyer:bid,amt,date:today(),to,slip:slip||'',by:actor(),void:false});Store.log(`รับเงิน ${baht(amt)} จาก ${b.name} เข้า${pname(to)}`)},
   refund(bid,amt,from,slip){const e=cur(),b=D.buyers.find(x=>x.id===bid);open_(e);needPartner('เฉพาะหุ้นส่วนบันทึกคืนเงินได้');if(!(amt>0))throw new Error('ใส่ยอดเงินก่อน');const o=buyersCalc(e)[bid],over=o?-o.due:0;if(amt>over)throw new Error(`คืนได้ไม่เกิน ${baht(over)}`);
     e.pays.push({id:Store.uid('y'),buyer:bid,amt:-amt,kind:'refund',date:today(),to:from,slip:slip||'',by:D.me,void:false});Store.log(`คืนเงิน ${baht(amt)} ให้ ${b.name} จาก${pname(from)}`)},
   setHold(bid,until){const e=cur(),b=D.buyers.find(x=>x.id===bid);open_(e);e.holds=e.holds||{};e.holds[bid]=until||null;Store.log(until?`เลื่อนกำหนดมัดจำ ${b.name} เป็น ${thStamp(until)}`:`ยกเลิกกำหนดมัดจำ ${b.name}`)},
@@ -169,15 +169,17 @@ const Store={
   request(type,target,note){const e=cur();e.reqs=e.reqs||[];const x=type==='void'?e.pays.find(p=>p.id===target):type==='release'?e.bk[target]:null;if(!x||(type==='void'?x.void:!x.buyer))throw new Error('รายการนี้ถูกยกเลิกหรือปล่อยไปแล้ว');if(e.reqs.some(r=>r.status==='open'&&r.type===type&&r.target===target))throw new Error('ส่งคำขอนี้แล้ว รอหุ้นส่วนอนุมัติ');const r={id:Store.uid('q'),type,target,note:note||'',by:D.me,t:Date.now(),status:'open',dec:null,decT:null};e.reqs.push(r);const i=reqInfo(e,r);Store.log('ขออนุมัติ'+i.txt+' ของ '+((D.buyers.find(b=>b.id===i.buyer)||{}).name||'?')+(note?` (${note})`:''))},
   reqDecide(id,ok){const e=cur(),r=(e.reqs||[]).find(x=>x.id===id);if(!isPartner())throw new Error('เฉพาะหุ้นส่วนอนุมัติคำขอได้');if(!r||r.status!=='open')throw new Error('คำขอนี้ตัดสินไปแล้ว');const txt=reqInfo(e,r).txt;if(ok){if(r.type==='void')Store.voidPay(r.target);else Store.release(r.target)}r.status=ok?'ok':'no';r.dec=D.me;r.decT=Date.now();Store.log(`${ok?'อนุมัติ':'ไม่อนุมัติ'}คำขอของ ${pname(r.by)}: ${txt}`)},
   setPrice(n,price,type,note){needPartner();const e=cur(),x=e.bk[n],old=x.price;x.price=price;x.priceType=type;x.priceNote=note||'';Store.log(`แก้ราคาโต๊ะ ${n} ของ ${D.buyers.find(b=>b.id===x.buyer).name}: ${baht(old)} → ${baht(price)}`+(type==='special'&&note?` (${note})`:''))},
-  buyerEdit(bid,f,txt){Object.assign(D.buyers.find(b=>b.id===bid),f);Store.log(txt)},
+  buyerEdit(bid,f,txt){if(f.owner)alive(f.owner);Object.assign(D.buyers.find(b=>b.id===bid),f);Store.log(txt)},
   flag(nums,flag,label,sponsor){const e=cur();open_(e);const ns=[...nums].map(Number).sort((a,b)=>a-b),T=new Set(tablesOf(e).map(t=>t.n));
     if(!ns.length)throw new Error('ยังไม่ได้เลือกโต๊ะ');
     for(const n of ns){if(!T.has(n))throw new Error(`ไม่มีโต๊ะ ${n} ในผังนี้`);const x=e.bk[n];if(x&&(x.flag!==flag||(flag==='sponsor'&&x.sponsor!==sponsor)))throw new Error(`โต๊ะ ${n} ถูกจองแล้ว`)}
     for(const n of ns)e.bk[n]=flag==='sponsor'?{flag,sponsor}:{flag,label};
     Store.log(`ตั้งโต๊ะ ${ns.join(', ')} เป็น${ST[flag]}${flag==='sponsor'?' '+(spn(e,sponsor)||{}).name:label?' ('+label+')':''}`)},
-  moneyAdd(k,rec){needPartner();const e=cur(),arr=e[k];arr.push({id:Store.uid(k),...rec});
+  moneyAdd(k,rec){needPartner();
+    if(k==='xfer'){if(!P(rec.who))throw new Error('เลือกคนที่โอนเงินก่อน')}else if(k==='inc')rec={...rec,who:acct(rec.who)};else if(rec.who!=='fund')alive(rec.who);
+    const e=cur(),arr=e[k];arr.push({id:Store.uid(k),...rec});
     Store.log(k==='exp'?`เพิ่มรายจ่าย “${rec.title}” ${rec.amt==null?'(ไม่รู้ยอด)':baht(rec.amt)}${rec.status==='paid'?'':' รอจ่าย'}`:k==='inc'?`เพิ่มรายรับ “${rec.title}” ${baht(rec.amt)}`:k==='cap'?`${pname(rec.who)} ลงทุน ${baht(rec.amt)}`:`${pname(rec.who)} โอนเงินขาย ${baht(rec.amt)} เข้ากองกลาง`)},
-  moneyEdit(k,id,rec){needPartner();const e=cur(),it=e[k].find(x=>x.id===id);if(!it||it.void)throw new Error('รายการนี้ถูกยกเลิกไปแล้ว');if(moneyLock(e,k,it)&&rec.amt!==it.amt)throw new Error(LOCK_MSG);const before=it.amt;Object.assign(it,rec);
+  moneyEdit(k,id,rec){needPartner();const e=cur(),it=e[k].find(x=>x.id===id);if(!it||it.void)throw new Error('รายการนี้ถูกยกเลิกไปแล้ว');if(moneyLock(e,k,it)&&rec.amt!==it.amt)throw new Error(LOCK_MSG);if(k==='xfer'&&!P({...it,...rec}.who))throw new Error('เลือกคนที่โอนเงินก่อน');const before=it.amt;Object.assign(it,rec);
     if(k==='exp'&&it.stockMove){const m=e.moves.find(x=>x.id===it.stockMove);if(m)m.cost=it.amt||0}
     Store.log(`แก้ไข “${it.title||pname(it.who)}”`+(before!==rec.amt?` ยอด ${before==null?'ไม่รู้ยอด':baht(before)} → ${rec.amt==null?'ไม่รู้ยอด':baht(rec.amt)}`:''))},
   moneyVoid(k,id){const e=cur(),it=e[k].find(x=>x.id===id),v={void:true,voidBy:D.me,voidT:Date.now()};if(!isPartner())throw new Error('เฉพาะหุ้นส่วนยกเลิกรายการเงินได้');if(!it||it.void)throw new Error('รายการนี้ถูกยกเลิกไปแล้ว');if(moneyLock(e,k,it))throw new Error(LOCK_MSG);Object.assign(it,v);for(const m of e.moves)if(m.id===it.stockMove||m.id===it.stockMove2)Object.assign(m,v);Store.log(`ยกเลิกรายการ “${it.title||pname(it.who)}” ${it.amt==null?'':baht(it.amt)}`)},
@@ -186,7 +188,7 @@ const Store={
     const src=o.mode==='copy'?D.events.find(x=>x.id===o.from):o.mode==='tpl'?[...D.templates,...builtinTpls()].find(x=>x.id===o.from):null;
     const e=emptyEv({id:Store.uid('e'),name:o.name,date:o.date,venue:o.venue,ebUntil:o.date?shiftDate(o.date,-14):'',status:'draft',zones:src?JSON.parse(JSON.stringify(src.zones)):zonesDef().map(z=>({...z})),layout:src?relayout(src.layout):{rows:[]}});
     if(src&&!o.cpZones)for(const z of e.zones){z.price=0;z.eb=0}
-    if(o.cpShares&&o.mode==='copy'&&src)e.shares=JSON.parse(JSON.stringify(src.shares||{}));
+    if(o.cpShares&&o.mode==='copy'&&src){e.shares=JSON.parse(JSON.stringify(src.shares||{}));for(const id in e.shares)if((P(id)||{}).gone)delete e.shares[id]}
     if(o.mode==='copy'&&src&&o.cpZones)e.ebUntil=src.ebUntil?shiftDate(o.date,-14):e.ebUntil;
     D.events.push(e);
     const take=o.holding===true?D.holding.map((h,i)=>i):Array.isArray(o.holding)?o.holding:[];   /* indexes into D.holding; the rest keep waiting */
@@ -197,13 +199,13 @@ const Store={
   close(rule,lines){needPartner();const e=cur(),B=buyersCalc(e),sl=settle(e,B,rule).map(r=>({who:r.p.id,net:r.net}));e.status='closed';e.closed={t:Date.now(),by:D.me,rule,settlement:sl};
     Store.log('ปิดงาน “'+e.name+'”'+(lines.length?' · ยังค้าง: '+lines.join(', '):''))},
   reopen(){needPartner();const e=cur();e.status='selling';e.closed=null;Store.log('เปิดงานอีกครั้ง “'+e.name+'”')},
-  sponsorAdd(f){needPartner();const e=cur(),s={id:Store.uid('s'),benefits:[],...f};e.sponsors.push(s);Store.log(`เพิ่มสปอนเซอร์ “${s.name}” ตกลง ${baht(s.cashAgreed)}`);return s},
-  sponsorCash(sid,amt,date,to){needPartner();const e=cur(),s=spn(e,sid);e.inc.push({id:Store.uid('i'),title:'สปอนเซอร์ '+s.name,amt,date,who:to,kind:'sponsor',sponsor:sid,by:D.me});Store.log(`รับเงินสปอนเซอร์ ${s.name} ${baht(amt)} เข้า${pname(to)}`)},
+  sponsorAdd(f){needPartner();const e=cur(),s={id:Store.uid('s'),benefits:[],...f};s.owner=keeper(s.owner);e.sponsors.push(s);Store.log(`เพิ่มสปอนเซอร์ “${s.name}” ตกลง ${baht(s.cashAgreed)}`);return s},
+  sponsorCash(sid,amt,date,to){to=acct(to);needPartner();const e=cur(),s=spn(e,sid);e.inc.push({id:Store.uid('i'),title:'สปอนเซอร์ '+s.name,amt,date,who:to,kind:'sponsor',sponsor:sid,by:D.me});Store.log(`รับเงินสปอนเซอร์ ${s.name} ${baht(amt)} เข้า${pname(to)}`)},
   sponsorBen(sid,bid){const e=cur(),s=spn(e,sid),b=s.benefits.find(x=>x.id===bid);b.done=!b.done;b.by=D.me;b.t=Date.now();Store.log(`${b.done?'ส่งมอบ':'ยกเลิกส่งมอบ'}สิทธิ์ “${b.text}” ของ ${s.name}`)},
   sponsorBenAdd(sid,text){const e=cur(),s=spn(e,sid);s.benefits.push({id:Store.uid('f'),text,done:false});Store.log(`เพิ่มสิทธิ์ “${text}” ให้ ${s.name}`)},
   sponsorEdit(sid,f,txt){needPartner();Object.assign(spn(cur(),sid),f);Store.log(txt)},
   sponsorDel(sid){needPartner();const e=cur(),s=spn(e,sid);e.sponsors=e.sponsors.filter(x=>x.id!==sid);Store.log(`ลบสปอนเซอร์ “${s.name}”`)},
-  receive(o){const e=cur();let it=D.items.find(i=>i.id===o.item);
+  receive(o){if(o.src==='buy'&&o.who!=='fund')alive(o.who);const e=cur();let it=D.items.find(i=>i.id===o.item);
     if(!it){it={id:Store.uid('i'),name:o.name,cat:o.cat||'other',unit:o.unit||'ชิ้น'};D.items.push(it)}
     const m={id:Store.uid('m'),item:it.id,qty:o.qty,type:o.src==='buy'?'buy':o.src==='sponsor'?'sponsor':'carryIn',date:today(),by:actor(),note:o.note||''};
     if(o.src==='buy'){m.cost=o.cost;const x={id:Store.uid('e'),title:`ซื้อ ${it.name} ×${o.qty}`,cat:'เครื่องดื่ม/ของกิน',amt:o.cost,date:today(),status:'paid',due:'',who:o.who,stockMove:m.id};e.exp.push(x);m.expId=x.id}
@@ -217,8 +219,8 @@ const Store={
       if(used>0)mv('use',used);
       if(left>0){const dsp=c.disp||'waste',val=Math.round(left*r.unit);
         if(dsp==='carry'){mv('carryOut',left);D.holding.push({item:r.item,qty:left,fromEvent:e.id,fromName:e.name,unitCost:r.unit});carried.push(r.item)}
-        else if(dsp==='resell'){mv('sold',left);const x={id:Store.uid('i'),title:`ขายของต่อให้ ${c.who||'-'}: ${it.name} ×${left}`,amt:+c.amt||0,date:today(),who:c.to||'fund',kind:'stocksale'};e.inc.push(x);e.moves[e.moves.length-1].incId=x.id}
-        else if(dsp==='return'){mv('return',left);const x={id:Store.uid('i'),title:`คืนของ ${it.name} ×${left}`,amt:+c.amt||0,date:today(),who:c.to||'fund',kind:'return'};e.inc.push(x);e.moves[e.moves.length-1].incId=x.id}
+        else if(dsp==='resell'){mv('sold',left);const x={id:Store.uid('i'),title:`ขายของต่อให้ ${c.who||'-'}: ${it.name} ×${left}`,amt:+c.amt||0,date:today(),who:acct(c.to||'fund'),kind:'stocksale'};e.inc.push(x);e.moves[e.moves.length-1].incId=x.id}
+        else if(dsp==='return'){mv('return',left);const x={id:Store.uid('i'),title:`คืนของ ${it.name} ×${left}`,amt:+c.amt||0,date:today(),who:acct(c.to||'fund'),kind:'return'};e.inc.push(x);e.moves[e.moves.length-1].incId=x.id}
         else mv('writeoff',left)}}
     e.count={t:Date.now(),by:D.me,rows:JSON.parse(JSON.stringify(rows)),note:note||'',carried};e.stockClosed={t:Date.now(),by:D.me};
     Store.log('ยืนยันนับสต็อกปิดงานและเคลียร์สต็อก')},
@@ -226,8 +228,29 @@ const Store={
     const carried=c.carried||[];for(const it of carried){const i=D.holding.findIndex(h=>h.item===it&&h.fromEvent===e.id);if(i<0)return false}
     for(const it of carried){D.holding.splice(D.holding.findIndex(h=>h.item===it&&h.fromEvent===e.id),1)}
     const v={void:true,voidBy:D.me,voidT:Date.now()},cm=e.moves.filter(m=>m.cnt&&!m.void),ids=cm.map(m=>m.incId).filter(Boolean);for(const x of[...cm,...e.inc.filter(i=>ids.includes(i.id))])Object.assign(x,v);e.stockClosed=null;Store.log('เปิดแก้การนับสต็อก');return true},
-  person(id,f,txt){needPartner();const p=D.people.find(x=>x.id===id);Object.assign(p,f);Store.log(txt)},
-  personAdd(name){needPartner();const p={id:Store.uid('p'),name,color:PAL[(D.people.length+2)%PAL.length],sells:true,partner:false};D.people.push(p);Store.log('เพิ่มคนในทีม '+name)},
+  person(id,f,txt){needPartner();const p=alive(id),g={};for(const k of['name','color','sells','partner'])if(k in f)g[k]=f[k];
+    if('partner'in g&&!g.partner&&p.partner)keepPartner(p);
+    if('sells'in g||'partner'in g)delete p.role;   /* the access chips replace a custom title */
+    Object.assign(p,g);Store.log(txt)},
+  personAdd(name){needPartner();const p={id:Store.uid('p'),name,color:PAL[(D.people.length+2)%PAL.length],sells:true,partner:false};D.people.push(p);Store.log('เพิ่มคนในทีม '+name);return p},
+  /* a removed person stays in D.people (history keeps the name); whatever they looked after moves to heir */
+  personRemove(id,heir){needPartner();const p=alive(id);
+    if(p.partner&&partners().length<2)throw new Error('ต้องมีหุ้นส่วนอย่างน้อย 1 คน');
+    if(id===D.me)throw new Error('ลบตัวเองไม่ได้ ให้หุ้นส่วนคนอื่นทำให้');
+    const own=ownedBy(id);let to=null;
+    if(own.buyers.length||own.sponsors.length){to=P(heir);if(!to||to.gone||!to.sells||to.id===id)throw new Error('เลือกคนรับช่วงดูแลแทนก่อน (ต้องเป็นคนที่ขายได้)');
+      for(const x of[...own.buyers,...own.sponsors])x.owner=to.id}
+    Object.assign(p,{gone:true,partner:false,sells:false});delete p.role;
+    Store.log(`นำ ${p.name} ออกจากทีม`+(to?` · ${to.name} รับช่วงดูแลแทน`:''))},
+  roleAdd(name,access){needPartner();const n=roleNameOk(name);if(!ACCESS[access])throw new Error('เลือกสิทธิ์ของตำแหน่งก่อน');D.roles=D.roles||[];const r={id:Store.uid('r'),name:n,access};D.roles.push(r);Store.log(`สร้างตำแหน่ง “${n}” (${ACCESS[access]})`);return r},
+  roleRename(id,name){needPartner();const r=roleById(id),n=roleNameOk(name,id),old=r.name;r.name=n;Store.log(`เปลี่ยนชื่อตำแหน่ง ${old} → ${n}`)},
+  roleDel(id){needPartner();const r=roleById(id);D.roles=D.roles.filter(x=>x.id!==id);for(const p of D.people)if(p.role===id)delete p.role;Store.log(`ลบตำแหน่ง “${r.name}”`)},
+  /* give a person a custom role: their access becomes the role's (partner access leaves "sells" as it is); '' takes the title away */
+  roleSet(pid,rid){needPartner();const p=alive(pid);
+    if(!rid){delete p.role;Store.log(`เอาตำแหน่งของ ${p.name} ออก`);return}
+    const r=roleById(rid);if(r.access!=='partner'&&p.partner)keepPartner(p);
+    if(r.access==='partner')p.partner=true;else{p.partner=false;p.sells=r.access==='sell'}
+    p.role=r.id;Store.log(`ตั้งตำแหน่งของ ${p.name} เป็น “${r.name}” (${ACCESS[r.access]})`)},
   /* layout writes: the screen edits a copy, then sends the whole new layout (only partners edit it) */
   layout(txt,fn){const l=JSON.parse(JSON.stringify(cur().layout));fn(l);return Store.layoutSet(txt,l)},
   layoutSet(txt,l){needPartner();const e=cur();open_(e);const ns=new Set();
@@ -252,9 +275,27 @@ function relayout(l){const c=JSON.parse(JSON.stringify(l));for(const r of c.rows
 const cur=()=>D.events.find(e=>e.id===D.activeEvent)||D.events[0];
 const P=id=>D.people.find(p=>p.id===id);
 const pname=id=>id==='fund'?'กองกลาง':(P(id)||{}).name||'?';
-const sellers=()=>D.people.filter(p=>p.sells);
-const partners=()=>D.people.filter(p=>p.partner);
-const isPartner=()=>!!(P(D.me)||{}).partner;
+/* ---------- team: partner = everything, sells = sell, neither = view only; gone = removed (name kept for history) ---------- */
+const team=()=>D.people.filter(p=>!p.gone);
+const sellers=()=>team().filter(p=>p.sells);
+const partners=()=>team().filter(p=>p.partner);
+const isPartner=()=>{const p=P(D.me);return!!p&&!p.gone&&!!p.partner};
+const canWrite=id=>{const p=P(id||D.me);return!!p&&!p.gone&&(!!p.partner||!!p.sells)};
+const VIEW_MSG='บัญชีนี้ดูได้อย่างเดียว แก้ไขข้อมูลไม่ได้';
+const ACCESS={partner:'ทุกอย่างแบบหุ้นส่วน',sell:'ขายได้',view:'ดูอย่างเดียว'};
+const roleName=p=>{const r=p.role&&(D.roles||[]).find(x=>x.id===p.role);return r?r.name:p.partner&&p.sells?'หุ้นส่วน + ทีมขาย':p.partner?'หุ้นส่วน':p.sells?'ทีมขาย':'ดูอย่างเดียว'};
+function alive(id){const p=P(id);if(!p||p.gone)throw new Error('คนนี้ถูกนำออกจากทีมแล้ว');return p}
+/* who looks after a new buyer or sponsor: never a removed person (another phone may not have heard yet) */
+const keeper=id=>(P(id)||{}).gone?((P(D.me)||{}).sells?D.me:(sellers()[0]||{}).id||D.me):id;
+/* new money never goes into a removed person's account (stale sheet or offline phone): it goes to the fund */
+const acct=id=>(P(id)||{}).gone?'fund':id;
+function keepPartner(p){if(partners().length<2)throw new Error('ต้องมีหุ้นส่วนอย่างน้อย 1 คน');if(p.id===D.me)throw new Error('ถอนสิทธิ์หุ้นส่วนของตัวเองไม่ได้ ให้หุ้นส่วนคนอื่นทำให้')}
+function roleById(id){const r=(D.roles||[]).find(x=>x.id===id);if(!r)throw new Error('ไม่พบตำแหน่งนี้ อาจถูกลบไปแล้ว');return r}
+function roleNameOk(name,id){const n=String(name||'').trim().slice(0,24);if(!n)throw new Error('ใส่ชื่อตำแหน่งก่อน');if((D.roles||[]).some(r=>r.id!==id&&r.name===n))throw new Error('มีตำแหน่งชื่อนี้แล้ว');return n}
+/* buyers (shared by every event) and sponsors (any event) this person looks after */
+const ownedBy=id=>({buyers:D.buyers.filter(b=>b.owner===id),sponsors:D.events.flatMap(e=>e.sponsors.filter(s=>s.owner===id))});
+/* events where customer money still sits in this person's own account */
+const heldBy=id=>D.events.map(e=>({e,amt:(money(e,buyersCalc(e)).people.find(r=>r.p.id===id)||{}).held||0})).filter(x=>x.amt>0);
 const LOCK_MSG='ล็อกแล้ว เพราะนับสต็อกปิดงานแล้ว · กด "แก้การนับ" ก่อน';
 const moneyLock=(e,k,it)=>!!e.stockClosed&&((k==='exp'&&!!it.stockMove)||(k==='inc'&&e.moves.some(m=>m.cnt&&!m.void&&m.incId===it.id)));
 const openReqs=e=>(e.reqs||[]).filter(r=>r.status==='open');
@@ -343,8 +384,12 @@ const lateTxt=h=>h.late?`เลยกำหนดมัดจำมาแล้�
 const WRITE=['book','payment','refund','setHold','voidPay','release','request','reqDecide','setPrice','buyerEdit','flag',
   'moneyAdd','moneyEdit','moneyVoid','eventEdit','eventCreate','close','reopen',
   'sponsorAdd','sponsorCash','sponsorBen','sponsorBenAdd','sponsorEdit','sponsorDel',
-  'receive','itemNote','count','countReopen','person','personAdd',
+  'receive','itemNote','count','countReopen','person','personAdd','personRemove','roleAdd','roleRename','roleDel','roleSet',
   'layoutSet','zoneAdd','zoneEdit','shareSet','template','templateRename','templateDel'];
+/* view only (and removed people) write nothing: checked here once, for the phone and for the server replay alike,
+   including the person an emergency entry is recorded for */
+function mayWrite(){if(!canWrite())throw new Error(VIEW_MSG);if(Store.asFor&&!canWrite(Store.asFor))throw new Error(`บันทึกแทน ${pname(Store.asFor)} ไม่ได้ เพราะดูได้อย่างเดียวหรือออกจากทีมแล้ว`)}
+for(const k of WRITE){const f=Store[k];Store[k]=function(...a){mayWrite();return f.apply(Store,a)}}
 /* run an action again with the ids the phone made (server side, and the phone after new data arrives) */
 function replay(action,args,ids,forWho){if(!WRITE.includes(action))throw new Error('unknown action '+action);
   Store._play=(ids||[]).slice();Store.asFor=forWho||null;
