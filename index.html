@@ -490,8 +490,8 @@ html[data-nav=top] .add.inarea{right:max(var(--pad),env(safe-area-inset-right,0p
   <button class="tab" type="button" data-tab="spons"><svg><use href="#i-hand"/></svg>สปอนเซอร์</button>
 </nav></div>
 <div class="toast" id="toast" hidden></div>
-<script src="config.js"></script>
-<script src="core.js"></script>
+<script src="config.js?v=15208f21be"></script>
+<script src="core.js?v=bf6db67743"></script>
 <script>
 {
 'use strict';
@@ -779,7 +779,7 @@ function paintHome(){const cv=$('plancv');if(!cv||!cv.clientWidth)return;const c
   for(const s of document.querySelectorAll('canvas[data-sw]')){const n=Math.round(14*dpr),m=n/22,h=s.getContext('2d'),kind=s.dataset.sw;s.width=s.height=n;h.setTransform(m,0,0,m,0,0);
     if(kind==='late')lateDot(h,m,11,11);else paintTile(h,m,1,1,20,20,{kind,own:s.dataset.col,zc:'#999999'})}}
 function watchPlan(){if(planSize)planSize.disconnect();const cv=$('plancv');if(!cv)return;paintHome();
-  if(window.ResizeObserver){planSize=planSize||new ResizeObserver(()=>{const v=$('plancv');if(v&&v.width!==Math.round(v.clientWidth*Math.min(3,window.devicePixelRatio||1)))paintHome()});planSize.observe(cv)}}
+  if(window.ResizeObserver){planSize=planSize||new ResizeObserver(()=>requestAnimationFrame(()=>{const v=$('plancv');if(v&&v.width!==Math.round(v.clientWidth*Math.min(3,window.devicePixelRatio||1)))paintHome()}));planSize.observe(cv)}}
 /* the drawn plan with a button around every area, placed in % of the drawing */
 function planHtml(c,p,o={}){
   const[vx,vy,vw,vh]=p.view,pc=(v,of)=>+(v/of*100).toFixed(3)+'%';
@@ -1261,7 +1261,7 @@ sheet('money',{
       if(!tryAct(()=>{if(st.edit)Store.moneyEdit(k,st.id,rec);else Store.moneyAdd(k,k==='inc'?{...rec,kind:'other'}:rec)}))return;
       closeSheet('money');commit('บันทึกแล้ว')}
     if(a==='del')arm(el,()=>{if(!tryAct(()=>Store.moneyVoid(st.k,st.id)))return;closeSheet('money');commit('ยกเลิกรายการแล้ว')})}});
-function openXfer(id){if(!isPartner()){toast('เดโม: สลับเป็นหุ้นส่วน (แพน/โอ๊ต) เพื่อบันทึกเงินโอน');return}const r=ctx().M.people.find(x=>x.p.id===id);openMoney('xfer');SH.money.st.k='xfer';SH.money.st.who=id;SH.money.st.amt=String(Math.max(0,Math.round(r?r.held:0)));drawSheet('money')}
+function openXfer(id){if(!isPartner()){toast('เดโม: สลับเป็นหุ้นส่วน (แพน/พั้น) เพื่อบันทึกเงินโอน');return}const r=ctx().M.people.find(x=>x.p.id===id);openMoney('xfer');SH.money.st.k='xfer';SH.money.st.who=id;SH.money.st.amt=String(Math.max(0,Math.round(r?r.held:0)));drawSheet('money')}
 
 /* ================= copy, poster ================= */
 function showCopy(title,text){openSheet('copy',{title,text})}
@@ -1666,7 +1666,7 @@ const inApp=()=>{try{return !!(navigator.standalone||matchMedia('(display-mode: 
 {const hd=$('hd');let on=false;const f=()=>{const v=scrollY>4;if(v!==on){on=v;hd.classList.toggle('up',v)}};addEventListener('scroll',f,{passive:true});f()}
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{setNav();if(!document.querySelector('dialog[open]'))renderAll()},150)});
 
-window.addEventListener('error',ev=>{const m=(ev.error&&ev.error.message)||ev.message||'';if(!m||/Script error/i.test(m))return;toast(m);dirty();try{renderAll()}catch{}});
+window.addEventListener('error',ev=>{const m=(ev.error&&ev.error.message)||ev.message||'';if(!m||/Script error|ResizeObserver loop/i.test(m))return;toast(/[฀-๿]/.test(m)?m:'เกิดข้อผิดพลาด ลองใหม่อีกครั้ง');dirty();try{renderAll()}catch{}});
 
 /* ---- start ---- */
 try{history.replaceState({root:1},'')}catch{}

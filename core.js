@@ -24,7 +24,7 @@ const BEN_Q=['โลโก้บนโปสเตอร์','ป้ายหน
 const EXP_CATS=['ค่าศิลปิน','ค่าสถานที่','เครื่องเสียง/ไฟ','ค่าโปรโมท','พิมพ์ป้าย/บัตร','ทีมงานหน้างาน','เครื่องดื่ม/ของกิน','อื่นๆ'];
 
 /* ================= sample data ================= */
-const SEED_VER=3;   /* bump when the sample data changes shape: stored demo data with another value is thrown away */
+const SEED_VER=4;   /* bump when the sample data changes shape: stored demo data with another value is thrown away */
 let SEQ=0;const sid=p=>p+(++SEQ).toString(36);
 const fxo=(label,w,h)=>({type:'fixture',label,w,h});
 /* META66 Surin, the venue's own floor plan (drawn in code by demo/index.html). Each grid lists its table numbers row by row as printed,
@@ -74,9 +74,9 @@ const emptyEv=o=>Object.assign({bk:{},pays:[],exp:[],inc:[],cap:[],xfer:[],share
 function seed(){
   let s=20261207;const rnd=()=>(s=s*16807%2147483647)/2147483647;const pick=a=>a[Math.floor(rnd()*a.length)];
   SEQ=0;
-  const people=[{id:'p1',name:'แพน',color:'#7A5FC9',sells:true,partner:true},{id:'p2',name:'โอ๊ต',color:'#8A6D3B',sells:false,partner:true},{id:'p3',name:'ฟ้า',color:'#1F8E95',sells:true,partner:false},{id:'p4',name:'บอส',color:'#C8507F',sells:true,partner:false},{id:'p5',name:'มิ้นท์',color:'#4F8F3A',sells:true,partner:false}];
-  const sellers=['p1','p3','p4','p5'];
-  const pre=['เฮีย','พี่','เจ๊','คุณ',"K'",'น้อง'],nick=['ต้น','หนิง','มิ้นท์','แดง','บี','โจ้','ฝ้าย','หนุ่ม','พลอย','ตั้ม','นก','กอล์ฟ','เอ็ม','เฟิร์น','ชัย','แบม','ป๊อป','แอน','ติ๋ม','บอย','แนท','เล็ก','ปุ้ย','โอ','จูน','กิ๊ฟ','ตูน','เบียร์','ปาล์ม','อ้อม','ยุ้ย','เอก','นุ่น','ต่อ','แป้ง','วิน','ภูมิ','แจ๊ค','ฟิล์ม','มายด์'];
+  const people=[{id:'p1',name:'แพน',color:'#7A5FC9',sells:true,partner:true},{id:'p2',name:'พั้น',color:'#8A6D3B',sells:true,partner:true},{id:'p3',name:'เพิร์ธ',color:'#1F8E95',sells:true,partner:true},{id:'p4',name:'ยูมิ',color:'#C8507F',sells:true,partner:true},{id:'p5',name:'พีค',color:'#4F8F3A',sells:true,partner:true}];
+  const sellers=['p1','p2','p3','p4','p5'];
+  const pre=['เฮีย','พี่','เจ๊','คุณ',"K'",'น้อง'],nick=['ต้น','หนิง','หญิง','แดง','บี','โจ้','ฝ้าย','หนุ่ม','พลอย','ตั้ม','นก','กอล์ฟ','เอ็ม','เฟิร์น','ชัย','แบม','ป๊อป','แอน','ติ๋ม','บอย','แนท','เล็ก','ปุ้ย','โอ','จูน','กิ๊ฟ','ตูน','เบียร์','ปาล์ม','อ้อม','ยุ้ย','เอก','นุ่น','ต่อ','แป้ง','วิน','ภูมิ','แจ๊ค','ฟิล์ม','มายด์'];
   const buyers=[],used=new Set();let bi=0,yi=0;
   const real=['สมชาย ใจดี','วิภา รักษ์ไทย','ธนากร ศรีสุข','','','','อรุณี แก้วมณี','','',''];
   function fill(e,fillBy,allPaid,dayMin,dayMax){
@@ -92,14 +92,14 @@ function seed(){
         else if(p<.82)e.pays.push({id:'y'+(++yi),buyer:id,amt:Math.round(total/2/500)*500,date:d,to,slip,by:owner,void:false});
         i+=k+(rnd()<.45?1:0)}}}
   /* past closed event */
-  const e1=emptyEv({id:'e1',name:'Solloud Live in Buriram',date:addDays(-90),venue:'ลานเมืองบุรีรัมย์',ebUntil:addDays(-110),status:'closed',zones:zonesDef().filter(z=>z.id!=='br').map(z=>({...z,price:Math.round(z.price*.8/100)*100,eb:Math.round(z.eb*.8/100)*100})),layout:pastLayout(),shares:{p1:100000,p2:100000}});
+  const e1=emptyEv({id:'e1',name:'Solloud Live in Buriram',date:addDays(-90),venue:'ลานเมืองบุรีรัมย์',ebUntil:addDays(-110),status:'closed',zones:zonesDef().filter(z=>z.id!=='br').map(z=>({...z,price:Math.round(z.price*.8/100)*100,eb:Math.round(z.eb*.8/100)*100})),layout:pastLayout(),shares:{p1:40000,p2:40000,p3:40000,p4:40000,p5:40000}});
   fill(e1,{vip:.95,a:.8,b:.6},true,95,130);for(const p of e1.pays)p.to='fund';   /* a closed event has no money left in personal accounts */
   e1.exp=[{id:'x1',title:'ค่าศิลปิน',cat:'ค่าศิลปิน',amt:45000,date:addDays(-100),status:'paid',due:'',who:'fund'},{id:'x2',title:'ค่าสถานที่',cat:'ค่าสถานที่',amt:15000,date:addDays(-98),status:'paid',due:'',who:'fund'},{id:'x3',title:'เครื่องเสียงและไฟ',cat:'เครื่องเสียง/ไฟ',amt:12000,date:addDays(-95),status:'paid',due:'',who:'p2'},{id:'x4',title:'ซื้อ เหล้า ×24',cat:'เครื่องดื่ม/ของกิน',amt:14400,date:addDays(-94),status:'paid',due:'',who:'fund',stockMove:'v1'}];
-  e1.cap=[{id:'c1',who:'p1',amt:100000,date:addDays(-120)},{id:'c2',who:'p2',amt:60000,date:addDays(-119)}];
+  e1.cap=[['p1',40000],['p2',40000],['p3',40000],['p4',20000],['p5',20000]].map(([who,amt],i)=>({id:'c'+(i+1),who,amt,date:addDays(-120+i)}));
   e1.moves=[{id:'v1',item:'i2',qty:24,type:'buy',date:addDays(-94),by:'p1',cost:14400,expId:'x4',note:'ซื้อร้านส่ง'},{id:'v2',item:'i2',qty:18,type:'use',date:addDays(-90),by:'p1',cnt:1},{id:'v3',item:'i2',qty:6,type:'carryOut',date:addDays(-90),by:'p1',cnt:1}];
   e1.count={t:Date.now()-864e5*90,by:'p1',rows:{i2:{left:6,note:'',disp:'carry'}},note:''};e1.stockClosed={t:Date.now()-864e5*90,by:'p1'};
   /* main event */
-  const e2=emptyEv({id:'e2',name:'Solloud Live in Surin',date:addDays(20),venue:'META66 สุรินทร์',ebUntil:addDays(10),status:'selling',zones:zonesDef(),layout:mainLayout(),shares:{p1:160000,p2:160000}});
+  const e2=emptyEv({id:'e2',name:'Solloud Live in Surin',date:addDays(20),venue:'META66 สุรินทร์',ebUntil:addDays(10),status:'selling',zones:zonesDef(),layout:mainLayout(),shares:{p1:64000,p2:64000,p3:64000,p4:64000,p5:64000}});
   const bk=e2.bk;
   e2.sponsors=[{id:'s1',name:'สปอนเซอร์เครื่องดื่ม',contact:'คุณเมย์',phone:'081-555-0101',owner:'p1',cashAgreed:30000,note:'',benefits:[{id:'f1',text:'โลโก้บนโปสเตอร์',done:true,by:'p1',t:Date.now()-864e5*9},{id:'f2',text:'ป้ายหน้างาน',done:true,by:'p3',t:Date.now()-864e5*3},{id:'f3',text:'MC ประกาศชื่อ',done:false},{id:'f4',text:'โพสต์เพจ',done:true,by:'p1',t:Date.now()-864e5*6}]},
     {id:'s2',name:'ร้านอาหารพาร์ทเนอร์',contact:'คุณโอม',phone:'089-555-0202',owner:'p3',cashAgreed:20000,note:'',benefits:[{id:'f5',text:'บูธหน้างาน',done:true,by:'p3',t:Date.now()-864e5*2},{id:'f6',text:'โลโก้บนโปสเตอร์',done:false},{id:'f7',text:'โพสต์เพจ',done:false}]}];
@@ -110,7 +110,7 @@ function seed(){
   {const paid=new Set(e2.pays.map(p=>p.buyer));let k=0;for(const x of Object.values(bk)){if(!x.buyer||paid.has(x.buyer)||x.buyer in e2.holds)continue;e2.holds[x.buyer]=Date.now()+[20,40,-30,30,44,12,-3,36][k++%8]*36e5}}
   /* benefits: drop one so total is 7 */
   e2.inc=[{id:'i1',title:'สปอนเซอร์ สปอนเซอร์เครื่องดื่ม',amt:30000,date:addDays(-20),who:'fund',kind:'sponsor',sponsor:'s1',by:'p1'}];
-  e2.cap=[{id:'c1',who:'p1',amt:160000,date:addDays(-36)},{id:'c2',who:'p2',amt:100000,date:addDays(-35)}];
+  e2.cap=[['p1',64000],['p2',64000],['p3',64000],['p4',38000],['p5',30000]].map(([who,amt],i)=>({id:'c'+(i+1),who,amt,date:addDays(-36+i)}));
   e2.exp=[
     {id:'e1',title:'ค่าศิลปิน งวด 1',cat:'ค่าศิลปิน',amt:90000,date:addDays(-30),status:'paid',due:'',who:'fund'},
     {id:'e2',title:'ค่าศิลปิน งวด 2',cat:'ค่าศิลปิน',amt:90000,date:'',status:'pending',due:addDays(5),who:'fund'},
