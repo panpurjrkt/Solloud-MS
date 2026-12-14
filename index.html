@@ -173,6 +173,23 @@ input[type=color]{flex:none;-webkit-appearance:none;appearance:none;padding:0;bo
 .legend{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .sw{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none}
+/* home map on the venue plan (drawn on a canvas): the floor is light in both themes, so what sits on it stays light.
+   It bleeds into the card padding so the tables are as large as they can be */
+.ovw.pmap{color-scheme:light;width:calc(100% + 20px);margin:0 -10px}
+.pmap canvas{display:block;width:100%;height:auto;border-radius:16px}
+/* the enlarged hit area of one area button always lies under the drawn box of its neighbours */
+.pmap .ar{z-index:auto}.pmap .ar::after{z-index:1}
+.pmap .ar .o{z-index:2;border:2px solid transparent;border-radius:8px;background:none}
+.pmap .ar:focus-visible{outline:none}
+.pmap .ar:active .o,.pmap .ar:focus-visible .o{border-color:var(--ink);background:rgba(255,255,255,.14)}
+.pmap .pn{z-index:4}
+/* a narrow wing: its name and hit area grow outwards, where the floor is empty */
+.pmap .ar.pl::after,.pmap .pl .pn{left:auto;right:0;transform:translateY(-50%)}.pmap .ar.pr::after,.pmap .pr .pn{left:0;transform:translateY(-50%)}
+/* an area split around the bar: its name sits low in the bar, under the word BAR */
+.pmap .pb .pn{top:72%}
+.plg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin-top:10px;font-size:12px;color:var(--muted)}
+.plg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.plg canvas{width:14px;height:14px;flex:none}
 /* area view */
 .atop{display:flex;align-items:center;gap:8px;min-height:56px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
 .atop .t{flex:1;text-align:center;font-size:18px;font-weight:600;margin-right:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -475,7 +492,7 @@ function makeSync(){
   const Y={remote:!!API&&hasKey,waiting:false,replaying:false,depth:0};Y.demo=!Y.remote;
   const saveBox=()=>ls.set(KO,JSON.stringify(outbox));
   Y.boot=()=>{const q=new URLSearchParams(location.search);
-    if(!Y.remote){let d=Store.load();if(!d||!d.seedDay||dayDiff(d.seedDay)<-7)d=seed();const as=q.get('as');if(as&&d.people.some(p=>p.id===as)){d.me=as;Store.save(d)}return d}
+    if(!Y.remote){let d=Store.load();if(!d||d.seedVer!==SEED_VER||!d.seedDay||dayDiff(d.seedDay)<-7)d=seed();const as=q.get('as');if(as&&d.people.some(p=>p.id===as)){d.me=as;Store.save(d)}return d}
     const k=q.get('k'),old=ls.get(KK);if(k&&k!==old){prevKey=old;if(!old)ls.set(KK,k);ls.set(KR,'0')}
     Store.key='solloud-live-v3';token=k||old;
     if(!k&&token){q.set('k',token);try{history.replaceState(history.state,'',location.pathname+'?'+q+location.hash)}catch{}}
@@ -647,6 +664,98 @@ function ovHtml(c,W,o={}){
     if(o.areas)for(const q of g.areas){const ts=areaCells(q.a).filter(x=>x.cell),free=ts.filter(x=>!e.bk[x.cell.n]).length;
       h+=`<button type="button" class="ar" data-a="area:${q.a.id}" style="left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px" aria-label="${esc(q.a.name)} ${free?'ว่าง '+free:'เต็ม'}"><span class="o"></span>${o.labels?`<span class="pn">${esc(q.a.name)}<small>${free?'ว่าง '+free:'เต็ม'}</small></span>`:''}</button>`}}
   return h+'</div>'}
+/* ================= the venue plan, drawn in code: the same function paints the home map and the poster ================= */
+const PC={paid:'#3F7D58',owe:'#C0841F',pale:'#F6E6C6',half:'#E4BC6C',spon:'#4A6FA5',bad:'#B5462E',ink:'#2E211A',text:'#2B1A14',white:'#FFFFFF',off:'#9D9388',sold:'#3A2B22',cbase:'#CDBFA9'};
+const rgb=h=>{h=h.slice(1);if(h.length===3)h=[...h].map(c=>c+c).join('');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
+const mix=(a,b,t)=>{const q=rgb(b);return'#'+rgb(a).map((v,i)=>pad(Math.round(v+(q[i]-v)*t).toString(16))).join('')};
+const lum=h=>{const[r,g,b]=rgb(h).map(v=>{v/=255;return v<=.04?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const inkOn=bg=>lum(bg)>.19?PC.text:PC.white;
+const planFont=(w,s)=>`${w} ${s}px Anuphan, "IBM Plex Sans Thai", sans-serif`;
+function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+/* shadows are measured in device pixels, not plan units, hence k */
+function lift(g,k,blur,dy,a){g.shadowColor=`rgba(72,42,18,${a})`;g.shadowBlur=blur*k;g.shadowOffsetY=dy*k}
+const flat=g=>{g.shadowColor='transparent';g.shadowBlur=0;g.shadowOffsetY=0};
+function cross(g,k,x,y,w,h,color,under){const a=Math.min(w,h)*.23,cx=x+w/2,cy=y+h/2,lw=Math.max(3.4,1.4/k),path=()=>{g.beginPath();g.moveTo(cx-a,cy-a);g.lineTo(cx+a,cy+a);g.moveTo(cx+a,cy-a);g.lineTo(cx-a,cy+a)};
+  g.lineCap='round';if(under){path();g.strokeStyle=under;g.lineWidth=lw+1.8;g.stroke()}path();g.strokeStyle=color;g.lineWidth=lw;g.stroke()}
+/* one table tile. t.kind: free, paid, deposit, reserved, spon (sponsor or guest), blocked, sold (poster). t.own = the seller's colour in that mode */
+function paintTile(g,k,x,y,w,h,t){
+  const r=5,fill=f=>{g.fillStyle=f;rrect(g,x,y,w,h,r);g.fill()};
+  const edge=(color,lw)=>{g.strokeStyle=color;g.lineWidth=lw;rrect(g,x+lw/2,y+lw/2,w-lw,h-lw,r-lw/2);g.stroke()};
+  const vip=t.kind==='free'&&t.zid==='vip',white=t.kind==='free'&&t.zid==='c'&&t.zc.toUpperCase()===PC.cbase,c=t.own||(t.kind==='paid'?PC.paid:PC.owe),pale=t.own?mix(t.own,'#FBF8F3',.74):PC.pale;
+  let bg;
+  if(vip){bg=g.createLinearGradient(x,y,x+w,y+h);bg.addColorStop(0,mix(t.zc,'#FFFFFF',.68));bg.addColorStop(.5,mix(t.zc,'#FFFFFF',.38));bg.addColorStop(1,mix(t.zc,'#FFFFFF',.04))}
+  else bg=t.kind==='free'?(white?PC.white:t.zc):t.kind==='paid'?c:t.kind==='spon'?PC.spon:t.kind==='sold'?PC.sold:t.kind==='blocked'?PC.off:pale;
+  lift(g,k,5,1.6,.24);fill(bg);flat(g);
+  if(t.kind==='free'){if(vip)edge('rgba(255,255,255,.8)',1.6);
+    if(t.n!==undefined){g.fillStyle=vip?inkOn(mix(t.zc,'#FFFFFF',.38)):white?PC.text:inkOn(t.zc);g.font=planFont(600,21);g.textAlign='center';g.textBaseline='alphabetic';g.fillText(t.n,x+w/2,y+h/2+7.4)}return}
+  if(t.kind==='deposit'){g.save();rrect(g,x,y,w,h,r);g.clip();g.fillStyle=t.own?mix(t.own,'#FBF8F3',.48):PC.half;g.fillRect(x,y,w,h);g.fillStyle=c;g.beginPath();g.moveTo(x,y);g.lineTo(x+w,y);g.lineTo(x,y+h);g.closePath();g.fill();g.restore();
+    edge(c,1.6);cross(g,k,x,y,w,h,PC.white,t.own?mix(t.own,'#000000',.35)+'8C':'rgba(112,70,6,.5)');return}
+  if(t.kind==='reserved'){edge(c,2.8);cross(g,k,x,y,w,h,c);return}
+  if(t.kind==='blocked'){g.save();rrect(g,x,y,w,h,r);g.clip();g.strokeStyle='rgba(255,255,255,.42)';g.lineWidth=2.4;g.lineCap='butt';g.beginPath();for(let d=4;d<w+h;d+=9){g.moveTo(x+d,y);g.lineTo(x+d-h,y+h)}g.stroke();g.restore();return}
+  cross(g,k,x,y,w,h,PC.white)}
+function lateDot(g,k,x,y){g.beginPath();g.arc(x,y,7,0,Math.PI*2);g.fillStyle=PC.bad;g.fill();g.lineWidth=2.2;g.strokeStyle=PC.white;g.stroke()}
+function paintFloor(g,[vx,vy,vw,vh]){
+  const base=g.createLinearGradient(0,vy,0,vy+vh);base.addColorStop(0,'#D3B796');base.addColorStop(.45,'#D6BC9D');base.addColorStop(1,'#B5936F');g.fillStyle=base;g.fillRect(vx,vy,vw,vh);
+  for(const[x,y,r,a]of[[470,330,520,.34],[75,85,210,.55],[742,92,150,.4],[905,610,230,.42],[55,815,180,.26],[300,930,230,.14],[726,112,14,.85],[882,600,13,.8],[52,812,12,.7],[96,62,10,.7]]){
+    const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(255,248,236,${a})`);q.addColorStop(1,'rgba(255,248,236,0)');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)}}
+/* g is already transformed to plan units; k = device pixels per unit. sc = {tables, panels, logo, labels} */
+function drawPlan(g,pl,k,sc){
+  const[vx,vy]=pl.view,sx=v=>Math.round((v-vx)*k)/k+vx,sy=v=>Math.round((v-vy)*k)/k+vy;
+  const text=(s,x,y,size,weight,color)=>{g.font=planFont(weight,size);g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)};
+  paintFloor(g,pl.view);
+  /* one path, filled once, so panels that touch never double up */
+  g.beginPath();for(const[x,y,w,h]of sc.panels){const r=10;g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}g.fillStyle='rgba(255,250,242,.26)';g.fill();
+  const white=(b,r)=>{lift(g,k,18,6,.24);g.fillStyle=PC.white;rrect(g,...b,r);g.fill();flat(g)};
+  white(pl.stage,12);{const[x,y,w,h]=pl.stage;text('STAGE',x+w/2,y+h/2+2,46,600,PC.text)}
+  for(const q of pl.bars){const[x,y,w,h]=q.box,ty=y+(sc.labels&&q.lift?h*.3:h/2);white(q.box,q.r);
+    g.save();g.translate(x+w/2,ty+1);if(q.turn)g.rotate(-Math.PI/2);text('BAR',0,0,q.size,600,PC.text);g.restore()}
+  g.fillStyle='#120C09';for(const b of pl.walls){rrect(g,...b,2.5);g.fill()}
+  {const{y,x0,x1}=pl.line,b=pl.walls[pl.walls.length-1];g.fillRect(x0,sy(y-1),b[0]-x0,Math.max(2,1/k));g.fillRect(b[0]+b[2],sy(y-1),x1-b[0]-b[2],Math.max(2,1/k))}
+  for(const[s,x,y,size,light]of pl.texts){if(light){lift(g,k,4,1,.55);text(s,x,y,size,500,PC.white);flat(g)}else text(s,x,y,size,600,PC.text)}
+  {const[x,y,w,h]=pl.logo;g.save();lift(g,k,14,5,.3);g.fillStyle='#000000';rrect(g,x,y,w,h,6);g.fill();flat(g);g.clip();
+    if(sc.logo)g.drawImage(sc.logo,x,y,w,h);else{text('OJ',x+w/2,y+h*.38,44,700,PC.white);text('CLUB',x+w/2,y+h*.68,22,600,PC.white)}g.restore()}
+  const box=t=>{const[cx,cy,w,h]=pl.pos[t.n],x=sx(cx-w/2),y=sy(cy-h/2);return[x,y,sx(cx+w/2)-x,sy(cy+h/2)-y]};
+  for(const t of sc.tables){g.globalAlpha=t.dim?.34:1;paintTile(g,k,...box(t),t)}
+  g.globalAlpha=1;
+  /* markers go on last so a neighbour never covers them */
+  for(const t of sc.tables){if(t.late){const[x,y,w]=box(t);g.globalAlpha=t.dim?.34:1;lateDot(g,k,x+w-3,y+3);g.globalAlpha=1}
+    if(t.sel){const[x,y,w,h]=box(t),lw=Math.max(4,1.8/k);g.strokeStyle=PC.white;g.lineWidth=2;rrect(g,x+1,y+1,w-2,h-2,4);g.stroke();
+      g.strokeStyle=PC.ink;g.lineWidth=lw;rrect(g,x-lw/2,y-lw/2,w+lw,h+lw,5+lw/2);g.stroke()}}}
+/* the rectangles that hold each area's tables: one per cluster, so an area split around the bar gets two */
+function areaRects(c,pl){const out=[];for(const a of c.A){const q=areaCells(a).filter(x=>x.cell).map(x=>pl.pos[x.cell.n]).sort((m,n)=>m[0]-n[0]);if(!q.length)continue;
+    const parts=[[q[0]]];for(let i=1;i<q.length;i++){if(q[i][0]-q[i-1][0]>80)parts.push([]);parts[parts.length-1].push(q[i])}
+    const rect=(v,px,py)=>{const x0=Math.min(...v.map(p=>p[0]-p[2]/2))-px,x1=Math.max(...v.map(p=>p[0]+p[2]/2))+px,y0=Math.min(...v.map(p=>p[1]-p[3]/2))-py,y1=Math.max(...v.map(p=>p[1]+p[3]/2))+py;return[x0,y0,x1-x0,y1-y0]};
+    out.push({a,all:rect(q,4,3),parts:parts.map(v=>rect(v,4,3.5))})}
+  return out}
+/* what to draw on each table. The poster goes to customers: taken is just "sold", with no payment, seller or customer detail */
+function planScene(c,pl,poster){const e=c.e;
+  const tables=c.T.map(t=>{const z=zone(e,t.z),st=stateOf(e,t.n,c.B),x=e.bk[t.n],o=x&&x.buyer?c.B[x.buyer]:null,d={n:t.n,zid:z.id,zc:z.color};
+    d.kind=st==='sponsor'||st==='guest'?'spon':st==='paid'||st==='deposit'||st==='reserved'||st==='blocked'?st:'free';
+    if(poster){if(d.kind!=='free'&&d.kind!=='blocked')d.kind='sold';return d}
+    d.sel=S.sel.includes(t.n);d.dim=!d.sel&&!!S.mapOwner&&!(o&&o.b.owner===S.mapOwner);d.late=!!o&&c.L.has(o.b.id);
+    if(S.mode==='owner'&&o&&d.kind!=='free'&&d.kind!=='spon'&&d.kind!=='blocked'){const p=P(o.b.owner);d.own=p?p.color:'#999999'}
+    return d});
+  return{tables,panels:areaRects(c,pl).flatMap(r=>r.parts)}}
+let ojImg=null,planSize=null;
+/* a canvas at the exact size it is shown (device pixels, at most 3x), redrawn on every render, resize and late font or picture */
+function paintHome(){const cv=$('plancv');if(!cv||!cv.clientWidth)return;const c=ctx(),pl=planOf(c.e,c.T);if(!pl)return;
+  const dpr=Math.min(3,window.devicePixelRatio||1),[vx,vy,vw,vh]=pl.view,W=Math.round(cv.clientWidth*dpr),k=W/vw;
+  cv.width=W;cv.height=Math.round(vh*k);const g=cv.getContext('2d');g.setTransform(k,0,0,k,-vx*k,-vy*k);
+  drawPlan(g,pl,k,{...planScene(c,pl),logo:ojImg,labels:lblOn()});
+  for(const s of document.querySelectorAll('canvas[data-sw]')){const n=Math.round(14*dpr),m=n/22,h=s.getContext('2d'),kind=s.dataset.sw;s.width=s.height=n;h.setTransform(m,0,0,m,0,0);
+    if(kind==='late')lateDot(h,m,11,11);else paintTile(h,m,1,1,20,20,{kind,own:s.dataset.col,zc:'#999999'})}}
+function watchPlan(){if(planSize)planSize.disconnect();const cv=$('plancv');if(!cv)return;paintHome();
+  if(window.ResizeObserver){planSize=planSize||new ResizeObserver(()=>{const v=$('plancv');if(v&&v.width!==Math.round(v.clientWidth*Math.min(3,window.devicePixelRatio||1)))paintHome()});planSize.observe(cv)}}
+/* the drawn plan with a button around every area, placed in % of the drawing */
+function planHtml(c,p,o={}){
+  const[vx,vy,vw,vh]=p.view,pc=(v,of)=>+(v/of*100).toFixed(3)+'%';
+  let h=`<div class="ovw pmap"><canvas id="plancv" width="${vw}" height="${vh}" role="img" aria-label="ผังโต๊ะ"></canvas>`;
+  for(const r of areaRects(c,p)){const a=r.a,[x,y,w,th]=r.all,free=areaCells(a).filter(q=>q.cell&&!c.e.bk[q.cell.n]).length;
+    const side=r.parts.length>1?' pb':w>80?'':x+w/2<vx+vw/2?' pl':' pr';
+    h+=`<button type="button" class="ar${side}" data-a="area:${a.id}" style="left:${pc(x-vx,vw)};top:${pc(y-vy,vh)};width:${pc(w,vw)};height:${pc(th,vh)}" aria-label="${esc(a.name)} ${free?'ว่าง '+free:'เต็ม'}"><span class="o"></span>${o.labels?`<span class="pn">${esc(a.name)}<small>${free?'ว่าง '+free:'เต็ม'}</small></span>`:''}</button>`}
+  return h+'</div>'}
+function planLegend(){const c=ctx(),sw=(kind,t,col)=>`<span><canvas data-sw="${kind}"${col?` data-col="${esc(col)}"`:''} aria-hidden="true"></canvas>${t}</span>`,late=c.T.some(t=>{const x=c.e.bk[t.n];return x&&x.buyer&&c.L.has(x.buyer)});
+  return`<div class="plg"><span>เลข = ว่าง</span>${S.mode==='owner'?sellers().map(p=>sw('paid',esc(p.name),p.color)).join(''):sw('paid','จ่ายครบ')+sw('deposit','มัดจำ')+sw('reserved','ยังไม่จ่าย')}${sw('spon','สปอนฯ/แขก')}${sw('blocked','ตัดออก')}${late?sw('late','เลยกำหนด'):''}</div>`}
 const mapW=()=>Math.min(window.innerWidth,innerWidth>=600?660:520)-(innerWidth>=600?80:64);
 /* per-device view preference (localStorage, not in the data blob, not synced, not logged): show area name + free count on the home map */
 const lblOn=()=>{try{const v=localStorage.getItem('solloud-maplabels');if(v!==null)return v==='1'}catch{}return !!S.lbl};
@@ -685,7 +794,9 @@ function renderHome(){
     <div class="chips" id="mapModes">${modeChips(c)}</div>
     <div class="two"><button type="button" class="btn" data-a="post">รูปผังสำหรับโพสต์</button><button type="button" class="btn" data-a="free">คัดลอกโต๊ะว่าง</button></div></div></div>`;
   const box=$('ovbox'),W=(box.clientWidth-4)||mapW(),wide=innerWidth>=600,land=wide&&innerWidth>innerHeight;
-  box.innerHTML=ovHtml(c,W,{areas:true,labels:lblOn(),maxCell:wide?30:18,maxH:land?Math.max(220,innerHeight-250):wide?Math.round(innerHeight*.56):undefined})}
+  const pl=planOf(e,c.T);
+  box.innerHTML=pl?planHtml(c,pl,{labels:lblOn()})+planLegend():ovHtml(c,W,{areas:true,labels:lblOn(),maxCell:wide?30:18,maxH:land?Math.max(220,innerHeight-250):wide?Math.round(innerHeight*.56):undefined});
+  watchPlan()}
 function areaHtml(c){
   const e=c.e,a=c.A.find(x=>x.id===S.area)||c.A[0];if(!a){S.area=null;return''}
   const cells=areaCells(a),ts=cells.filter(x=>x.cell),free=ts.filter(x=>!e.bk[x.cell.n]).length,zs=[...new Set(ts.map(x=>x.cell.z))],cols=a.c1-a.c0;
@@ -1080,29 +1191,41 @@ function copyFree(){const c=ctx(),e=c.e;const t=e.zones.map(z=>{const f=c.T.filt
 function gsheet(){const rows=sheetRows(cur());
   showCopy('วางใน Google Sheet',rows.map(r=>r.join('\t')).join('\n'))}
 const imgCache={};
-function loadImg(src){return imgCache[src]||(imgCache[src]=new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src;setTimeout(()=>res(null),4000)}))}
+/* canvas text needs the web font loaded first (Thai and Latin files are separate); gives up quietly when offline */
+const planFonts=()=>document.fonts&&document.fonts.load?Promise.race([Promise.all([500,600].map(w=>document.fonts.load(planFont(w,20),'STAGE 0123 ผังโต๊ะ'))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}):Promise.resolve();
+function loadImg(src){return imgCache[src]||(imgCache[src]=new Promise(res=>{const fail=()=>{delete imgCache[src];res(null)},i=new Image();i.onload=()=>res(i);i.onerror=fail;i.src=src;setTimeout(()=>{if(!i.complete)fail()},4000)}))}
 function tint(img,w,h,color){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(img,0,0,w,h);g.globalCompositeOperation='source-in';g.fillStyle=color;g.fillRect(0,0,w,h);return c}
 async function showPoster(){
-  const c=ctx(),e=c.e,imgs=await Promise.all(['logo','dog1','dog2','dog3'].map(n=>loadImg('assets/'+n+'.png')));
+  const c=ctx(),e=c.e,pl=planOf(e,c.T),[oj,...imgs]=await Promise.all([pl?loadImg('assets/ojclub.png'):null,...['logo','dog1','dog2','dog3'].map(n=>loadImg('assets/'+n+'.png'))]);
+  if(pl)await planFonts();
   const draw=useImg=>{const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
     const F=(w,s)=>`${w} ${s}px Anuphan, "IBM Plex Sans Thai", sans-serif`;
     const box=(x,y,w,h,r,fill)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);g.fillStyle=fill;g.fill()};
     g.fillStyle='#EFE6D8';g.fillRect(0,0,W,H);g.fillStyle='#2E211A';g.fillRect(0,0,W,200);
     g.textBaseline='alphabetic';g.textAlign='left';g.fillStyle='#F3E6CF';g.font=F(700,52);g.fillText(e.name,60,92);
     g.font=F(500,28);g.fillStyle='#D9C4A3';g.fillText(thDate(e.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+e.venue,60,148);
-    const gm=geom(e,W-120,{maxCell:44,sg:16,rg:14,stH:34,maxH:780}),ox=60,oy=226;
-    g.textAlign='center';g.textBaseline='middle';
-    box(ox+gm.stage.x,oy,gm.stage.w,gm.stage.h,10,'#2E211A');g.fillStyle='#F3E6CF';g.font=F(600,22);g.fillText('เวที',ox+gm.stage.x+gm.stage.w/2,oy+gm.stage.h/2);
-    for(const f of gm.fx){box(ox+f.x,oy+f.y,f.w,f.h,10,'#FFFFFF');g.fillStyle='#6E5B4A';g.font=F(600,Math.max(14,Math.min(22,gm.cell*.5)));g.fillText(f.label,ox+f.x+f.w/2,oy+f.y+f.h/2)}
-    for(const t of gm.tabs){const x=ox+t.x,y=oy+t.y,sold=stateOf(e,t.n,c.B)!=='free',zc=zone(e,t.z).color;
-      box(x,y,gm.cell,gm.cell,Math.max(3,gm.cell/6),sold?'#FFFFFF':zc);g.fillStyle=sold?'#BBAE98':'#FFFFFF';g.font=F(700,Math.max(9,gm.cell*.38));g.fillText(t.n,x+gm.cell/2,y+gm.cell/2+1);
-      if(sold){g.strokeStyle='#3A2A1E';g.lineWidth=Math.max(2,gm.cell/12);g.lineCap='round';const m=gm.cell*.18;g.beginPath();g.moveTo(x+m,y+m);g.lineTo(x+gm.cell-m,y+gm.cell-m);g.moveTo(x+gm.cell-m,y+m);g.lineTo(x+m,y+gm.cell-m);g.stroke()}}
-    let ly=oy+gm.H+60;g.textAlign='left';const zw=(W-120)/Math.min(4,e.zones.length||1);
-    e.zones.forEach((z,i)=>{const x=60+(i%4)*zw,y=ly+Math.floor(i/4)*90;box(x,y-18,34,34,8,z.color);g.fillStyle='#2E211A';g.font=F(600,24);g.fillText(z.name,x+46,y-4);g.font=F(500,22);g.fillStyle='#6E5B4A';const f=c.T.filter(t=>t.z===z.id&&!e.bk[t.n]).length;g.fillText(`${baht(z.price)} · ${f?'ว่าง '+f:'เต็ม'}`,x+46,y+24)});
-    ly+=Math.ceil(e.zones.length/4)*90+10;
-    if(useImg&&imgs[0]){const lh=120,lw=lh*600/555,fy=Math.min(H-lh-24,Math.max(ly,H-lh-24));g.drawImage(tint(imgs[0],Math.round(lw),lh,'#2E211A'),W/2-lw/2-170,fy,lw,lh);
-      [[1,0],[2,1],[3,2]].forEach(([n,i])=>{const im=imgs[n];if(!im)return;const dh=80,dw=dh*im.width/im.height;g.drawImage(tint(im,Math.round(dw),dh,'#2E211A'),W/2+10+i*(dw+14)-20,fy+lh-dh,dw,dh)})}
-    else{g.textAlign='center';g.fillStyle='#2E211A';g.font=F(700,40);g.fillText('S · O · L  LOVD',W/2,H-60)}
+    /* zone legend: colour, name, price and free count. Up to four zones side by side; five or more go five across on three lines */
+    const tight=e.zones.length>4,zc=Math.min(tight?5:4,e.zones.length||1),zrows=Math.ceil(e.zones.length/zc),zh=tight?106:90;
+    const zoneKey=ly=>{const zw=(W-120)/zc;g.textAlign='left';g.textBaseline='middle';
+      e.zones.forEach((z,i)=>{const x=60+(i%zc)*zw,y=ly+Math.floor(i/zc)*zh,tx=x+(tight?44:46);if(pl)paintTile(g,1,x,y-18,34,34,{kind:'free',zid:z.id,zc:z.color});else box(x,y-18,34,34,8,z.color);g.textAlign='left';g.textBaseline='middle';g.fillStyle='#2E211A';g.font=F(600,24);g.fillText(z.name,tx,y-4);g.font=F(500,22);g.fillStyle='#6E5B4A';
+        const f=c.T.filter(t=>t.z===z.id&&!e.bk[t.n]).length,free=f?'ว่าง '+f:'เต็ม';if(tight){g.fillText(baht(z.price),tx,y+27);g.fillText(free,tx,y+56)}else g.fillText(`${baht(z.price)} · ${free}`,tx,y+24)})};
+    const footer=(lh,gap,dh)=>{if(!(useImg&&imgs[0])){g.textAlign='center';g.fillStyle='#2E211A';g.font=F(700,40);g.fillText('S · O · L  LOVD',W/2,H-60);return}
+      const lw=lh*600/555,fy=H-lh-gap;g.drawImage(tint(imgs[0],Math.round(lw),lh,'#2E211A'),W/2-lw/2-170,fy,lw,lh);
+      [[1,0],[2,1],[3,2]].forEach(([n,i])=>{const im=imgs[n];if(!im)return;const dw=dh*im.width/im.height;g.drawImage(tint(im,Math.round(dw),dh,'#2E211A'),W/2+10+i*(dw+14)-20,fy+lh-dh,dw,dh)})};
+    if(pl){
+      /* the venue plan, drawn by the same code as the home map, as large as the legend and logo below it allow */
+      const oy=216,legendH=(zrows-1)*zh+(tight?68:36),[vx,vy,vw,vh]=pl.view,k=Math.min((W-60)/vw,(H-118-oy-36-legendH-8)/vh),pw=Math.round(vw*k),ph=Math.round(vh*k),px=Math.round((W-pw)/2);
+      g.save();rrect(g,px,oy,pw,ph,20);g.clip();g.translate(px,oy);g.scale(k,k);g.translate(-vx,-vy);drawPlan(g,pl,k,{...planScene(c,pl,true),logo:useImg?oj:null});g.restore();
+      zoneKey(oy+ph+36);footer(100,18,70)}
+    else{
+      const gm=geom(e,W-120,{maxCell:44,sg:16,rg:14,stH:34,maxH:780}),ox=60,oy=226;
+      g.textAlign='center';g.textBaseline='middle';
+      box(ox+gm.stage.x,oy,gm.stage.w,gm.stage.h,10,'#2E211A');g.fillStyle='#F3E6CF';g.font=F(600,22);g.fillText('เวที',ox+gm.stage.x+gm.stage.w/2,oy+gm.stage.h/2);
+      for(const f of gm.fx){box(ox+f.x,oy+f.y,f.w,f.h,10,'#FFFFFF');g.fillStyle='#6E5B4A';g.font=F(600,Math.max(14,Math.min(22,gm.cell*.5)));g.fillText(f.label,ox+f.x+f.w/2,oy+f.y+f.h/2)}
+      for(const t of gm.tabs){const x=ox+t.x,y=oy+t.y,sold=stateOf(e,t.n,c.B)!=='free',zc=zone(e,t.z).color;
+        box(x,y,gm.cell,gm.cell,Math.max(3,gm.cell/6),sold?'#FFFFFF':zc);g.fillStyle=sold?'#BBAE98':'#FFFFFF';g.font=F(700,Math.max(9,gm.cell*.38));g.fillText(t.n,x+gm.cell/2,y+gm.cell/2+1);
+        if(sold){g.strokeStyle='#3A2A1E';g.lineWidth=Math.max(2,gm.cell/12);g.lineCap='round';const m=gm.cell*.18;g.beginPath();g.moveTo(x+m,y+m);g.lineTo(x+gm.cell-m,y+gm.cell-m);g.moveTo(x+gm.cell-m,y+m);g.lineTo(x+m,y+gm.cell-m);g.stroke()}}
+      zoneKey(oy+gm.H+60);footer(120,24,80)}
     return cv.toDataURL('image/png')};
   let url;try{url=draw(true)}catch{try{url=draw(false)}catch{url=''}}
   openSheet('poster',{url})}
@@ -1445,6 +1568,8 @@ window.addEventListener('error',ev=>{const m=(ev.error&&ev.error.message)||ev.me
 /* ---- start ---- */
 try{history.replaceState({root:1},'')}catch{}
 renderAll();
+planFonts().then(paintHome);if(document.fonts){document.fonts.ready.then(paintHome);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',paintHome)}
+loadImg('assets/ojclub.png').then(i=>{ojImg=i;paintHome()});
 const done=()=>{const b=$('boot');if(!b||b.dataset.dead)return;b.classList.add('out');setTimeout(()=>b.remove(),400)};
 const ready=Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,2500))]);
 if(Sync.waiting){Sync.onReady=err=>{if(err){const b=$('boot');if(b)b.querySelector('.bw').insertAdjacentHTML('beforeend',`<p class="bm">${esc(err)}</p>`);return}ready.then(()=>{renderAll();done()})}}

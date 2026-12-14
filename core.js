@@ -24,21 +24,45 @@ const BEN_Q=['โลโก้บนโปสเตอร์','ป้ายหน
 const EXP_CATS=['ค่าศิลปิน','ค่าสถานที่','เครื่องเสียง/ไฟ','ค่าโปรโมท','พิมพ์ป้าย/บัตร','ทีมงานหน้างาน','เครื่องดื่ม/ของกิน','อื่นๆ'];
 
 /* ================= sample data ================= */
+const SEED_VER=2;   /* bump when the sample data changes shape: stored demo data with another value is thrown away */
 let SEQ=0;const sid=p=>p+(++SEQ).toString(36);
 const fxo=(label,w,h)=>({type:'fixture',label,w,h});
+/* META66 Surin, the venue's own floor plan (drawn in code by demo/index.html). Each grid lists its table numbers row by row as printed,
+   with the centre of every column (x) and row (y) and the tile size, all in plan units (the venue's 975x970 sheet). */
+const run=(a,n,step=1)=>Array.from({length:n},(_,i)=>a+i*step);
+const byCol=(starts,rows)=>run(0,rows).map(r=>starts.map(s=>s+r));
+const M66=(()=>{const X=run(201,10,51.5),LX=run(105,4,48),RX=run(662,4,49.7),BY=run(538,3,30.5),TY=run(632,5,30),WY=run(370,5,33.5);
+  const G=(g,x,y,w,h)=>({g,x,y,w,h});
+  return{front:G([[11,12,13,1,2,3,4,5,14,15],[16,17,18,6,7,8,9,10,19,20],run(21,10),run(31,10),run(41,10)],X,run(182,5,41.5),42,36),
+    mid:G(byCol(run(61,10,4),4),X,run(385,4,33.6),42,30),
+    wingL:G(byCol([56],5),[149],WY,40,30),wingR:G(byCol([101],5),[718],WY,40,30),
+    backL:G(byCol(run(114,4,3),3),LX,BY,43,27),backC:G(byCol(run(126,6,3),3),run(323,6,54),run(538,3,36),46,31),backR:G(byCol(run(144,4,3),3),RX,BY,43,27),
+    tailL:G(byCol(run(156,4,7),5),LX,TY,43,26.5),side:G(byCol([184,188],4),[305,610],run(651,4,43.7),42,32),tailR:G(byCol(run(192,4,7),5),RX,TY,43,26.5)}})();
+/* pos: table number -> [centre x, centre y, width, height]; view: the part of the sheet that is drawn [x, y, width, height].
+   The rest is the fixed furniture: boxes are [x, y, width, height]. */
+const PLANS={meta66:{view:[52,38,888,924],pos:Object.fromEntries(Object.values(M66).flatMap(b=>b.g.flatMap((row,r)=>row.map((n,c)=>[n,[b.x[c],b.y[r],b.w,b.h]])))),
+  stage:[293,54,329,90],
+  bars:[{box:[65,248,98,97],r:18,size:32},{box:[814,130,66,129],r:14,size:32,turn:true},{box:[379,649,159,159],r:28,size:37,lift:true}],
+  walls:[[897,167,30,176],[756,303,142,40],[358,857,206,34]],
+  line:{y:875,x0:66,x1:926},
+  texts:[['ห้องน้ำ TOILET',172,99,22],['ทางออก 2',822,285,22],['ทางเข้าออกหลัก',461,834,23],['โซนอาหาร',182,934,22,true],['จุดขายบัตร',465,934,22,true],['โซนอาหาร',752,934,22,true]],
+  logo:[746,365,103,144]}};
+/* a block numbered as on the picture; hand=true marks numbers that do not simply run, so the editor keeps them */
+function planBlk(name,{g},dir,zfn,hand){return{type:'block',id:sid('k'),name,rows:g.length,cols:g[0].length,start:Math.min(...g[0]),dir,cells:g.flat().map(n=>({n,z:zfn(n),...(hand&&{manual:true})}))}}
 function blk(name,cols,rows,start,dir,zfn,holes){
   const cells=new Array(rows*cols).fill(null),seq=[];
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)seq.push([r,c]);
   if(dir==='col')seq.sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
   let n=start;for(const[r,c]of seq){if(holes&&holes.some(h=>h[0]===r&&h[1]===c))continue;cells[r*cols+c]={n,z:zfn(n)};n++}
   return{type:'block',id:sid('k'),name,rows,cols,start,dir,cells}}
-const zonesDef=()=>[{id:'vip',name:'VIP',color:'#A8875A',price:6500,eb:6000},{id:'a',name:'Zone A',color:'#E07B39',price:4500,eb:4000},{id:'b',name:'Zone B',color:'#6B6F76',price:3000,eb:2700},{id:'c',name:'Zone C',color:'#CDBFA9',price:1500,eb:1300}];
+const zonesDef=()=>[{id:'vip',name:'VIP',color:'#A8875A',price:6500,eb:6000},{id:'a',name:'Zone A',color:'#E07B39',price:4500,eb:4000},{id:'b',name:'Zone B',color:'#6E665A',price:3000,eb:2700},{id:'br',name:'B REAR',color:'#1F6F63',price:2500,eb:2300},{id:'c',name:'Zone C',color:'#CDBFA9',price:1500,eb:1300}];
 function mainLayout(){const VIP=n=>n<=10||n===13||n===14||n===18||n===19||(n>=23&&n<=29);
-  return{rows:[
-   {slots:{left:fxo('บาร์',3,5),center:blk('หน้าเวที',10,5,1,'row',n=>VIP(n)?'vip':'a'),right:fxo('บาร์',3,5)}},
-   {slots:{left:blk('ปีกซ้าย',2,5,51,'col',()=>'b'),center:blk('กลาง',10,4,61,'row',()=>'b'),right:blk('ปีกขวา',3,5,101,'col',()=>'b',[[4,1],[4,2]])}},
-   {slots:{left:blk('หลังซ้าย',4,3,114,'col',()=>'b'),center:blk('หลังกลาง',6,3,126,'col',()=>'b'),right:blk('หลังขวา',4,3,144,'col',()=>'b')}},
-   {slots:{left:blk('ท้ายซ้าย',4,7,156,'row',()=>'c'),center:blk('ข้างบาร์',2,4,184,'col',()=>'c'),right:blk('ท้ายขวา',4,7,192,'row',()=>'c')}},
+  const p=(name,k,dir,z,hand)=>planBlk(name,M66[k],dir,typeof z==='function'?z:()=>z,hand);
+  return{plan:'meta66',rows:[
+   {slots:{left:fxo('บาร์',3,5),center:p('หน้าเวที','front','row',n=>VIP(n)?'vip':'a',true),right:fxo('บาร์',3,5)}},
+   {slots:{left:p('ปีกซ้าย','wingL','col','b'),center:p('กลาง','mid','col','b'),right:p('ปีกขวา','wingR','col','b')}},
+   {slots:{left:p('หลังซ้าย','backL','col','br'),center:p('หลังกลาง','backC','col','br'),right:p('หลังขวา','backR','col','br')}},
+   {slots:{left:p('ท้ายซ้าย','tailL','col','c',true),center:p('ข้างบาร์','side','col','c'),right:p('ท้ายขวา','tailR','col','c',true)}},
    {slots:{left:fxo('โซนอาหาร',4,2),center:fxo('ทางเข้า / จุดขายบัตร',6,2),right:fxo('โซนอาหาร',4,2)}}]}}
 function pastLayout(){return{rows:[
    {slots:{left:null,center:blk('หน้าเวที',6,4,1,'row',n=>n<=6?'vip':'a'),right:null}},
@@ -65,7 +89,7 @@ function seed(){
         else if(p<.82)e.pays.push({id:'y'+(++yi),buyer:id,amt:Math.round(total/2/500)*500,date:d,to,slip,by:owner,void:false});
         i+=k+(rnd()<.45?1:0)}}}
   /* past closed event */
-  const e1=emptyEv({id:'e1',name:'Solloud Live in Buriram',date:addDays(-90),venue:'ลานเมืองบุรีรัมย์',ebUntil:addDays(-110),status:'closed',zones:zonesDef().map(z=>({...z,price:Math.round(z.price*.8/100)*100,eb:Math.round(z.eb*.8/100)*100})),layout:pastLayout(),shares:{p1:100000,p2:100000}});
+  const e1=emptyEv({id:'e1',name:'Solloud Live in Buriram',date:addDays(-90),venue:'ลานเมืองบุรีรัมย์',ebUntil:addDays(-110),status:'closed',zones:zonesDef().filter(z=>z.id!=='br').map(z=>({...z,price:Math.round(z.price*.8/100)*100,eb:Math.round(z.eb*.8/100)*100})),layout:pastLayout(),shares:{p1:100000,p2:100000}});
   fill(e1,{vip:.95,a:.8,b:.6},true,95,130);for(const p of e1.pays)p.to='fund';   /* a closed event has no money left in personal accounts */
   e1.exp=[{id:'x1',title:'ค่าศิลปิน',cat:'ค่าศิลปิน',amt:45000,date:addDays(-100),status:'paid',due:'',who:'fund'},{id:'x2',title:'ค่าสถานที่',cat:'ค่าสถานที่',amt:15000,date:addDays(-98),status:'paid',due:'',who:'fund'},{id:'x3',title:'เครื่องเสียงและไฟ',cat:'เครื่องเสียง/ไฟ',amt:12000,date:addDays(-95),status:'paid',due:'',who:'p2'},{id:'x4',title:'ซื้อ เหล้า ×24',cat:'เครื่องดื่ม/ของกิน',amt:14400,date:addDays(-94),status:'paid',due:'',who:'fund',stockMove:'v1'}];
   e1.cap=[{id:'c1',who:'p1',amt:100000,date:addDays(-120)},{id:'c2',who:'p2',amt:60000,date:addDays(-119)}];
@@ -78,8 +102,8 @@ function seed(){
     {id:'s2',name:'ร้านอาหารพาร์ทเนอร์',contact:'คุณโอม',phone:'089-555-0202',owner:'p3',cashAgreed:20000,note:'',benefits:[{id:'f5',text:'บูธหน้างาน',done:true,by:'p3',t:Date.now()-864e5*2},{id:'f6',text:'โลโก้บนโปสเตอร์',done:false},{id:'f7',text:'โพสต์เพจ',done:false}]}];
   for(const n of[5,6])bk[n]={flag:'sponsor',sponsor:'s1'};for(const n of[7,8])bk[n]={flag:'sponsor',sponsor:'s2'};
   for(const n of[20,21])bk[n]={flag:'guest',label:'แขกศิลปิน'};
-  for(const n of[155,156])bk[n]={flag:'blocked',label:'ติดเสา'};for(const n of[218,219])bk[n]={flag:'blocked',label:'ติดทางออก'};
-  fill(e2,{vip:.9,a:.72,b:.45,c:.3},false,1,36);
+  for(const n of[155,156])bk[n]={flag:'blocked',label:'ติดเสา'};for(const n of[216,217])bk[n]={flag:'blocked',label:'ติดทางออก'};
+  fill(e2,{vip:.9,a:.72,b:.45,br:.45,c:.3},false,1,36);
   {const paid=new Set(e2.pays.map(p=>p.buyer));let k=0;for(const x of Object.values(bk)){if(!x.buyer||paid.has(x.buyer)||x.buyer in e2.holds)continue;e2.holds[x.buyer]=Date.now()+[20,40,-30,30,44,12,-3,36][k++%8]*36e5}}
   /* benefits: drop one so total is 7 */
   e2.inc=[{id:'i1',title:'สปอนเซอร์ สปอนเซอร์เครื่องดื่ม',amt:30000,date:addDays(-20),who:'fund',kind:'sponsor',sponsor:'s1',by:'p1'}];
@@ -104,7 +128,7 @@ function seed(){
   const items=[{id:'i1',name:'เบียร์',cat:'beer',unit:'ขวด'},{id:'i2',name:'เหล้า',cat:'liquor',unit:'ขวด'},{id:'i3',name:'โซดา',cat:'mixer',unit:'ขวด'},{id:'i4',name:'ถั่วอบ',cat:'snack',unit:'ถุง'}];
   e2.notes={i1:'สปอนเซอร์ให้มาครึ่งหนึ่ง'};
   const lt=e2.pays[e2.pays.length-1];
-  const d={v:3,seedDay:today(),me:'p1',activeEvent:'e2',seq:1,people,buyers,items,templates:[],holding:[{item:'i2',qty:6,fromEvent:'e1',unitCost:600,fromName:'Solloud Live in Buriram'}],events:[e1,e2],
+  const d={v:3,seedVer:SEED_VER,seedDay:today(),me:'p1',activeEvent:'e2',seq:1,people,buyers,items,templates:[],holding:[{item:'i2',qty:6,fromEvent:'e1',unitCost:600,fromName:'Solloud Live in Buriram'}],events:[e1,e2],
     log:[{t:Date.now()-864e5*36,who:'p1',event:'e2',txt:'สร้างงานและผังโต๊ะ '+tablesOf(e2).length+' โต๊ะ'},{t:Date.now()-864e5*5,who:'p3',event:'e2',txt:'นำเข้ารายชื่อลูกค้าจาก Google Sheet เดิม'},{t:Date.now()-864e5*90,who:'p1',event:'e1',txt:'ปิดงาน Solloud Live in Buriram'}]};
   if(lt)d.log.push({t:Date.now()-36e5,who:lt.by,event:'e2',txt:'รับเงิน '+baht(lt.amt)+' จาก '+(buyers.find(b=>b.id===lt.buyer)||{}).name});
   d.templates=[{id:'t1',name:'META66 สุรินทร์',layout:JSON.parse(JSON.stringify(mainLayout())),zones:zonesDef()}];
@@ -276,6 +300,9 @@ const sponCash=(e,sid)=>sum(nv(e.inc).filter(i=>i.sponsor===sid),i=>i.amt);
 function sponStat(e,s){const cash=sponCash(e,s.id),goods=e.moves.filter(m=>m.sponsor===s.id).length,tbl=Object.entries(e.bk).filter(([n,x])=>x.sponsor===s.id).length,done=s.benefits.filter(b=>b.done).length;
   const st=cash>=s.cashAgreed&&s.cashAgreed>0&&done===s.benefits.length&&s.benefits.length?'full':(cash>0||goods||tbl)?'agreed':'talk';return{cash,goods,tbl,done,st}}
 const SPN={full:'รับครบแล้ว',agreed:'ตกลงแล้ว',talk:'คุยอยู่'};
+/* the venue plan can stand for the block map only while the tables on show are exactly the ones on it */
+function planOf(e,T){const p=PLANS[e.layout.plan];if(!p)return null;T=T||tablesOf(e);const ns=new Set(T.map(t=>t.n));
+  return T.length===ns.size&&ns.size===Object.keys(p.pos).length&&[...ns].every(n=>n in p.pos)?p:null}
 function dupNums(e){const seen=new Set(),dup=new Set();for(const t of tablesOf(e,true)){if(seen.has(t.n))dup.add(t.n);seen.add(t.n)}return[...dup]}
 function counts(e,B){const ts=tablesOf(e),c={total:ts.length,paid:0,deposit:0,reserved:0,sponsor:0,guest:0,blocked:0,free:0};for(const t of ts)c[stateOf(e,t.n,B)]++;
   c.sellable=c.total-c.sponsor-c.guest-c.blocked;c.sold=c.paid+c.deposit+c.reserved;return c}
