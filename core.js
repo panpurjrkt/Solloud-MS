@@ -64,6 +64,50 @@ function mainLayout(){const VIP=n=>n<=10||n===13||n===14||n===18||n===19||(n>=23
    {slots:{left:p('หลังซ้าย','backL','col','br'),center:p('หลังกลาง','backC','col','br'),right:p('หลังขวา','backR','col','br')}},
    {slots:{left:p('ท้ายซ้าย','tailL','col','c',true),center:p('ข้างบาร์','side','col','c'),right:p('ท้ายขวา','tailR','col','c',true)}},
    {slots:{left:fxo('โซนอาหาร',4,2),center:fxo('ทางเข้า / จุดขายบัตร',6,2),right:fxo('โซนอาหาร',4,2)}}]}}
+/* ---- venue plan from a file (.claude/work/import-plan-spec.md): checked in full, then turned into a layout ---- */
+const BLK_MAX=12;
+function planBuild(f,uid){
+  const bad=m=>{throw new Error('ไฟล์ผังใช้ไม่ได้: '+m)},isN=v=>typeof v==='number'&&isFinite(v)&&Math.abs(v)<=5000;
+  const obj=(v,w)=>v&&typeof v==='object'&&!Array.isArray(v)?v:bad(w);
+  const arr=(v,min,max,w)=>Array.isArray(v)&&v.length>=min&&v.length<=max?v:bad(w);
+  const nums=(v,len,w)=>{arr(v,len,len,w);return v.every(isN)?v.slice():bad(w)};
+  const box=(v,w)=>{const b=nums(v,4,w);return b[2]>0&&b[3]>0?b:bad(w)};
+  const CTL=/[\u0000-\u001F\u007F-\u009F\u2028\u2029]/;
+  const str=(v,max,w)=>typeof v==='string'&&!CTL.test(v)&&v.trim()&&v.trim().length<=max?v.trim():bad(w);
+  obj(f,'ไม่ใช่ไฟล์ผัง');if(f.solloudPlan!==1)bad('ไม่ใช่ไฟล์ผังของ Solloud');
+  const name=str(f.name,80,'ไม่มีชื่อสถานที่'),view=box(f.view,'view');
+  if(view[2]<600||view[2]>1400||view[3]<300||view[3]>2400)bad('ขนาด view ไม่อยู่ในช่วง');
+  const zones=arr(f.zones,1,8,'โซนต้องมี 1-8 โซน').map(z=>{obj(z,'โซน');const id=str(z.id,12,'รหัสโซน');
+    if(!/^[A-Za-z0-9_-]+$/.test(id)||id in{})bad('รหัสโซน '+id);if(typeof z.color!=='string'||!/^#[0-9a-fA-F]{6}$/.test(z.color))bad('สีโซน '+id);
+    if(!(isN0(z.price)&&isN0(z.eb)))bad('ราคาโซน '+id);return{id,name:str(z.name,30,'ชื่อโซน'),color:z.color,price:z.price,eb:z.eb}});
+  function isN0(v){return typeof v==='number'&&isFinite(v)&&v>=0&&v<=1e7}
+  const zid=new Set(zones.map(z=>z.id));if(zid.size!==zones.length)bad('รหัสโซนซ้ำ');
+  const pos={},seen=new Set();let blocks=0;
+  const rows=arr(f.rows,1,14,'แถว').map(r=>{obj(r,'แถว');const slots={};
+    for(const sk of SK){const b=r[sk];if(b==null){slots[sk]=null;continue}
+      obj(b,'บล็อก');const bn=str(b.name,30,'ชื่อบล็อก'),xs=arr(b.x,1,BLK_MAX,'คอลัมน์ของ '+bn+' ต้องมี 1-'+BLK_MAX),ys=arr(b.y,1,BLK_MAX,'แถวของ '+bn+' ต้องมี 1-'+BLK_MAX),w=b.w,h=b.h;
+      nums(xs,xs.length,'x ของ '+bn);nums(ys,ys.length,'y ของ '+bn);if(!(isN(w)&&isN(h)&&w>=16&&h>=16&&w<=90&&h<=90))bad('ขนาดโต๊ะของ '+bn);
+      const grid=arr(b.cells,ys.length,ys.length,'จำนวนแถวโต๊ะของ '+bn),cells=[];let first=0;
+      grid.forEach((row,i)=>arr(row,xs.length,xs.length,'จำนวนคอลัมน์ของ '+bn).forEach((n,j)=>{
+        if(n===0||n===null){cells.push(null);return}
+        if(!Number.isInteger(n)||n<1||n>999)bad('เลขโต๊ะใน '+bn);if(seen.has(n))bad('เลขโต๊ะซ้ำ '+n);seen.add(n);
+        const z=(b.zoneOf&&Object.prototype.hasOwnProperty.call(b.zoneOf,n))?b.zoneOf[n]:b.zone;if(!zid.has(z))bad('โต๊ะ '+n+' ไม่มีโซน');
+        pos[n]=[xs[j],ys[i],w,h];first=first?Math.min(first,n):n;cells.push({n,z,manual:true})}));
+      if(!first)bad(bn+' ไม่มีโต๊ะ');blocks++;
+      slots[sk]={type:'block',id:uid('k'),name:bn,rows:ys.length,cols:xs.length,start:first,dir:'row',cells}}
+    return{slots}});
+  if(!blocks)bad('ไม่มีโต๊ะ');if(seen.size>600)bad('โต๊ะเกิน 600');
+  const geo={view,pos,stage:box(f.stage,'stage'),
+    bars:arr(f.bars||[],0,30,'bars').map(q=>{obj(q,'bars');const b=box(q.box,'กล่อง'),o={box:b,label:q.label==null?'BAR':str(q.label,30,'ชื่อกล่อง'),r:Math.max(0,Math.min(isN(q.r)?q.r:14,b[2]/2,b[3]/2)),size:isN(q.size)&&q.size>=8&&q.size<=80?q.size:28};
+      if(q.turn)o.turn=true;if(q.dark)o.dark=true;return o}),
+    walls:arr(f.walls||[],0,60,'walls').map(v=>box(v,'walls')),
+    texts:arr(f.texts||[],0,40,'texts').map(t=>{arr(t,4,5,'texts');if(!(isN(t[1])&&isN(t[2])&&isN(t[3])&&t[3]>=8&&t[3]<=80))bad('texts');return[str(t[0],40,'texts'),t[1],t[2],t[3],!!t[4]]})};
+  const[vx,vy,vw,vh]=view,out=(x,y,w,h)=>x<vx||y<vy||x+w>vx+vw||y+h>vy+vh;if(out(...geo.stage))bad('เวทีอยู่นอกกรอบ view');
+  const at=Object.entries(pos);at.forEach(([n,[x,y,w,h]],i)=>{if(x-w/2<vx||y-h/2<vy||x+w/2>vx+vw||y+h/2>vy+vh)bad('โต๊ะ '+n+' อยู่นอกกรอบ view');
+    for(let j=0;j<i;j++){const[m,B]=at[j];if(Math.abs(x-B[0])<(w+B[2])/2-1&&Math.abs(y-B[1])<(h+B[3])/2-1)bad('โต๊ะ '+m+' กับ '+n+' ซ้อนกัน')}});
+  const blocked={};for(const[k,v]of Object.entries(f.blocked||{})){if(!seen.has(+k))bad('ตัดออกโต๊ะ '+k+' ที่ไม่มีในผัง');if(typeof v==='string'&&CTL.test(v))bad('หมายเหตุตัดออกโต๊ะ '+k);blocked[+k]=typeof v==='string'?v.slice(0,40):''}
+  return{name,zones,blocked,layout:{plan:'file',geo,rows}}}
+
 /* venue templates that come with the app: offered on every sheet, never stored; a saved one with the same name takes its place in the list */
 const builtinTpls=()=>[{id:'meta66',name:'META66 สุรินทร์',layout:mainLayout(),zones:zonesDef()}];
 const allTpls=()=>[...D.templates,...builtinTpls().filter(b=>!D.templates.some(t=>t.name===b.name))];
@@ -183,7 +227,7 @@ const Store={
     if(k==='exp'&&it.stockMove){const m=e.moves.find(x=>x.id===it.stockMove);if(m)m.cost=it.amt||0}
     Store.log(`แก้ไข “${it.title||pname(it.who)}”`+(before!==rec.amt?` ยอด ${before==null?'ไม่รู้ยอด':baht(before)} → ${rec.amt==null?'ไม่รู้ยอด':baht(rec.amt)}`:''))},
   moneyVoid(k,id){const e=cur(),it=e[k].find(x=>x.id===id),v={void:true,voidBy:D.me,voidT:Date.now()};if(!isPartner())throw new Error('เฉพาะหุ้นส่วนยกเลิกรายการเงินได้');if(!it||it.void)throw new Error('รายการนี้ถูกยกเลิกไปแล้ว');if(moneyLock(e,k,it))throw new Error(LOCK_MSG);Object.assign(it,v);for(const m of e.moves)if(m.id===it.stockMove||m.id===it.stockMove2)Object.assign(m,v);Store.log(`ยกเลิกรายการ “${it.title||pname(it.who)}” ${it.amt==null?'':baht(it.amt)}`)},
-  eventEdit(f,txt){needPartner();open_(cur());Object.assign(cur(),f);Store.log(txt)},
+  eventEdit(f,txt){needPartner();open_(cur());const g={...f};delete g.id;delete g.sponsors;Object.assign(cur(),g);Store.log(txt)},
   eventCreate(o){needPartner();
     const src=o.mode==='copy'?D.events.find(x=>x.id===o.from):o.mode==='tpl'?[...D.templates,...builtinTpls()].find(x=>x.id===o.from):null;
     const e=emptyEv({id:Store.uid('e'),name:o.name,date:o.date,venue:o.venue,ebUntil:o.date?shiftDate(o.date,-14):'',status:'draft',zones:src?JSON.parse(JSON.stringify(src.zones)):zonesDef().map(z=>({...z})),layout:src?relayout(src.layout):{rows:[]}});
@@ -199,11 +243,21 @@ const Store={
   close(rule,lines){needPartner();const e=cur(),B=buyersCalc(e),sl=settle(e,B,rule).map(r=>({who:r.p.id,net:r.net}));e.status='closed';e.closed={t:Date.now(),by:D.me,rule,settlement:sl};
     Store.log('ปิดงาน “'+e.name+'”'+(lines.length?' · ยังค้าง: '+lines.join(', '):''))},
   reopen(){needPartner();const e=cur();e.status='selling';e.closed=null;Store.log('เปิดงานอีกครั้ง “'+e.name+'”')},
-  sponsorAdd(f){needPartner();const e=cur(),s={id:Store.uid('s'),benefits:[],...f};s.owner=keeper(s.owner);e.sponsors.push(s);Store.log(`เพิ่มสปอนเซอร์ “${s.name}” ตกลง ${baht(s.cashAgreed)}`);return s},
+  sponsorAdd(f){needPartner();const e=cur(),s={id:Store.uid('s'),benefits:[],...f};s.owner=keeper(s.owner);
+    /* pictures only come in through sponsorPicAdd; a returning sponsor brings its logo along */
+    delete s.pics;const old=oldLogo(s.name);if(old)s.pics=[{...old}];e.sponsors.push(s);Store.log(`เพิ่มสปอนเซอร์ “${s.name}” ตกลง ${baht(s.cashAgreed)}`);return s},
   sponsorCash(sid,amt,date,to){to=acct(to);needPartner();const e=cur(),s=spn(e,sid);e.inc.push({id:Store.uid('i'),title:'สปอนเซอร์ '+s.name,amt,date,who:to,kind:'sponsor',sponsor:sid,by:D.me});Store.log(`รับเงินสปอนเซอร์ ${s.name} ${baht(amt)} เข้า${pname(to)}`)},
   sponsorBen(sid,bid){const e=cur(),s=spn(e,sid),b=s.benefits.find(x=>x.id===bid);b.done=!b.done;b.by=D.me;b.t=Date.now();Store.log(`${b.done?'ส่งมอบ':'ยกเลิกส่งมอบ'}สิทธิ์ “${b.text}” ของ ${s.name}`)},
   sponsorBenAdd(sid,text){const e=cur(),s=spn(e,sid);s.benefits.push({id:Store.uid('f'),text,done:false});Store.log(`เพิ่มสิทธิ์ “${text}” ให้ ${s.name}`)},
-  sponsorEdit(sid,f,txt){needPartner();Object.assign(spn(cur(),sid),f);Store.log(txt)},
+  sponsorEdit(sid,f,txt){needPartner();const g={...f};delete g.pics;delete g.id;Object.assign(spn(cur(),sid),g);Store.log(txt)},
+  /* pictures: the data holds only an id, a kind and a caption. The picture itself is kept outside the data */
+  sponsorPicAdd(sid,o){needPartner();const e=cur(),s=spn(e,sid);if(!s)throw new Error('ไม่พบสปอนเซอร์นี้');
+    if(!PIC_ID.test(o.id||''))throw new Error('รูปไม่ถูกต้อง');const kind=o.kind==='logo'?'logo':'photo';
+    let ps=s.pics||[];if(kind==='logo')ps=ps.filter(x=>x.kind!=='logo');
+    else if(ps.filter(x=>x.kind==='photo').length>=PIC_MAX)throw new Error(`รูปโน้ตเต็มแล้ว (${PIC_MAX} รูป)`);
+    s.pics=[...ps,{id:o.id,kind,cap:String(o.cap||'').slice(0,200),by:D.me,t:Date.now()}];Store.log(`${kind==='logo'?'ใส่โลโก้':'เพิ่มรูปโน้ต'} ${s.name}`)},
+  sponsorPicDel(sid,pid){needPartner();const e=cur(),s=spn(e,sid);if(!s)throw new Error('ไม่พบสปอนเซอร์นี้');
+    const x=(s.pics||[]).find(q=>q.id===pid);if(!x)return;s.pics=s.pics.filter(q=>q.id!==pid);Store.log(`ลบ${x.kind==='logo'?'โลโก้':'รูปโน้ต'} ${s.name}`)},
   sponsorDel(sid){needPartner();const e=cur(),s=spn(e,sid);e.sponsors=e.sponsors.filter(x=>x.id!==sid);Store.log(`ลบสปอนเซอร์ “${s.name}”`)},
   receive(o){if(o.src==='buy'&&o.who!=='fund')alive(o.who);const e=cur();let it=D.items.find(i=>i.id===o.item);
     if(!it){it={id:Store.uid('i'),name:o.name,cat:o.cat||'other',unit:o.unit||'ชิ้น'};D.items.push(it)}
@@ -259,6 +313,11 @@ const Store={
     const was=new Set();for(const r of e.layout.rows)for(const k of SK){const s=r.slots[k];if(s&&s.type==='block'&&s.off)was.add(s.id)}
     for(const r of l.rows)for(const k of SK){const s=r.slots[k];if(s&&s.type==='block'&&s.off)for(const c of s.cells)if(c&&heldTbl(e,c.n))throw new Error(was.has(s.id)?`โต๊ะ ${c.n} อยู่ในบล็อกที่ซ่อน “${s.name}” เปิดบล็อกก่อน`:`โต๊ะ ${c.n} มีคนจองอยู่ ต้องปล่อยก่อน`)}
     e.layout=l;Store.log(txt)},
+  planImport(file){needPartner();const e=cur();open_(e);const p=planBuild(file,x=>Store.uid(x)),have=new Set(Object.keys(p.layout.geo.pos).map(Number));
+    for(const n of Object.keys(e.bk))if(heldTbl(e,n)){if(!have.has(+n))throw new Error(`โต๊ะ ${n} มีคนจองอยู่ แต่ไม่มีในผังใหม่`);if(Object.prototype.hasOwnProperty.call(p.blocked,n))throw new Error(`โต๊ะ ${n} มีคนจองอยู่ แต่ผังใหม่ตัดออก`)}
+    for(const n of Object.keys(e.bk))if(!heldTbl(e,n))delete e.bk[n];   /* the file is the source of truth for blocked tables */
+    for(const[n,label]of Object.entries(p.blocked))e.bk[n]={flag:'blocked',label};
+    e.layout=p.layout;e.zones=p.zones;e.venue=p.name;Store.log(`นำเข้าผัง “${p.name}” ${have.size} โต๊ะ`)},
   zoneAdd(){needPartner();const e=cur();e.zones.push({id:Store.uid('z'),name:'โซนใหม่',color:PAL[e.zones.length%PAL.length],price:0,eb:0});Store.log('เพิ่มโซนใหม่')},
   zoneEdit(zid,f,v){needPartner();const z=cur().zones.find(x=>x.id===zid);if(!z)return;const old=z[f];z[f]=v;
     Store.log(f==='color'?`แก้สีโซน ${z.name}`:`แก้โซน ${f==='name'?old:z.name}: ${f==='name'?'ชื่อ':f==='price'?'ราคาเต็ม':'Early Bird'} ${old} → ${v}`)},
@@ -306,6 +365,11 @@ const ZN={draft:'เตรียมงาน',selling:'เปิดขาย',en
 function cd(e){const s=evStatus(e);if(s==='closed')return'ปิดงานแล้ว';const d=dayDiff(e.date);return d>1?`อีก ${d} วัน`:d===1?'พรุ่งนี้':d===0?'วันนี้':'จบงานแล้ว · รอปิดงาน'}
 const zone=(e,id)=>e.zones.find(z=>z.id===id)||{id,name:'?',color:'#999',price:0,eb:0};
 const spn=(e,id)=>e.sponsors.find(s=>s.id===id);
+const PIC_ID=/^[A-Za-z0-9_]{1,40}$/,PIC_MAX=30;
+/* every picture still shown somewhere */
+const picIds=d=>new Set(d.events.flatMap(e=>(e.sponsors||[]).flatMap(s=>s&&Array.isArray(s.pics)?s.pics.map(p=>p&&p.id):[])));
+/* the newest logo saved for a sponsor of the same name, in any event */
+const oldLogo=name=>{const n=String(name||'').trim().toLowerCase();return D.events.flatMap(e=>e.sponsors).filter(s=>String(s.name).trim().toLowerCase()===n).flatMap(s=>s.pics||[]).filter(p=>p.kind==='logo').sort((a,b)=>b.t-a.t)[0]};
 /* a block with off:true is hidden from the map and from every count/list; its numbers stay reserved (tablesOf(e,true) includes it) */
 function tablesOf(e,all){const out=[];e.layout.rows.forEach((row,ri)=>{for(const sk of SK){const s=row.slots[sk];if(s&&s.type==='block'&&(all||!s.off))s.cells.forEach((c,i)=>{if(c)out.push({n:c.n,z:c.z,bid:s.id,ri,sk,r:Math.floor(i/s.cols),c:i%s.cols})})}});return out}
 function areasOf(e){const out=[];e.layout.rows.forEach((row,ri)=>{for(const sk of SK){const s=row.slots[sk];if(!s||s.type!=='block'||s.off)continue;
@@ -345,7 +409,7 @@ function sponStat(e,s){const cash=sponCash(e,s.id),goods=e.moves.filter(m=>m.spo
   const st=cash>=s.cashAgreed&&s.cashAgreed>0&&done===s.benefits.length&&s.benefits.length?'full':(cash>0||goods||tbl)?'agreed':'talk';return{cash,goods,tbl,done,st}}
 const SPN={full:'รับครบแล้ว',agreed:'ตกลงแล้ว',talk:'คุยอยู่'};
 /* the venue plan can stand for the block map only while the tables on show are exactly the ones on it */
-function planOf(e,T){const p=PLANS[e.layout.plan];if(!p)return null;T=T||tablesOf(e);const ns=new Set(T.map(t=>t.n));
+function planOf(e,T){const p=e.layout.geo||PLANS[e.layout.plan];if(!p)return null;T=T||tablesOf(e);const ns=new Set(T.map(t=>t.n));
   return T.length===ns.size&&ns.size===Object.keys(p.pos).length&&[...ns].every(n=>n in p.pos)?p:null}
 function dupNums(e){const seen=new Set(),dup=new Set();for(const t of tablesOf(e,true)){if(seen.has(t.n))dup.add(t.n);seen.add(t.n)}return[...dup]}
 function counts(e,B){const ts=tablesOf(e),c={total:ts.length,paid:0,deposit:0,reserved:0,sponsor:0,guest:0,blocked:0,free:0};for(const t of ts)c[stateOf(e,t.n,B)]++;
@@ -383,9 +447,9 @@ const lateTxt=h=>h.late?`เลยกำหนดมัดจำมาแล้�
 /* every write action the server may replay; anything else is screen-only */
 const WRITE=['book','payment','refund','setHold','voidPay','release','request','reqDecide','setPrice','buyerEdit','flag',
   'moneyAdd','moneyEdit','moneyVoid','eventEdit','eventCreate','close','reopen',
-  'sponsorAdd','sponsorCash','sponsorBen','sponsorBenAdd','sponsorEdit','sponsorDel',
+  'sponsorAdd','sponsorCash','sponsorBen','sponsorBenAdd','sponsorEdit','sponsorDel','sponsorPicAdd','sponsorPicDel',
   'receive','itemNote','count','countReopen','person','personAdd','personRemove','roleAdd','roleRename','roleDel','roleSet',
-  'layoutSet','zoneAdd','zoneEdit','shareSet','template','templateRename','templateDel'];
+  'layoutSet','planImport','zoneAdd','zoneEdit','shareSet','template','templateRename','templateDel'];
 /* view only (and removed people) write nothing: checked here once, for the phone and for the server replay alike,
    including the person an emergency entry is recorded for */
 function mayWrite(){if(!canWrite())throw new Error(VIEW_MSG);if(Store.asFor&&!canWrite(Store.asFor))throw new Error(`บันทึกแทน ${pname(Store.asFor)} ไม่ได้ เพราะดูได้อย่างเดียวหรือออกจากทีมแล้ว`)}
